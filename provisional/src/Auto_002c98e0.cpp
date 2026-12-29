@@ -1,0 +1,6 @@
+// PROVISIONAL candidate retained for future behavioral verification.
+#include <stdint.h>
+extern "C" void Auto_002c98e0(void* arg0, float arg1, float arg2, int32_t arg3) __asm__("_ZN3App4Tool10MapManager12PutEventIconENS1_11EventIconIDEff");
+extern "C" void Auto_002c98e0(void* arg0, float arg1, float arg2, int32_t arg3) {
+void* t=arg0; float f1=arg1; float f2=arg2; int32_t param4=arg3; uint8_t* p=(uint8_t*)t; uint32_t r0=param4+param4*2; uint8_t* r0p=p+r0*4; __builtin_memcpy(r0p+0x19c,&f1,4); __builtin_memcpy(r0p+0x1a0,&f2,4); uint8_t buf[8]; __builtin_memcpy(buf,&f1,4); __builtin_memcpy(buf+4,&f2,4); float f174,f178; __builtin_memcpy(&f174,p+0x174,4); __builtin_memcpy(&f178,p+0x178,4); ((void(*)(void*,void*,float,float))0x002C9D40)(t,buf,f174,f178); uint32_t base; __builtin_memcpy(&base,(void*)0x002C995C,4); uint32_t r1; __builtin_memcpy(&r1,(void*)(uintptr_t)(base+(uint32_t)param4*4),4); uint32_t ptr20; __builtin_memcpy(&ptr20,p+0x20,4); void* r0h=((void*(*)(void*,uint32_t))0x004995F4)((void*)(uintptr_t)ptr20,r1); float s0=f1; float s1=f2; float s2=0.0f; uint8_t* r2p=(uint8_t*)r0h+0x1c; __builtin_memcpy(r2p,&s0,4); __builtin_memcpy(r2p+4,&s1,4); __builtin_memcpy(r2p+8,&s2,4); uint8_t byte=((uint8_t*)r0h)[0x44]; byte=(byte&0xef)|0x10; ((uint8_t*)r0h)[0x44]=byte;
+}

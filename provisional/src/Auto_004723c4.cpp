@@ -1,0 +1,6 @@
+// PROVISIONAL candidate retained for future behavioral verification.
+#include <stdint.h>
+extern "C" void Auto_004723c4(void* arg0) __asm__("Auto_004723c4");
+extern "C" void Auto_004723c4(void* arg0) {
+uint8_t* self = static_cast<uint8_t*>(arg0); for (uint32_t li = 0; li < 2; ++li) { uint8_t* group = self + li * 20 + 0x250; uint32_t* countPtr = reinterpret_cast<uint32_t*>(group + 0x10); void** headPtr = reinterpret_cast<void**>(group); void* head = *headPtr; if (*countPtr == 0) continue; void* cur = *reinterpret_cast<void**>(static_cast<uint8_t*>(head) + 4); if (cur == head) continue; while (cur != head) { void* payload = *reinterpret_cast<void**>(static_cast<uint8_t*>(cur) + 8); void* prev = *reinterpret_cast<void**>(cur); void* next = *reinterpret_cast<void**>(static_cast<uint8_t*>(cur) + 4); *reinterpret_cast<void**>(static_cast<uint8_t*>(prev) + 4) = next; *reinterpret_cast<void**>(next) = prev; *static_cast<uint8_t*>(static_cast<uint8_t*>(cur) + 0xc) = 0; *reinterpret_cast<void**>(cur) = 0; *reinterpret_cast<void**>(static_cast<uint8_t*>(cur) + 4) = 0; --(*countPtr); cur = next; if (payload) { void* vt = *reinterpret_cast<void**>(payload); void* fn = *reinterpret_cast<void**>(static_cast<uint8_t*>(vt) + 4); reinterpret_cast<void (*)(void*)>(fn)(payload); } head = *headPtr; } }
+}

@@ -1,0 +1,57 @@
+// PROVISIONAL candidate retained for future behavioral verification.
+#include <stdint.h>
+extern uintptr_t LIT_001F55FC;
+extern uintptr_t LIT_001F5600;
+extern uintptr_t LIT_001F5604;
+extern uintptr_t LIT_001F5608;
+void* FUN_001b9e64(void* arg0, int32_t arg1, void* arg2);
+void* FUN_0017c9ac(void* arg0);
+void* FUN_002304f8(void* arg0);
+void* FUN_00236f28(void* arg0);
+void* FUN_001e82f0(void* arg0, int32_t arg1);
+void* FUN_001c9220(void* arg0);
+void* FUN_002348b8(void);
+void* FUN_0023448c(void* arg0, void* arg1, int32_t arg2);
+void* FUN_002370ac(void* arg0, int32_t arg1);
+uint32_t FUN_00301170(void* arg0);
+void* FUN_00190d9c(int32_t arg0);
+void* FUN_00301b1c(void* arg0, void* arg1);
+void* FUN_001b9e24(void* arg0, void* arg1);
+extern "C" void* Auto_001f54e8(void* arg0, uint32_t arg1, uint32_t arg2, uint32_t arg3, int32_t arg4, void* arg5, uint64_t arg6, uint64_t arg7) __asm__("Auto_001f54e8");
+extern "C" void* Auto_001f54e8(void* arg0, uint32_t arg1, uint32_t arg2, uint32_t arg3, int32_t arg4, void* arg5, uint64_t arg6, uint64_t arg7) {
+uint8_t local[16];
+uint8_t *obj = (uint8_t *)FUN_001b9e64(arg0, 2, (void *)local);
+*(uint32_t *)obj = (uint32_t)LIT_001F55FC;
+uint8_t *p = (uint8_t *)FUN_0017c9ac((void *)(obj + 0x78));
+p = (uint8_t *)FUN_002304f8((void *)(p + 0x60));
+p = (uint8_t *)FUN_00236f28((void *)(p + 0x18));
+p = (uint8_t *)FUN_001e82f0((void *)(p + 0x20), 0);
+uint8_t *r4 = (uint8_t *)FUN_001c9220((void *)(p + 0x78));
+*(uint32_t *)r4 = (uint32_t)LIT_001F5600;
+void *t = FUN_002348b8();
+FUN_0023448c((void *)r4, t, 0);
+r4 = r4 - 0x188;
+FUN_002370ac((void *)(r4 + 0xf0), (int32_t)arg4);
+*(uint32_t *)(r4 + 0x68) = (uint32_t)arg1;
+*(uint32_t *)(r4 + 0x6c) = (uint32_t)arg2;
+uint32_t len = FUN_00301170(arg5);
+void *mem = FUN_00190d9c((int32_t)(len + 5u));
+*(int32_t *)mem = (int32_t)(len + 1u);
+uint8_t *dst = (uint8_t *)mem + 4;
+*(void **)(r4 + 0xf8) = (void *)dst;
+FUN_00301b1c((void *)dst, arg5);
+*(uint32_t *)(r4 + 0xfc) = (uint32_t)arg6;
+*(uint32_t *)(r4 + 0x1a8) = (uint32_t)arg3;
+*(uint32_t *)(r4 + 0x100) = (uint32_t)arg7;
+*(uint32_t *)(r4 + 0x104) = (uint32_t)((uint64_t)arg6 >> 32);
+*(uint32_t *)(r4 + 0x108) = (uint32_t)((uint64_t)arg7 >> 32);
+uintptr_t lit5604 = (uintptr_t)LIT_001F5604;
+uintptr_t base = lit5604 - 0x480u;
+uint32_t tmp[4];
+tmp[0] = (uint32_t)LIT_001F5608;
+tmp[1] = *(uint32_t *)(uintptr_t)(base + 0xd8u);
+tmp[2] = *(uint32_t *)(uintptr_t)(base + 0xdcu);
+tmp[3] = (uint32_t)lit5604;
+FUN_001b9e24((void *)r4, (void *)tmp);
+return (void *)r4;
+}

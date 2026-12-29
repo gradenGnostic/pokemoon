@@ -1,0 +1,53 @@
+// PROVISIONAL candidate retained for future behavioral verification.
+#include <stdint.h>
+void* FUN_001b0860(void* arg0, uint32_t arg1);
+extern const uintptr_t FUN_001ade80_lit_001ADF88;
+extern const uintptr_t FUN_001ade80_lit_001ADF8C;
+extern const uint16_t FUN_001ade80_lit_001ADF90;
+extern const uint32_t FUN_001ade80_lit_001ADF94;
+extern const uint32_t FUN_001ade80_lit_001ADF98;
+extern const uint32_t FUN_001ade80_lit_001ADF9C;
+extern const uint32_t FUN_001ade80_lit_001ADFA0;
+extern "C" void* Auto_001ade80(void* arg0) __asm__("Auto_001ade80");
+extern "C" void* Auto_001ade80(void* arg0) {
+uint8_t* p = (uint8_t*)arg0;
+*(uintptr_t*)(p + 0x00) = FUN_001ade80_lit_001ADF88;
+*(uintptr_t*)(p + 0x18) = FUN_001ade80_lit_001ADF8C;
+*(uint32_t*)(p + 0x28) = 0u;
+*(uint32_t*)(p + 0x2C) = 0u;
+FUN_001b0860((void*)(p + 0x34), 0x20000000u);
+*(uint8_t*)(p + 0x1C) = 0u;
+*(uint32_t*)(p + 0x20) = 0u;
+*(uint32_t*)(p + 0x28) = 0u;
+*(uint32_t*)(p + 0x2C) = 0u;
+*(uint16_t*)(p + 0x30) = FUN_001ade80_lit_001ADF90;
+*(uint16_t*)(p + 0x32) = FUN_001ade80_lit_001ADF90;
+*(uint32_t*)(p + 0x04) = 0xFFFFFFFFu;
+*(uint32_t*)(p + 0xA4) = FUN_001ade80_lit_001ADF94;
+*(uint32_t*)(p + 0xA8) = 0u;
+*(uint8_t*)(p + 0x08) = 0u;
+*(uint32_t*)(p + 0x0C) = 0u;
+*(uint32_t*)(p + 0x10) = 0u;
+*(uint32_t*)(p + 0x60) = 0x14u;
+*(uint32_t*)(p + 0x64) = 1000u;
+*(uint32_t*)(p + 0x14) = 0u;
+*(uint32_t*)(p + 0x6C) = FUN_001ade80_lit_001ADF98;
+*(uint32_t*)(p + 0x78) = FUN_001ade80_lit_001ADF9C;
+*(uint32_t*)(p + 0x7C) = FUN_001ade80_lit_001ADFA0;
+*(uint32_t*)(p + 0x80) = 50u;
+*(uint32_t*)(p + 0x90) = 2000u;
+*(uint32_t*)(p + 0x8C) = 2u;
+*(uint32_t*)(p + 0x70) = 32u;
+*(uint32_t*)(p + 0x84) = 750u;
+*(uint32_t*)(p + 0x88) = 250u;
+*(uint8_t*)(p + 0x95) = 1u;
+*(uint8_t*)(p + 0x96) = 0u;
+*(uint8_t*)(p + 0x97) = 1u;
+*(uint8_t*)(p + 0x68) = 1u;
+*(uint8_t*)(p + 0x98) = 0u;
+*(uint8_t*)(p + 0x99) = 2u;
+*(uint32_t*)(p + 0x9C) = 0u;
+*(uint32_t*)(p + 0x74) = 128u;
+*(uint8_t*)(p + 0xA0) = 0u;
+return arg0;
+}

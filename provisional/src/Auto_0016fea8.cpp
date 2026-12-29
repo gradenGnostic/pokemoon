@@ -1,0 +1,6 @@
+// PROVISIONAL candidate retained for future behavioral verification.
+#include <stdint.h>
+extern "C" void Auto_0016fea8(void* arg0, uint32_t arg1, uint32_t arg2) __asm__("Auto_0016fea8");
+extern "C" void Auto_0016fea8(void* arg0, uint32_t arg1, uint32_t arg2) {
+uint32_t sel = (uint32_t)arg2; uint32_t idx = sel - 3u; if (idx < 0x10u) { switch (idx) { case 0: sel = *(const uint32_t*)(uintptr_t)0x0016FFB4; break; case 1: sel = *(const uint32_t*)(uintptr_t)0x0016FFB8; break; case 2: sel = *(const uint32_t*)(uintptr_t)0x0016FFBC; break; case 3: sel = *(const uint32_t*)(uintptr_t)0x0016FFC0; break; case 4: sel = *(const uint32_t*)(uintptr_t)0x0016FFC4; break; case 5: sel = *(const uint32_t*)(uintptr_t)0x0016FFC8; break; case 6: sel = *(const uint32_t*)(uintptr_t)0x0016FFCC; break; case 7: sel = *(const uint32_t*)(uintptr_t)0x0016FFD0; break; case 8: sel = 0x2580u; break; case 9: sel = *(const uint32_t*)(uintptr_t)0x0016FFD4; break; case 10: sel = *(const uint32_t*)(uintptr_t)0x0016FFD8; break; case 11: sel = 0xE100u; break; case 12: sel = 0x9600u; break; case 13: sel = 0x4B00u; break; case 14: sel = *(const uint32_t*)(uintptr_t)0x0016FFDC; break; default: sel = 0u; break; } } else { sel = 0u; } *(uint32_t*)arg0 = sel;
+}

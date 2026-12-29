@@ -1,0 +1,58 @@
+// PROVISIONAL candidate retained for future behavioral verification.
+#include <stdint.h>
+extern "C" void* Auto_0032efec(void* arg0) __asm__("Auto_0032efec");
+extern "C" void* Auto_0032efec(void* arg0) {
+uint8_t* base = ((uint8_t* (*)(uint8_t*))(uintptr_t)0x0032C240u)((uint8_t*)arg0);
+uint32_t v0 = *(uint32_t*)(uintptr_t)0x0032F0F0u;
+*(uint32_t*)(base + 0x00u) = v0;
+*(uint32_t*)(base + 0x08u) = v0 + 0x20u;
+uint8_t* p = ((uint8_t* (*)(uint8_t*))(uintptr_t)0x00325340u)(base + 0x2Cu);
+uint32_t v1 = *(uint32_t*)(uintptr_t)0x0032F0F4u;
+uint32_t f16 = *(uint32_t*)(uintptr_t)0x0032F0F8u;
+uint32_t f0 = *(uint32_t*)(uintptr_t)0x0032F0FCu;
+*(uint32_t*)(p + 0x44u) = 0u;
+*(uint32_t*)(p + 0x00u) = v1 + 0x34u;
+*(uint32_t*)(p - 0x24u) = v1 + 0x20u;
+uint8_t* obj = p - 0x2Cu;
+*(uint32_t*)(obj + 0x00u) = v1;
+*(uint32_t*)(obj + 0x74u) = 0u;
+*(uint32_t*)(obj + 0x78u) = 0u;
+*(uint32_t*)(obj + 0x7Cu) = 0u;
+*(uint32_t*)(obj + 0x80u) = 0u;
+*(uint32_t*)(obj + 0x84u) = f16;
+*(uint32_t*)(obj + 0x88u) = f16;
+*(uint32_t*)(obj + 0x8Cu) = f16;
+*(uint32_t*)(obj + 0x90u) = f0;
+*(uint32_t*)(obj + 0x94u) = f16;
+*(uint32_t*)(obj + 0x98u) = f16;
+*(uint32_t*)(obj + 0x9Cu) = f16;
+*(uint32_t*)(obj + 0xA0u) = f0;
+uint8_t* arr = (uint8_t*)((void* (*)(void*, uint32_t, uint32_t, uint32_t))(uintptr_t)0x00100050u)((void*)(obj + 0xA4u), *(uint32_t*)(uintptr_t)0x0032F100u, 0x10u, 4u);
+*(uint32_t*)(arr + 0x00u) = f16;
+*(uint32_t*)(arr + 0x04u) = f16;
+*(uint32_t*)(arr + 0x08u) = f16;
+*(uint32_t*)(arr + 0x0Cu) = f16;
+*(uint32_t*)(arr + 0x10u) = f16;
+*(uint32_t*)(arr + 0x14u) = f16;
+*(uint32_t*)(arr + 0x18u) = f16;
+*(uint32_t*)(arr + 0x1Cu) = f16;
+*(uint32_t*)(arr + 0x20u) = f16;
+*(uint32_t*)(arr + 0x24u) = f16;
+*(uint32_t*)(arr + 0x28u) = f16;
+*(uint32_t*)(arr + 0x2Cu) = f16;
+*(uint32_t*)(arr + 0x30u) = f16;
+*(uint32_t*)(arr + 0x34u) = f16;
+*(uint32_t*)(arr + 0x38u) = f16;
+*(uint32_t*)(arr + 0x3Cu) = f16;
+*(uint32_t*)(obj + 0xE4u) = 0u;
+*(uint32_t*)(obj + 0xE8u) = 0u;
+*(uint32_t*)(obj + 0xECu) = 0u;
+*(uint32_t*)(obj + 0xF0u) = 0u;
+*(uint32_t*)(obj + 0xF4u) = 0u;
+*(uint32_t*)(obj + 0xF8u) = 0u;
+*(uint32_t*)(obj + 0xFCu) = 0u;
+*(uint32_t*)(obj + 0x100u) = 0u;
+*(uint32_t*)(obj + 0x104u) = 0u;
+*(uint8_t*)(obj + 0x108u) = 1u;
+return (void*)obj;
+}

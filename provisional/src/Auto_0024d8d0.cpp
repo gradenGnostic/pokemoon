@@ -1,0 +1,8 @@
+// PROVISIONAL candidate retained for future behavioral verification.
+#include <stdint.h>
+void FUN_0024e4ac(void*,void*,int32_t);
+void* FUN_0024e4e0(void*,int32_t);
+extern "C" uint32_t Auto_0024d8d0(void* arg0, uint32_t arg1) __asm__("Auto_0024d8d0");
+extern "C" uint32_t Auto_0024d8d0(void* arg0, uint32_t arg1) {
+void* r0=arg0; uint32_t r4=arg1; void* r1=*reinterpret_cast<void**>((uint8_t*)r0+4); if(r1==r0) return 1; do{uint16_t low=*reinterpret_cast<uint16_t*>((uint8_t*)r1+8); uint16_t high=*reinterpret_cast<uint16_t*>((uint8_t*)r1+0xa); void* ip=r1; if(low==r4){if(high==r4){void* prev=*reinterpret_cast<void**>(ip); void* next=*reinterpret_cast<void**>((uint8_t*)ip+4); *reinterpret_cast<void**>((uint8_t*)prev+4)=next; *reinterpret_cast<void**>(next)=prev; void* alloc=*reinterpret_cast<void**>((uint8_t*)arg0+8); FUN_0024e4ac(alloc,ip,1); return 1;} *reinterpret_cast<uint16_t*>((uint8_t*)ip+8)=(uint16_t)(low+1); return 1;} if(high==r4){*reinterpret_cast<uint16_t*>((uint8_t*)ip+0xa)=(uint16_t)(high-1); return 1;} if(low<=r4 && r4<=high){*reinterpret_cast<uint16_t*>((uint8_t*)ip+0xa)=(uint16_t)(r4-1); void* r6=*reinterpret_cast<void**>((uint8_t*)ip+4); void* alloc=*reinterpret_cast<void**>((uint8_t*)arg0+8); void* n=FUN_0024e4e0(alloc,1); if(!n) return 0; void* h=*reinterpret_cast<void**>(r6); *reinterpret_cast<void**>(n)=h; *reinterpret_cast<void**>((uint8_t*)n+4)=r6; *reinterpret_cast<void**>(r6)=n; *reinterpret_cast<void**>((uint8_t*)h+4)=n; *reinterpret_cast<uint16_t*>((uint8_t*)n+8)=(uint16_t)(r4+1); *reinterpret_cast<uint16_t*>((uint8_t*)n+0xa)=high; return 1;} r1=*reinterpret_cast<void**>((uint8_t*)r1+4);}while(r1!=arg0); return 1;
+}

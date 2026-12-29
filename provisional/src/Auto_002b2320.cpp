@@ -1,0 +1,51 @@
+// PROVISIONAL candidate retained for future behavioral verification.
+#include <stdint.h>
+extern uint32_t DAT_002b23e0;
+extern float DAT_002b23e4;
+extern float DAT_002b23e8;
+extern "C" void Auto_002b2320(uint8_t* arg0) __asm__("Auto_002b2320");
+extern "C" void Auto_002b2320(uint8_t* arg0) {
+*(uint32_t *)(arg0 + 0x00) = DAT_002b23e0;
+*(float *)(arg0 + 0x30) = DAT_002b23e4;
+*(float *)(arg0 + 0x34) = DAT_002b23e4;
+*(float *)(arg0 + 0x38) = DAT_002b23e8;
+*(float *)(arg0 + 0x3C) = DAT_002b23e8;
+*(float *)(arg0 + 0x40) = DAT_002b23e8;
+*(float *)(arg0 + 0x44) = DAT_002b23e8;
+*(float *)(arg0 + 0x48) = DAT_002b23e8;
+*(uint32_t *)(arg0 + 0x4C) = 0;
+*(uint32_t *)(arg0 + 0x50) = 0;
+*(uint32_t *)(arg0 + 0x54) = 0;
+*(float *)(arg0 + 0x58) = DAT_002b23e4;
+*(float *)(arg0 + 0x5C) = DAT_002b23e4;
+*(float *)(arg0 + 0x60) = DAT_002b23e8;
+*(float *)(arg0 + 0x64) = DAT_002b23e8;
+*(float *)(arg0 + 0x68) = DAT_002b23e8;
+*(float *)(arg0 + 0x6C) = DAT_002b23e8;
+*(uint32_t *)(arg0 + 0x70) = 0;
+*(uint32_t *)(arg0 + 0x74) = 0;
+*(float *)(arg0 + 0x78) = DAT_002b23e8;
+*(float *)(arg0 + 0x7C) = DAT_002b23e8;
+*(uint32_t *)(arg0 + 0x80) = 0;
+*(uint32_t *)(arg0 + 0x84) = 0;
+*(float *)(arg0 + 0x88) = DAT_002b23e8;
+*(float *)(arg0 + 0x8C) = DAT_002b23e8;
+*(uint32_t *)(arg0 + 0x90) = 0;
+*(uint32_t *)(arg0 + 0x94) = 0;
+*(uint8_t *)(arg0 + 0x9F) = 0;
+*(float *)(arg0 + 0xB8) = DAT_002b23e8;
+*(float *)(arg0 + 0xBC) = DAT_002b23e8;
+*(uint32_t *)(arg0 + 0xC0) = 0;
+*(uint32_t *)(arg0 + 0xC4) = 0;
+*(uint32_t *)(arg0 + 0xEC) = 0;
+*(uint32_t *)(arg0 + 0xF0) = 0;
+*(uint32_t *)(arg0 + 0xF4) = 0;
+*(uint32_t *)(arg0 + 0xF8) = 0;
+*(uint32_t *)(arg0 + 0xFC) = 0;
+*(uint32_t *)(arg0 + 0x100) = 0;
+*(uint32_t *)(arg0 + 0x104) = 0;
+*(uint32_t *)(arg0 + 0x108) = 0;
+*(uint32_t *)(arg0 + 0x10C) = 0;
+*(uint32_t *)(arg0 + 0x110) = 0;
+*(uint32_t *)(arg0 + 0x114) = 0;
+}

@@ -1,0 +1,75 @@
+// PROVISIONAL candidate retained for future behavioral verification.
+#include <stdint.h>
+void* FUN_0048ee3c(void*, uint32_t);
+void* FUN_00310cec(void*, uint32_t);
+void* FUN_004b499c(uint32_t, void*, uint32_t);
+void* FUN_004995f4(void*, void*);
+uint32_t FUN_00499e3c(void*, void*, uint32_t, uint32_t*);
+uint32_t FUN_00499f48(void*, void*, uint32_t, uint32_t*);
+uint32_t FUN_0049a14c(void*, void*, uint32_t, uint32_t*);
+void* FUN_001048b4(void*, uint32_t, void*, int32_t);
+extern uint32_t g_tbl_00454850[];
+extern uint32_t g_fp_00454850[];
+extern float g_s16_00454850;
+extern float g_s0_00454850;
+extern float g_s1_00454850;
+extern float g_s2_00454850;
+extern "C" void Auto_00454850(void* arg0) __asm__("Auto_00454850");
+extern "C" void Auto_00454850(void* arg0) {
+uint8_t* self = (uint8_t*)arg0;
+uint8_t* r7 = *(uint8_t**)(*(uint8_t**)(self + 0xa0) + 8);
+uint8_t* r4 = *(uint8_t**)(self + 0x60);
+void* stack0 = FUN_0048ee3c(r4, 0);
+uint32_t val4c = *(uint32_t*)FUN_00310cec(r4, 0);
+void* alloc1 = FUN_004b499c(0x100, *(void**)(r7 + 8), 1);
+*(void**)(self + 0x100) = alloc1;
+void* alloc2 = FUN_004b499c(0x80, *(void**)(r7 + 8), 1);
+*(void**)(self + 0x104) = alloc2;
+for (uint32_t i = 0; i < 8; ++i) {
+    uint32_t t = g_tbl_00454850[i];
+    void* r6 = FUN_004995f4(stack0, (void*)(uintptr_t)t);
+    uint8_t* b1 = (uint8_t*)alloc1;
+    *(void**)(b1 + i * 32) = r6;
+    uint32_t res = FUN_00499e3c(stack0, r6, 0x6d, &val4c);
+    *(uint32_t*)(b1 + i * 32 + 4) = res;
+    res = FUN_00499f48(stack0, r6, 0x6f, &val4c);
+    *(uint32_t*)(b1 + i * 32 + 8) = res;
+    res = FUN_0049a14c(stack0, r6, 0x75, &val4c);
+    *(uint32_t*)(b1 + i * 32 + 12) = res;
+    uint32_t* fprow = &g_fp_00454850[i * 4];
+    *(uint32_t*)(b1 + i * 32 + 16) = fprow[0];
+    *(uint32_t*)(b1 + i * 32 + 20) = fprow[1];
+    *(uint32_t*)(b1 + i * 32 + 24) = fprow[2];
+    *(uint32_t*)(b1 + i * 32 + 28) = fprow[3];
+    uint8_t* b2 = (uint8_t*)alloc2;
+    res = FUN_00499e3c(stack0, r6, 0x6d, &val4c);
+    *(uint32_t*)(b2 + i * 16) = res;
+    res = FUN_00499e3c(stack0, r6, 0x79, &val4c);
+    *(uint32_t*)(b2 + i * 16 + 4) = res;
+    res = FUN_0049a14c(stack0, r6, 0x7d, &val4c);
+    *(uint32_t*)(b2 + i * 16 + 8) = res;
+    res = FUN_0049a14c(stack0, r6, 0x7f, &val4c);
+    *(uint32_t*)(b2 + i * 16 + 12) = res;
+}
+uint8_t* r7b = *(uint8_t**)(*(uint8_t**)(self + 0xa0) + 8);
+void* sp8 = FUN_0048ee3c(*(void**)(self + 0x60), 0);
+void* sp4 = *(void**)(r7b + 8);
+void* p118 = *(void**)(self + 0x118);
+void* v14 = p118 ? *(void**)((uint8_t*)p118 + 0x10) : (void*)(uintptr_t)1;
+float s16 = g_s16_00454850;
+float s0 = g_s0_00454850;
+float s1 = g_s1_00454850;
+float s2 = g_s2_00454850;
+int32_t neg1 = -1;
+void* selfc8 = self + 0xc8;
+(void)stack0;
+(void)sp8;
+(void)sp4;
+(void)s16;
+(void)s0;
+(void)s1;
+(void)s2;
+(void)neg1;
+(void)selfc8;
+FUN_001048b4(v14, 0, selfc8, neg1);
+}

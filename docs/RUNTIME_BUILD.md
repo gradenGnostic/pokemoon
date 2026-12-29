@@ -132,7 +132,7 @@ its two hash records.
 
 Output image:
 
-`/mnt/samsung/pokemonMoondecomp/pokemoon-decomp/build/runtime/baseline/PokemonMoon_rebuilt_baseline.cxi`
+`build/runtime/baseline/PokemonMoon_rebuilt_baseline.cxi`
 
 Format: decrypted NCCH/CXI. Size: 3,202,183,168 bytes. SHA-256:
 `1a348d4cfe65473b4c5e85f1c5e6e797449fcfd23372ce30c35e303eda701626`.
@@ -204,7 +204,7 @@ silently reused.
 
 Hybrid image:
 
-`/mnt/samsung/pokemonMoondecomp/pokemoon-decomp/build/runtime/hybrid_exact/PokemonMoon_hybrid_exact.cxi`
+`build/runtime/hybrid_exact/PokemonMoon_hybrid_exact.cxi`
 
 The decrypted NCCH/CXI is 3,202,183,168 bytes with SHA-256
 `1a348d4cfe65473b4c5e85f1c5e6e797449fcfd23372ce30c35e303eda701626`.

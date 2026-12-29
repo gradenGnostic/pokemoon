@@ -1,0 +1,24 @@
+[Unit]
+Description=Moon Decomp Control Center web dashboard (port 8765)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/pokemoon
+Environment=MOON_MAIN_ROOT=%h/pokemoon
+Environment=MOON_WORKTREE=%h/pokemoon-autodecomp
+Environment=MOON_ARM_TOOLCHAIN=%h/toolchain/root/usr/bin
+Environment=PATH=%h/toolchain/root/usr/bin:%h/.opencode/bin:%h/.local/bin:/usr/local/bin:/usr/bin:/bin
+Environment=PYTHONUNBUFFERED=1
+Environment=MOON_DECOMP_HOST=0.0.0.0
+Environment=MOON_DECOMP_PORT=8765
+ExecStart=%h/.local/bin/moon-decomp web
+Restart=always
+RestartSec=5
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=full
+
+[Install]
+WantedBy=default.target

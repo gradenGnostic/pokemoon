@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Moon Decomp Control Center</title>
+<style>
+:root{--bg:#070b1a;--bg2:#0c1229;--panel:#101832;--panel2:#151f40;--line:#25325c;--purple:#8b5cf6;--purple2:#b78cff;--cyan:#39d5ff;--green:#3ee6a8;--red:#ff6b81;--amber:#ffc857;--text:#e9edff;--muted:#8d99c4}
+*{box-sizing:border-box}html,body{margin:0;padding:0;background:radial-gradient(1200px 700px at 85% -10%,#241654 0%,var(--bg) 58%);color:var(--text);font:14px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+body{min-height:100vh}a{color:var(--cyan)}h1,h2,h3{margin:0;font-weight:650}button,select,input{font:inherit}
+header{display:flex;align-items:center;gap:16px;padding:16px 24px;border-bottom:1px solid var(--line);background:rgba(7,11,26,.8);backdrop-filter:blur(12px);position:sticky;top:0;z-index:20}
+.logo{width:42px;height:42px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#b78cff,#5b21b6 60%,#1e1245);box-shadow:0 0 28px rgba(139,92,246,.55),inset -8px -8px 0 rgba(7,11,26,.75),inset 14px 8px 0 rgba(57,213,255,.14);position:relative;flex:0 0 auto}
+.logo:after{content:"";position:absolute;left:50%;top:50%;width:12px;height:12px;border-radius:50%;background:#eff5ff;transform:translate(-50%,-50%);box-shadow:0 0 0 4px #131831}
+.brand small{display:block;color:var(--muted);font-size:11px;letter-spacing:.16em;text-transform:uppercase}
+nav{display:flex;gap:6px;margin-left:18px;flex-wrap:wrap}.tab{background:transparent;border:1px solid transparent;color:var(--muted);padding:8px 12px;border-radius:8px;cursor:pointer}.tab.active,.tab:hover{color:var(--text);background:var(--panel);border-color:var(--line)}
+.spacer{flex:1}.pill{padding:4px 9px;border-radius:999px;background:var(--panel2);border:1px solid var(--line);color:var(--muted);font-size:12px}.pill.good{color:var(--green);border-color:rgba(62,230,168,.35)}.pill.warn{color:var(--amber);border-color:rgba(255,200,87,.35)}.pill.bad{color:var(--red);border-color:rgba(255,107,129,.35)}
+main{max-width:1600px;margin:0 auto;padding:20px 24px 60px}.view{display:none}.view.active{display:block}
+.grid{display:grid;gap:14px}.cards{grid-template-columns:repeat(auto-fit,minmax(155px,1fr))}.two{grid-template-columns:repeat(auto-fit,minmax(360px,1fr))}.three{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.card{background:linear-gradient(180deg,rgba(21,31,64,.94),rgba(14,21,45,.95));border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:0 10px 30px rgba(0,0,0,.22)}
+.card h3{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.09em;font-weight:600;margin-bottom:10px}
+.metric{font-size:28px;font-weight:750;letter-spacing:-.02em}.metric.purple{color:var(--purple2)}.metric.good{color:var(--green)}.metric.cyan{color:var(--cyan)}.metric.amber{color:var(--amber)}.metric.bad{color:var(--red)}.sub{color:var(--muted);font-size:12px;margin-top:4px}
+.bar{height:7px;border-radius:999px;background:#1b2649;overflow:hidden;margin-top:10px}.bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--purple),var(--cyan))}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.between{justify-content:space-between}.small{font-size:12px;color:var(--muted)}
+.btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:8px 13px;border-radius:9px;cursor:pointer}.btn:hover{border-color:var(--purple)}.btn.primary{background:linear-gradient(135deg,#6d3ff0,#8b5cf6);border-color:transparent}.btn.danger{border-color:rgba(255,107,129,.45);color:#ffd6dc}.btn.good{border-color:rgba(62,230,168,.4);color:#d9fff2}
+.section-title{margin:24px 0 10px;font-size:16px;display:flex;align-items:center;gap:10px}.section-title small{font-size:12px;color:var(--muted);font-weight:400}
+.worker{border-left:3px solid var(--purple)}.worker.checker{border-left-color:var(--cyan)}.worker.idle{opacity:.55}.slots{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}.allowbar{height:8px;border-radius:999px;background:#1b2649;overflow:hidden;margin:5px 0 10px}.allowbar>i{display:block;height:100%;background:linear-gradient(90deg,var(--green),var(--amber))}.worker .status{font-size:18px;font-weight:700;margin:4px 0}.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}.addr{color:var(--cyan)}.name{font-weight:600;word-break:break-word}.ellipsis{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+pre{background:#080d1e;border:1px solid var(--line);border-radius:10px;padding:12px;overflow:auto;max-height:360px;margin:8px 0;font:12px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#dbe4ff;white-space:pre-wrap;word-break:break-word}
+details{border:1px solid var(--line);border-radius:10px;margin:8px 0;background:rgba(7,11,26,.5)}summary{cursor:pointer;padding:10px 12px;font-weight:600;color:#cfd9ff}details[open] summary{border-bottom:1px solid var(--line)}.detail-body{padding:10px 12px}
+.tok-k{color:#c792ea}.tok-s{color:#c3e88d}.tok-n{color:#f78c6c}.tok-c{color:#5f6b91}.tok-m{color:#82aaff}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:9px 10px;border-bottom:1px solid rgba(37,50,92,.65);vertical-align:top}th{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.08em}tbody tr:hover{background:rgba(139,92,246,.07);cursor:pointer}td.small{font-size:12px}
+.inputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}.field{display:flex;flex-direction:column;gap:5px}.field label{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.07em}
+input[type=text],input[type=search],input[type=number],select{background:#0a1024;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:8px 10px;outline:none}input:focus,select:focus{border-color:var(--purple)}
+.model-row{display:grid;grid-template-columns:1fr auto auto auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid rgba(37,50,92,.55)}
+.model-row input{width:16px;height:16px;accent-color:var(--purple)}
+.chart{width:100%;height:220px;display:block;background:#080d1e;border:1px solid var(--line);border-radius:10px}
+.pager{display:flex;gap:10px;align-items:center;justify-content:flex-end;margin-top:12px}.modal{position:fixed;inset:0;background:rgba(2,5,16,.78);display:none;align-items:center;justify-content:center;z-index:60;padding:20px}.modal.open{display:flex}.modal-card{width:min(1050px,100%);max-height:90vh;overflow:auto;background:#0d1530;border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 20px 80px rgba(0,0,0,.6)}
+
+.code-shell{display:grid;grid-template-columns:270px minmax(0,1fr) 245px;height:calc(100vh - 150px);min-height:620px;padding:0;overflow:hidden;background:#0b1020}
+.code-sidebar{display:flex;flex-direction:column;min-width:0;border-right:1px solid #1e2a4a;background:#0a0f1f}
+.code-side-head{display:flex;align-items:center;justify-content:space-between;padding:12px 12px 8px;border-bottom:1px solid #17213a}
+.code-side-head h3{margin:0;font-size:11px;letter-spacing:.12em}
+.code-filter{padding:10px 12px;border-bottom:1px solid #17213a;display:flex;flex-direction:column;gap:8px}
+.code-filter input,.code-filter select{width:100%;box-sizing:border-box;background:#0d1428;border:1px solid #263252;border-radius:6px;padding:7px 8px;color:#e6edf3;font-size:12px}
+.code-filter .row{display:flex;gap:6px;flex-wrap:nowrap}.code-filter select{flex:1}
+.category-list{overflow:auto;max-height:238px;padding:6px 6px;border-bottom:1px solid #17213a}
+.cat-item{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:6px;cursor:pointer;font-size:12px;color:#b7c3df;white-space:nowrap}
+.cat-item:hover{background:#121b33}.cat-item.active{background:#172554;color:#fff;box-shadow:inset 2px 0 0 var(--cat-color,#39d5ff)}
+.cat-dot{width:8px;height:8px;border-radius:50%;flex:0 0 auto;background:var(--cat-color,#39d5ff)}
+.cat-item .cat-count{margin-left:auto;color:#7d8cab;font-size:11px}
+.code-section-label{padding:8px 12px 4px;font-size:10px;letter-spacing:.12em;color:#7d8cab;display:flex;justify-content:space-between;gap:8px}
+.file-list{flex:1;overflow:auto;padding:0 6px 6px;min-height:80px}
+.file-item{padding:7px 8px;border-radius:6px;cursor:pointer;display:flex;gap:8px;align-items:flex-start;border-left:2px solid transparent}
+.file-item:hover{background:#111b32}.file-item.active{background:#132445;border-left-color:#58a6ff}
+.file-badge{font:10px/1.5 ui-monospace,monospace;padding:1px 4px;border-radius:4px;background:#1c2a4a;color:#8fb8ff;flex:0 0 auto;margin-top:1px}
+.file-meta{min-width:0;flex:1}.file-name{font-size:12px;color:#dce6ff;line-height:1.35;word-break:break-word}.file-addr{font:10.5px ui-monospace,monospace;color:#6f83ad;margin-top:2px}
+.file-tier{width:7px;height:7px;border-radius:50%;background:#ffc857;flex:0 0 auto;margin-top:5px}.file-tier.EQUIVALENT,.file-tier.MATCHING{background:#3ee6a8}
+.code-pager{padding:8px;border-top:1px solid #17213a;display:flex;justify-content:space-between;align-items:center;gap:6px}
+.code-main{display:flex;flex-direction:column;min-width:0;background:#0b1020}
+.code-tabs{display:flex;overflow-x:auto;background:#080d1b;border-bottom:1px solid #1c2847;min-height:38px}
+.code-tab{display:flex;align-items:center;gap:7px;padding:8px 10px;border-right:1px solid #1c2847;font-size:12px;color:#8293b8;cursor:pointer;white-space:nowrap;max-width:230px}
+.code-tab:hover{color:#dce6ff}.code-tab.active{background:#0b1020;color:#fff;box-shadow:inset 0 2px 0 #58a6ff}.code-tab .tab-title{overflow:hidden;text-overflow:ellipsis}.code-tab .tab-close{opacity:.5;font-size:14px;line-height:1}.code-tab .tab-close:hover{opacity:1;color:#ff6b81}
+.code-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 12px;background:#0d1428;border-bottom:1px solid #1c2847;min-height:40px}
+.breadcrumbs{font:11.5px ui-monospace,monospace;color:#8fa1c7;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.breadcrumbs b{color:#e6edf3;font-weight:600}
+.code-btn{padding:4px 8px;font-size:11px;border-radius:6px;border-color:#263252;background:#111a30}.code-btn.active{border-color:#58a6ff;color:#9ecbff}
+.code-editor{flex:1;overflow:auto;background:#0b1020;font:12.5px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;position:relative}
+.code-lines{min-width:max-content;padding:8px 0 24px}.code-line{display:flex;min-height:19px}.code-line:hover{background:rgba(88,166,255,.05)}
+.ln{width:58px;flex:0 0 58px;text-align:right;padding-right:14px;color:#45526e;user-select:none}.lc{padding-right:28px;white-space:pre;color:#d7e2f7}
+.code-lines.wrapped .lc{white-space:pre-wrap;word-break:break-word;max-width:min(1000px,calc(100vw - 480px))}
+.code-empty{display:flex;align-items:center;justify-content:center;height:100%;min-height:300px;color:#66769a;font:13px ui-sans-serif,system-ui}
+.code-statusbar{display:flex;justify-content:space-between;gap:10px;padding:5px 10px;background:#080d1b;border-top:1px solid #1c2847;color:#7f91b7;font:11px ui-monospace,monospace}
+.code-info{border-left:1px solid #1e2a4a;background:#0a0f1f;overflow:auto;padding:12px;min-width:0}.code-info h3{font-size:11px;letter-spacing:.12em;margin:0 0 10px;color:#7d8cab}
+.info-block{border-bottom:1px solid #17213a;padding:9px 0}.info-block:last-child{border:0}.info-k{font-size:10px;color:#6f81a8;text-transform:uppercase;letter-spacing:.08em}.info-v{font-size:12px;color:#dce6ff;margin-top:3px;word-break:break-word}.info-v.mono{font-family:ui-monospace,monospace;font-size:11px}
+.tag-row{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}.tag{font-size:10px;padding:2px 6px;border-radius:999px;border:1px solid var(--tag-color,#2b3d66);color:var(--tag-color,#9ecbff);background:rgba(88,166,255,.05)}
+.tok-p{color:#c678dd}.tok-t{color:#56b6c2}.tok-f{color:#61afef}
+@media(max-width:1150px){.code-shell{grid-template-columns:240px minmax(0,1fr)}.code-info{display:none}}@media(max-width:760px){header{padding:12px}main{padding:14px}nav{order:3;width:100%;margin-left:0}.brand small{display:none}.code-shell{grid-template-columns:1fr;height:auto;min-height:0}.code-sidebar{max-height:420px;border-right:0;border-bottom:1px solid #1e2a4a}.code-main{min-height:520px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo"></div>
+  <div class="brand"><h1>Moon Decomp Control Center</h1><small>Autonomous Decompilation Service</small></div>
+  <nav id="nav">
+    <button class="tab active" data-view="overview">Overview</button>
+    <button class="tab" data-view="current">Current</button>
+    <button class="tab" data-view="explorer">Functions</button>
+    <button class="tab" data-view="code">Code</button>
+    <button class="tab" data-view="history">History</button>
+    <button class="tab" data-view="models">Models</button>
+    <button class="tab" data-view="system">System</button>
+  </nav>
+  <div class="spacer"></div>
+  <span id="livePill" class="pill">connecting…</span>
+  <span id="controlPill" class="pill">—</span>
+</header>
+<main>
+  <section id="view-overview" class="view active">
+    <div class="card" style="margin-bottom:14px">
+      <div class="row between">
+        <div><h3 style="margin:0">Pipeline Controls</h3><div id="controlNote" class="small">Starting…</div></div>
+        <div class="row">
+          <button class="btn primary" onclick="control('start')">Start</button>
+          <button class="btn" onclick="control('pause')">Pause</button>
+          <button class="btn good" onclick="control('resume')">Resume</button>
+          <button class="btn danger" onclick="control('stop')">Stop</button>
+          <button class="btn" onclick="control('retry_deferred')">Retry Deferred</button>
+          <button class="btn" onclick="control('reprocess')">Reprocess Rejected</button>
+          <button class="btn" onclick="control('verify')">Run Verification</button>
+        </div>
+      </div>
+    </div>
+    <div id="overviewCards" class="grid cards"></div>
+    <div id="semanticBreakdown" class="card" style="margin-top:14px"></div>
+    <div id="optimizationPanel" class="card" style="margin-top:14px"></div>
+    <h2 class="section-title">Subscription Allowance &amp; Quotas <small>Unlimited Go models first; DeepSeek V4.1 Flash fallback only; Use balance must be OFF</small></h2>
+    <div id="allowancePanel" class="card" style="margin-bottom:14px"></div>
+    <h2 class="section-title">Live Worker Pool <small>up to 6 reverser + 6 checker slots, adaptive concurrency</small></h2>
+    <div id="workerCards" class="grid slots"></div>
+    <h2 class="section-title">Current Function Inspector <small>live candidate and verification evidence</small></h2>
+    <div id="overviewCurrent" class="card"></div>
+  </section>
+
+  <section id="view-current" class="view">
+    <div class="card"><div class="row between"><div><h2 id="currentTitle">No active function</h2><div id="currentSub" class="small"></div></div><button class="btn" onclick="refreshCurrent()">Refresh</button></div></div>
+    <div id="currentInspector" style="margin-top:14px"></div>
+  </section>
+
+  <section id="view-explorer" class="view">
+    <div class="card">
+      <div class="inputs">
+        <div class="field"><label>Search</label><input id="fq" type="search" placeholder="name, address, namespace" onkeydown="if(event.key==='Enter')loadExplorer(0)"></div>
+        <div class="field"><label>Status</label><select id="fstatus" onchange="loadExplorer(0)"><option value="">All statuses</option><option>matching</option><option>nonmatching</option><option>queued</option><option>in_progress</option><option>deferred</option><option>failed</option><option>unreconstructed</option></select></div>
+        <div class="field"><label>Subsystem</label><select id="fsubsystem" onchange="loadExplorer(0)"><option value="">All subsystems</option></select></div>
+        <div class="field"><label>Model used</label><select id="fmodel" onchange="loadExplorer(0)"><option value="">Any model</option></select></div>
+      </div>
+      <div class="row between" style="margin-top:12px"><div id="explorerCount" class="small"></div><button class="btn" onclick="loadExplorer(page)">Apply</button></div>
+    </div>
+    <div class="card" style="margin-top:14px;overflow:auto"><table><thead><tr><th>Address</th><th>Function</th><th>Size</th><th>Subsystem</th><th>Status</th><th>Attempts</th><th>Last result</th></tr></thead><tbody id="explorerRows"></tbody></table>
+      <div class="pager"><button class="btn" onclick="loadExplorer(page-1)">Prev</button><span id="pageInfo" class="small"></span><button class="btn" onclick="loadExplorer(page+1)">Next</button></div>
+    </div>
+  </section>
+
+  <section id="view-code" class="view">
+    <div class="card code-shell">
+      <aside class="code-sidebar">
+        <div class="code-side-head"><div><h3>Explorer</h3><div class="small">Read-only reconstructed source</div></div><span id="codeCount" class="pill">—</span></div>
+        <div class="code-filter">
+          <input id="codeSearch" type="search" placeholder="Search name, namespace, address…" oninput="scheduleCodeLoad()">
+          <div class="row">
+            <select id="codeKind" onchange="loadCodeCatalog(true)">
+              <option value="all">All code</option>
+              <option value="verified">Verified only</option>
+              <option value="matching">Exact matches</option>
+              <option value="equivalent">Semantic equivalent</option>
+              <option value="legacy">Legacy awaiting verification</option>
+              <option value="provisional">Provisional</option>
+            </select>
+            <button class="btn code-btn" onclick="clearCodeFilters()">Clear</button>
+          </div>
+        </div>
+        <div id="codeCategories" class="category-list"></div>
+        <div class="code-section-label"><span>FILES</span><span id="codePageInfo">—</span></div>
+        <div id="codeFileList" class="file-list"></div>
+        <div class="code-pager"><button class="btn code-btn" id="codePrev" onclick="codePage(-1)">Prev</button><button class="btn code-btn" id="codeNext" onclick="codePage(1)">Next</button></div>
+      </aside>
+      <div class="code-main">
+        <div id="codeTabs" class="code-tabs"></div>
+        <div class="code-toolbar">
+          <div id="codeBreadcrumbs" class="breadcrumbs">No file open</div>
+          <div class="row" style="gap:6px">
+            <button class="btn code-btn" id="codeFullBtn" onclick="toggleCodeFull()" style="display:none">Full file</button>
+            <button class="btn code-btn" id="codeWrapBtn" onclick="toggleCodeWrap()">Wrap</button>
+            <button class="btn code-btn" onclick="copyCode()">Copy</button>
+            <button class="btn code-btn" onclick="openActiveFunction()">Inspector</button>
+          </div>
+        </div>
+        <div class="code-editor" id="codeEditor"><div class="code-empty">Select a function from the Explorer to view its source</div></div>
+        <div class="code-statusbar"><span id="codeStatusLeft">Ready</span><span id="codeStatusRight">Read-only</span></div>
+      </div>
+      <aside class="code-info" id="codeInfo"><div class="small">Pick a function to inspect its source metadata, tags and status.</div></aside>
+    </div>
+  </section>
+
+  <section id="view-history" class="view">
+    <div class="card row between"><div class="row"><label class="small">Range</label><select id="range" onchange="loadHistory()"><option value="1h">Last hour</option><option value="24h" selected>Last 24 hours</option><option value="7d">Last 7 days</option><option value="30d">Last 30 days</option><option value="all">All time</option></select></div><button class="btn" onclick="loadHistory()">Refresh</button></div>
+    <div id="historyNote" class="small" style="margin-top:8px"></div>
+    <div class="grid two" style="margin-top:14px">
+      <div class="card"><h3>Decompilation & Exact Progress</h3><canvas id="chartProgress" class="chart"></canvas></div>
+      <div class="card"><h3>Accepted / Rejected Attempts per Day</h3><canvas id="chartDaily" class="chart"></canvas></div>
+      <div class="card"><h3>Throughput (accepted / attempts per hour)</h3><canvas id="chartThroughput" class="chart"></canvas></div>
+      <div class="card"><h3>Model Success Rates</h3><div id="modelRates"></div></div>
+    </div>
+  </section>
+
+  <section id="view-models" class="view">
+    <div class="grid two">
+      <div class="card"><h3>Role Assignment</h3><div class="inputs"><div class="field"><label>Reverser model</label><select id="revModel"></select></div><div class="field"><label>Checker model</label><select id="chkModel"></select></div></div><div class="row" style="margin-top:12px"><button class="btn primary" onclick="saveRoles()">Save roles</button></div></div>
+      <div class="card"><h3>Guardrails</h3><div class="small">Strict allowlist: Beam Contributor, Iceman Contributor Free, and SubQ Savant 1.4 Free (all OpenCode Go unlimited/free) are preferred at all times. Only DeepSeek V4.1 Flash (OpenCode Go) is permitted as fallback when none of the unlimited models are available. All other Zen/non-Go and subscription-limited Go models are removed. Use balance must be verified OFF; any paid API cost disables the model and pauses the worker. Contributor models are enabled only with your explicit data-policy consent.</div><label class="row" style="margin-top:12px"><input type="checkbox" id="trainConsent" onchange="saveModels()"> Allow models flagged training/unclear to receive source (explicit consent)</label></div>
+    </div>
+    <div class="card" style="margin-top:14px"><h3>Allowance &amp; Quotas</h3><div id="modelsAllowance"></div></div>
+    <div class="card" style="margin-top:14px"><h3>Available Permitted Models (Unlimited Go first, DeepSeek V4.1 Flash fallback)</h3><div id="modelList"></div></div>
+    <div class="card" style="margin-top:14px"><h3>Model Availability &amp; Rate-limit Status</h3><div id="modelHealth"></div></div>
+  </section>
+
+  <section id="view-system" class="view">
+    <div id="systemCards" class="grid cards"></div>
+    <div class="grid two" style="margin-top:14px">
+      <div class="card"><h3>Recent Model Probes / Calls</h3><div style="max-height:320px;overflow:auto"><table><thead><tr><th>Time</th><th>Model</th><th>OK</th><th>Cost</th><th>Latency</th><th>Error</th></tr></thead><tbody id="probeRows"></tbody></table></div></div>
+      <div class="card"><h3>Compiler & Toolchain Settings</h3><div class="field"><label>Compiler concurrency (1-4)</label><input id="compilerConc" type="number" min="1" max="4" value="1"></div><div class="field"><label>Max AI workers (1-16 adaptive)</label><input id="maxConc" type="number" min="1" max="16" value="8"></div><div class="row" style="margin-top:12px"><button class="btn" onclick="saveConcurrency()">Save</button><button class="btn" onclick="loadCommits()">Refresh commits</button></div><div id="commits" style="margin-top:12px"></div></div>
+    </div>
+  </section>
+</main>
+
+<div id="modal" class="modal" onclick="if(event.target===this)closeModal()"><div class="modal-card" id="modalCard"></div></div>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+async function api(path,opts={}){const r=await fetch(path,{credentials:'same-origin',headers:{'Content-Type':'application/json',...(opts.headers||{})},...opts});if(!r.ok)throw new Error((await r.text()).slice(0,300));return r.json();}
+function toast(msg){const p=$('livePill');p.textContent=msg;setTimeout(()=>{},0);}
+function fmtPct(v){return (Number(v)||0).toFixed(2)+'%'}
+function fmtDur(s){s=Math.max(0,Math.floor(Number(s)||0));const d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60),ss=s%60;return (d?d+'d ':'')+(h||d?h+'h ':'')+(m||h||d?m+'m ':'')+ss+'s'}
+function fmtEta(h){if(h==null)return 'n/a';if(h<1)return Math.round(h*60)+'m';if(h<48)return h.toFixed(1)+'h';return (h/24).toFixed(1)+'d'}
+function badge(st){const s=String(st||'').toLowerCase();const cls=s.includes('match')||s==='accepted'||s==='pass'||s==='running'||s==='active'?'good':s.includes('fail')||s.includes('reject')||s==='stopped'||s==='error'?'bad':s.includes('pause')||s.includes('defer')||s.includes('lease')?'warn':'';return `<span class="pill ${cls}">${esc(st||'—')}</span>`}
+function highlight(code,lang){let s=esc(code||'');if(lang==='asm'){s=s.replace(/^0x[0-9a-fA-F]+:/gm,m=>`<span class="tok-m">${m}</span>`).replace(/\b(r\d+|lr|pc|sp|s\d+)\b/g,'<span class="tok-n">$1</span>');}else{s=s.replace(/\/\/[^\n]*|\/\*[\s\S]*?\*\//g,m=>`<span class="tok-c">${m}</span>`).replace(/\b(uint8_t|uint16_t|uint32_t|int8_t|int16_t|int32_t|const|static|return|if|else|extern|void|bool|for|while)\b/g,'<span class="tok-k">$1</span>').replace(/\b(0x[0-9a-fA-F]+|\d+)\b/g,'<span class="tok-n">$1</span>').replace(/"([^"]*)"/g,'<span class="tok-s">"$1"</span>');}return s}
+
+function metricCard(label,value,sub='',cls=''){return `<div class="card"><h3>${esc(label)}</h3><div class="metric ${cls}">${esc(value)}</div><div class="sub">${esc(sub)}</div></div>`}
+function renderOverview(d){
+  const p=d.progress,s=d.service,m=d.models;
+  $('controlPill').textContent=`worker: ${s.worker_state} · ${s.worker_alive?'alive':'offline'}`;
+  $('controlPill').className='pill '+(s.worker_alive?'good':'bad');
+  $('controlNote').textContent=`Uptime ${fmtDur(s.uptime_seconds)} · PID ${s.pid||'—'} · ${m.reverser||'—'} / ${m.checker||'—'}`;
+  $('overviewCards').innerHTML=[
+    metricCard('Exact ARM Matches',fmtPct(p.matching_pct ?? p.exact_pct),`${p.matching ?? p.exact} / ${p.total} byte-identical MATCHING`,'good'),
+    metricCard('Bounded Behavioral Verification',fmtPct(p.bounded_behavioral_verified_pct),`${p.bounded_behavioral_verified ?? 0} / ${p.total} EQUIVALENT with evidence · historical claims ${p.historical_behavioral_claims ?? 0} · independently reproduced v2 ${p.independently_reproduced_verified ?? 0}`,'cyan'),
+    metricCard('Legacy Source Awaiting Verification',fmtPct(p.legacy_awaiting_pct),`${p.legacy_awaiting_verification ?? 0} / ${p.total} source/compile preserved, behavioral verification pending`,'amber'),
+    metricCard('Provisional Implementations',fmtPct(p.provisional_pct),`${p.provisional ?? 0} / ${p.total} static-reviewed, not integrated or verified`,'amber'),
+    metricCard('Total Reconstructed Source',fmtPct(p.total_reconstructed_pct),`${p.total_reconstructed ?? 0} / ${p.total} unique verified + legacy + provisional functions`,'purple'),
+    metricCard('Fully Linked Coverage',fmtPct(p.fully_linked_pct),`${p.linked_bytes} / ${p.inventory_bytes} inventory bytes (source-byte weighted)`,'cyan'),
+    metricCard('x86-64 Compilation',fmtPct(p.x86_pct),`${p.x86_compiled ?? 0} / ${p.total} successful standalone compile`,'cyan'),
+    metricCard('x86-64 Portability',`${p.portable_x86_clean ?? 0} clean`,`${p.x86_compiles_32bit_assumptions ?? 0} with 32-bit assumptions · ${p.x86_portability_unclassified ?? 0} unclassified · ${p.x86_portability_blocked ?? 0} blocked · compile is not runtime compatibility`,'amber'),
+    metricCard('Runtime-Ready Functions',`${p.runtime_ready ?? 0}`,fmtPct(p.runtime_ready_pct)+' of inventory · linked runtime activation','good'),
+    metricCard('Runtime-Tested Functions',`${p.runtime_tested ?? 0}`,fmtPct(p.runtime_tested_pct)+' of inventory · observed runtime evidence','good'),
+    metricCard('Remaining Unreconstructed',p.remaining,`${p.completed_today} today · ${p.completed_week} this week`),
+    metricCard('Verified Functions / Hour',`${Number(p.verified_per_hour_1h ?? p.reconstructions_per_hour ?? 0).toFixed(2)} / h`,`1h ${Number(p.verified_per_hour_1h ?? 0).toFixed(2)}/h · 6h ${Number(p.verified_per_hour_6h ?? 0).toFixed(2)}/h · 24h ${Number(p.verified_per_hour_24h ?? 0).toFixed(2)}/h · rolling ETA ${fmtEta((d.optimization||{}).rolling_completion_hours)}`,'amber'),
+    metricCard('Actual Active Concurrency',`${p.active_concurrency ?? 0} active`, `${p.configured_concurrency ?? 0} configured · ${(p.queue_starvation||{}).stale_in_progress ?? 0} stale tasks`,'purple'),
+    metricCard('Previously Rejected → Accepted',p.previously_rejected_accepted ?? 0,'NONMATCHING accepted via independent semantic verification','good'),
+    metricCard('Accounting Revision',p.accounting_revision||'legacy','unique normalized identities; historical snapshots retained','cyan'),
+    metricCard('Since Install',`+${p.gain_source_since_install} / +${p.gain_exact_since_install}`, 'source / exact gained'),
+    metricCard('Attempt Success',fmtPct(p.success_rate),`${p.accepted_total} accepted · ${p.attempts_total} attempts`,'good'),
+    metricCard('Attempt Failure',fmtPct(p.failure_rate),`${p.attempts_total-p.accepted_total} failed/rejected/errors`,'bad'),
+    metricCard('Permitted Models',`${m.available_enabled} / ${m.enabled}`, `unlimited first · fallback guarded`),
+    metricCard('DeepSeek Fallback Left',formatGoLeft(d.allowance),goAllowanceSub(d.allowance),'cyan'),
+    metricCard('Additional Paid Spend','$'+Number(m.paid_estimated||0).toFixed(2),'must remain zero','good'),
+    metricCard('Git Commits',p.commits,'branch autonomous/decomp')
+  ].join('');
+  renderSemanticBreakdown($('semanticBreakdown'),p);
+  renderFailureSeparation($('semanticBreakdown'),d.failure_separation_24h||d.failure_separation||{});
+  renderOptimization($('optimizationPanel'),d.optimization||{});
+  renderAllowance($('allowancePanel'),d.allowance||{});
+  renderWorkers(d.workers||{});renderCurrentPanel($('overviewCurrent'),d.current||null,true);
+}
+function renderSemanticBreakdown(el,p){if(!el)return;const recent=p.reclassified_recent||[];el.innerHTML=`<h3>Functionality-First Acceptance Breakdown <small>unique normalized identities · exact ARM matches · bounded behavioral verification with recorded evidence · legacy source awaiting verification · separate provisional implementations</small></h3><div class="grid cards"><div class="metric" style="font-size:22px">${p.matching ?? p.exact} <span class="small">EXACT ARM</span></div><div class="metric" style="font-size:22px">${p.bounded_behavioral_verified ?? 0} <span class="small">BOUNDED BEHAVIORALLY VERIFIED</span></div><div class="metric" style="font-size:22px">${p.legacy_awaiting_verification ?? 0} <span class="small">LEGACY AWAITING VERIFICATION</span></div><div class="metric" style="font-size:22px">${p.provisional ?? 0} <span class="small">PROVISIONAL</span></div><div class="metric" style="font-size:22px">${p.total_reconstructed ?? 0} <span class="small">TOTAL RECONSTRUCTED SOURCE</span></div><div class="metric" style="font-size:22px">${p.historical_behavioral_claims ?? 0} <span class="small">HISTORICAL CLAIMS</span></div><div class="metric" style="font-size:22px">${p.independently_reproduced_verified ?? 0} <span class="small">INDEPENDENTLY REPRODUCED v2 EVIDENCE</span></div><div class="metric" style="font-size:22px">${p.previously_rejected_accepted ?? 0} <span class="small">PREVIOUSLY REJECTED → VERIFIED</span></div></div><div class="small" style="margin-top:10px">Semantic verifier v4: strict external-call target mapping, trusted return signatures, 64-bit returns, pointer/scalar scenarios, external-data/callee side-effect checks, boundary/fallthrough handling, and callee-saved ABI checks. Behavioral verification is bounded by finite deterministic scenarios and is not a formal equivalence proof; compile success and runtime readiness are tracked separately.</div>${recent.length?('<div class="small" style="margin-top:10px"><b>Recent verified acceptances (formerly NONMATCHING):</b></div>'+recent.map(r=>`<div class="row between small" style="padding:5px 0;border-bottom:1px solid #1d294d"><span><span class="mono addr">${esc(r.address)}</span> ${esc(r.qualified_name||'')}</span><span>${badge(r.tier||'EQUIVALENT')} ${esc(r.stage||'')}</span></div>`).join('')):''}`}
+function renderFailureSeparation(el,fs){if(!el||!fs.total_attempts)return;const b=fs.failure_buckets||{},dt=fs.failure_details||{};const sub=(k)=>Number(dt[k]||0);el.insertAdjacentHTML('beforeend',`<h3 style="margin-top:16px">Attempt Accounting (last 24h) <small>infrastructure/timeout errors, provisional, duplicate retries and genuine reconstruction failures separated</small></h3><div class="grid cards"><div class="metric" style="font-size:22px">${fs.accepted??0} <span class="small">ACCEPTED</span></div><div class="metric" style="font-size:22px">${fs.provisional_candidates??0} <span class="small">PROVISIONAL</span></div><div class="metric" style="font-size:22px">${fs.infrastructure_errors??0} <span class="small">INFRA ERRORS</span></div><div class="metric" style="font-size:22px">${fs.duplicate_attempts??0} <span class="small">DUPLICATE RETRIES</span></div><div class="metric" style="font-size:22px">${b.validator_or_schema_rejections??0} <span class="small">VALIDATOR/SCHEMA</span></div><div class="metric" style="font-size:22px">${b.historical_exact_policy_rejections??0} <span class="small">LEGACY EXACT POLICY</span></div><div class="metric" style="font-size:22px">${fs.genuine_reconstruction_failures??0} <span class="small">GENUINE RECONSTRUCTION</span></div><div class="metric" style="font-size:22px">${Number(fs.corrected_acceptance_rate||0).toFixed(1)}% <span class="small">CORRECTED ACCEPTANCE</span></div></div><div class="small" style="margin-top:10px">Infrastructure breakdown: timeout ${sub('infra_api_timeout')} · rate-limit ${sub('infra_api_rate_limit')} · empty/provider/stream ${sub('infra_api_empty')+sub('infra_api_provider_or_stream_error')} · checker empty/invalid ${sub('infra_checker_invalid_or_empty_response')} · total duplicate retries incl. infra ${fs.duplicate_attempts_all??0} · genuine compile ${sub('genuine_compile_failed')} · semantic ${sub('genuine_semantic_mismatch')} · checker ${sub('genuine_checker_reject')} · corrected rate uses actionable non-infra non-duplicate attempts (${fs.actionable_attempts??0}).</div>`)}
+function renderOptimization(el,o){if(!el)return;const bench=o.benchmark_latest&&o.benchmark_latest.metrics||{};const base=o.benchmark_baseline&&o.benchmark_baseline.metrics||{};const prov=(o.providers||[]).map(p=>`<span class="pill ${p.operational?'good':'warn'}">${esc(p.id.split('/').pop())}: ${p.operational?'operational':'circuit '+esc(p.circuit_state||'open')}${p.circuit_reason?' ('+esc(String(p.circuit_reason).slice(0,24))+')':''}${p.cooldown_seconds?` ${p.cooldown_seconds}s`:''} · ${p.requests_last_hour}/h ${Number(p.success_rate_1h||0).toFixed(0)}% ok · ${Math.round(Number(p.avg_ok_latency_ms||p.avg_latency_ms||0)/100)/10}s</span>`).join(' ');const deps=(o.dependency_groups_top||[]).slice(0,6).map(g=>`<span class="pill">${esc(g.sample||g.group_key)} (${g.function_count}${g.unlocked?' unlocked':''})</span>`).join(' ');const cards=[
+ metricCard('Reconstructed w/o AI',o.reconstructed_without_ai??0,'deterministic transpiler / repairs','good'),
+ metricCard('Reconstructed by AI',o.reconstructed_by_ai??0,'model-assisted','cyan'),
+ metricCard('Accepted w/o Checker',o.accepted_without_checker??0,'objectively verified, no checker request','good'),
+ metricCard('Avg Functions / AI Request',o.avg_functions_per_ai_request??0,`${o.ai_reverser_requests??0} reverser calls`,'purple'),
+ metricCard('Batch Acceptance Rate',(o.batch_acceptance_rate??0)+'%',`${o.ai_functions_accepted??0}/${o.ai_functions_sent??0} functions`,'amber'),
+ metricCard('Compilation Throughput',(o.compilation_throughput_per_hour??0)+' / h',`${o.compilation_success_rate??0}% ok · avg ${o.compilation_avg_ms??0} ms`,'cyan'),
+ metricCard('Semantic Verification Throughput',(o.semantic_verification_throughput_per_hour??0)+' / h',`${o.semantic_pass_rate??0}% pass · avg ${o.semantic_avg_ms??0} ms`,'good'),
+ metricCard('Provider Utilization',(o.provider_utilization_pct??0)+'%',`${o.actual_active_concurrency??o.active_workers??0} active / ${o.configured_concurrency??o.max_workers??0} configured · max ${o.max_workers??0}`,'purple'),
+ metricCard('API Success Rate (1h)',`${Number((o.api_stats||{})['1h']?.success_rate||0).toFixed(1)}%`,`${(o.api_stats||{})['1h']?.ok||0}/${(o.api_stats||{})['1h']?.calls||0} calls · timeout ${(o.api_stats||{})['1h']?.timeouts||0} · no-route ${(o.api_stats||{})['1h']?.no_route||0}`,'cyan'),
+ metricCard('API Latency (1h)',`${Math.round(Number((o.api_stats||{})['1h']?.avg_ok_latency_ms||0)/100)/10}s`,`avg ok · p80 ${Math.round(Number((o.api_stats||{})['1h']?.p80_ok_latency_ms||0)/100)/10}s · overall ${Math.round(Number((o.api_stats||{})['1h']?.avg_latency_ms||0)/100)/10}s`,'amber'),
+ metricCard('Stale Tasks',(o.queue_starvation||{}).stale_in_progress??0,`${(o.queue_starvation||{}).overdue_deferred??0} overdue deferred · max ${Number((o.queue_starvation||{}).overdue_max_hours||0).toFixed(1)}h · suppressed ${(o.queue_starvation||{}).duplicate_suppressed??0}`,'amber'),
+ metricCard('Deterministic Templates',o.deterministic_template_accepted??0,`${o.strategy_performance?o.strategy_performance.length:0} strategy/complexity cells`,'good'),
+ metricCard('x86-64 Portability',`${o.portable_x86_clean??0} clean`,`${o.x86_compiles_32bit_assumptions??0} with 32-bit assumptions · ${o.x86_portability_unclassified??0} unclassified · compile-clean is not runtime compatibility`,'cyan'),
+ metricCard('Current Bottleneck',o.current_bottleneck||'balanced','live heuristic','amber'),
+ metricCard('Dependency Groups Unlocked',`${o.dependency_groups_unlocked??0}/${o.dependency_groups_total??0}`,'high-impact classes/globals/symbols','cyan'),
+ metricCard('Rolling Completion ETA',fmtEta(o.rolling_completion_hours),`1h ${o.rate_1h??0}/h · 3h ${o.rate_3h??0}/h · overall ${o.verified_per_hour??0}/h`,'amber'),
+ metricCard('Before → After Optimization',`${base.accepted_last_hour??base.accepted_total??0} → ${bench.accepted_last_hour??bench.accepted_total??0}`, `verified/h rolling compare · baseline #${o.benchmark_baseline?.id??'—'} · latest #${o.benchmark_latest?.id??'—'}`, 'good')
+].join('');
+ el.innerHTML=`<h3>Aggressive Throughput Optimization <small>real reconstruction outcomes · strategy: ${esc((o.scheduler||{}).strategy||'balanced')} · batch target ${esc((o.scheduler||{}).batch_target||12)}</small></h3><div class="grid cards">${cards}</div><div class="small" style="margin-top:10px"><b>Providers:</b> ${prov||'none'}</div><div class="small" style="margin-top:6px"><b>Top dependency groups:</b> ${deps||'none'}</div><div class="small" style="margin-top:6px">Baseline benchmark compare: ${o.benchmark_baseline?esc(new Date(o.benchmark_baseline.ts*1000).toLocaleString()+' · '+o.benchmark_baseline.strategy):'pending'} → ${o.benchmark_latest?esc(new Date(o.benchmark_latest.ts*1000).toLocaleString()+' · '+o.benchmark_latest.strategy):'pending'}</div><div class="small" style="margin-top:6px"><b>Strategy acceptance (accepted/total by complexity):</b> ${(o.strategy_performance||[]).slice(0,12).map(x=>esc(x.strategy+'/'+x.complexity)+': '+x.accepted+'/'+x.total+' ('+x.acceptance_rate+'%)').join(' · ')||'none yet'}</div>`}
+function formatGoLeft(a){const u=[a.rolling,a.weekly,a.monthly].map(x=>100-Number((x||{}).percent||0));return a.ok?Math.min(...u).toFixed(0)+'%':'n/a'}
+function goAllowanceSub(a){if(!a.ok)return a.error||'Go usage unavailable';return `Use balance: ${a.use_balance===false?'OFF (safe)':a.use_balance===true?'ON (Go fallback blocked)':'unverified'} · ${a.active_concurrency||1}/${a.max_concurrency||6} slots`}
+function fmtReset(ts){if(!ts)return '—';const d=new Date(ts);if(isNaN(d))return String(ts);const diff=(d-Date.now())/1000;if(diff<=0)return 'reset due';return d.toLocaleString()+' ('+fmtDur(diff)+')'}
+function meterRow(label,m){const pct=Number((m||{}).percent||0);const cls=pct>=95?'bad':pct>=80?'warn':'';return `<div class="row between"><b>${label}</b><span>${pct.toFixed(0)}% used · ${(100-pct).toFixed(0)}% left</span></div><div class="allowbar"><i style="width:${Math.min(100,pct)}%"></i></div><div class="small" style="margin-top:-6px;margin-bottom:10px">Resets: ${esc(fmtReset((m||{}).resetsAt))}</div>`}
+function renderAllowance(el,a){if(!el)return;const free=a.free_models||{},gm=a.go_models||{};const rl=(free.rate_limited||[]).slice(0,4).map(x=>`${x.id} (reset ${fmtReset(x.until*1000)})`).join(' · ')||'none';el.innerHTML=`<div class="grid three"><div><h3>DeepSeek Fallback Allowance (used only if unlimited unavailable)</h3>${meterRow('5-hour rolling',a.rolling)}${meterRow('Weekly (Mon 00:00 UTC)',a.weekly)}${meterRow('Monthly',a.monthly)}</div><div><h3>Permitted Model Availability</h3><div class="row" style="margin-bottom:8px">${badge(a.ok?'usage verified':'usage unavailable')}${badge(a.use_balance===false?'Use balance OFF':a.use_balance===true?'Use balance ON — BLOCKED':'Use balance unverified')}</div><div class="small">Unlimited Go models: <b>${free.available||0}</b> available / ${free.enabled||0} enabled / ${free.total||0} permitted</div><div class="small" style="margin-top:6px">Unlimited Go rate-limited/cooldown: ${esc(rl)}</div><div class="small" style="margin-top:6px">DeepSeek fallback: <b>${gm.available||0}</b> available / ${gm.enabled||0} enabled</div><div class="small" style="margin-top:6px">Go fallback: ${badge(a.go_fallback_safe?'eligible':'blocked')} · auto-resume: ${esc(a.auto_resume_at?fmtReset(a.auto_resume_at*1000):'when quota resets')}</div></div><div><h3>Spend &amp; Billing Safety</h3><div class="metric good" style="font-size:22px">$${Number(a.additional_spend_usd||0).toFixed(4)}</div><div class="sub">additional paid API spend (must be $0.00)</div><div class="small" style="margin-top:10px">Go prepaid balance: $${Number((a.billing||{}).balance_usd||0).toFixed(2)} · available: $${Number((a.billing||{}).available_usd||0).toFixed(2)}</div><div class="small" style="margin-top:6px">Last refreshed: ${esc(a.fetched_at?new Date(a.fetched_at*1000).toLocaleString():'never')}</div></div></div>`}
+function slotHtml(s){const cls=(s.role==='checker'?'checker ':'')+(['idle','paused','stopped'].includes(s.status)?'idle':'');return `<div class="card worker ${cls}"><div class="row between"><h3>${esc(s.role)} #${s.slot+1}</h3>${badge(s.status||'idle')}</div><div class="status">${esc(s.status||'idle')}</div><div class="small">Model</div><div class="mono ellipsis">${esc(s.model||'—')}</div><div class="small" style="margin-top:6px">Function</div><div class="name ellipsis">${s.address?`<span class="addr mono">${esc(s.address)}</span> `:''}${esc(s.name||'—')}</div><div class="row between small" style="margin-top:6px"><span>Stage: <b>${esc(s.stage||'—')}</b></span><span>${fmtDur(s.elapsed_seconds)}</span></div><pre style="max-height:60px">${esc(s.recent_output||'')}</pre></div>`}
+function renderWorkers(w){const slots=w.slots||[];$('workerCards').innerHTML=slots.length?slots.map(slotHtml).join(''):['reverser','checker'].map(role=>slotHtml({role,slot:0,...(w[role]||{status:'idle'})})).join('');}
+
+function attemptHtml(a,idx){const c=a.context||{},cand=a.candidate||{};return `<details ${idx===0?'open':''}><summary>Attempt ${a.attempt_no} · cycle ${a.cycle} · ${badge(a.result)} · ${esc(a.reverser_model)} → ${esc(a.checker_model)} <span class="small">${esc(a.finished_at||'')}</span></summary><div class="detail-body">
+  <div class="row small"><span>Tier: <b>${esc(a.tier||'')}</b></span><span>Matched: <b>${a.matched_bytes}/${a.total_bytes}</b></span><span>Cost: $${Number(a.cost||0).toFixed(4)}</span><span>Stage: ${esc(a.stage)}</span></div>
+  <div class="small">Semantic verification evidence</div><pre>${esc(JSON.stringify(a.verification||{},null,2))}</pre>
+  <div class="small">Checker feedback</div><pre>${esc(JSON.stringify(a.checker||{},null,2))}</pre>
+  <div class="small">AI candidate C/C++</div><pre>${highlight(a.candidate_source||'','cpp')}</pre>
+  <div class="small">Compiler output / binary diff</div><pre>${esc(a.compiler_output||'')}</pre>
+  <details><summary>Original ARM assembly & context</summary><div class="detail-body"><pre>${highlight((c.assembly||[]).join('\n'),'asm')}</pre><details><summary>Ghidra pseudocode / catalog facts</summary><pre>${esc(c.ghidra_pseudocode||JSON.stringify({prototype:c.prototype,known_symbols:c.known_symbols_referenced,globals:c.globals_referenced,strings:c.strings_referenced},null,2))}</pre></details><pre>${esc(JSON.stringify(cand,null,2))}</pre></div></details>
+</div></details>`}
+function renderCurrentPanel(el,d,compact=false){if(!d||!d.function){el.innerHTML='<h3>Current function</h3><div class="small">Worker is idle — waiting for the next candidate.</div>';return;}const f=d.function;el.innerHTML=`<div class="row between"><div><div class="addr mono">${esc(d.address)}</div><div class="name">${esc(f.qualified_name||f.name)}</div><div class="small">${esc(f.prototype||'')}</div></div><div class="row">${badge(f.status)}<span class="pill">${f.size} bytes</span><span class="pill">${esc(f.subsystem||'')}</span></div></div>${(d.attempts||[]).slice(0,compact?3:12).map(attemptHtml).join('')||'<div class="small" style="margin-top:10px">No attempts yet.</div>'}`}
+async function refreshCurrent(){const d=await api('/api/current');renderCurrentPanel($('currentInspector'),d);const t=$('currentTitle');t.textContent=d.address?`${d.address} · ${(d.function||{}).qualified_name||''}`:'No active function';$('currentSub').textContent=d.function?`${d.function.prototype||''} · ${d.function.size} bytes · ${d.function.status}`:'Waiting for candidate';}
+
+let page=0,pageSize=50,modelListCache=[];
+async function loadExplorer(p=0){page=Math.max(0,p);const q=$('fq').value,st=$('fstatus').value,sub=$('fsubsystem').value,model=$('fmodel').value;const d=await api(`/api/functions?q=${encodeURIComponent(q)}&status=${encodeURIComponent(st)}&subsystem=${encodeURIComponent(sub)}&model=${encodeURIComponent(model)}&limit=${pageSize}&offset=${page*pageSize}`);$('explorerCount').textContent=`${d.total} matching functions · showing ${d.functions.length}`;$('explorerRows').innerHTML=d.functions.map(f=>`<tr onclick="openFunction('${f.address}')"><td class="mono addr">${f.address}</td><td><div class="name">${esc(f.qualified_name||f.name)}</div><div class="small">${esc(f.namespace||'')}</div></td><td>${f.size}</td><td>${esc(f.subsystem||'')}</td><td>${badge(f.status)}</td><td>${f.attempts||0}</td><td class="small">${f.last_attempt?esc(f.last_attempt.result+' · '+f.last_attempt.reverser_model):'—'}</td></tr>`).join('')||'<tr><td colspan="7" class="small">No functions match filters.</td></tr>';$('pageInfo').textContent=`Page ${page+1} / ${Math.max(1,Math.ceil(d.total/pageSize))}`;
+ if(d.subsystems.length&&$('fsubsystem').options.length<=1){$('fsubsystem').innerHTML='<option value="">All subsystems</option>'+d.subsystems.map(s=>`<option>${esc(s)}</option>`).join('');}}
+async function openFunction(addr){const d=await api('/api/functions/'+addr);$('modalCard').innerHTML=`<div class="row between"><div><div class="addr mono">${esc(d.function.address)}</div><h2>${esc(d.function.qualified_name||d.function.name)}</h2><div class="small">${esc(d.function.prototype||'')}</div></div><button class="btn" onclick="closeModal()">Close</button></div><div class="row" style="margin:12px 0">${badge(d.function.status)}<span class="pill">${d.function.size} bytes</span><span class="pill">${esc(d.function.subsystem||'')}</span>${d.queue?badge('queue:'+d.queue.state):''}</div>${d.attempts.map((a,i)=>attemptHtml(a,i)).join('')||'<div class="small">No attempts recorded yet.</div>'}`;$('modal').classList.add('open');}
+function closeModal(){$('modal').classList.remove('open')}
+
+const codeState={q:'',category:'all',kind:'all',limit:80,offset:0,tabs:[],active:null,wrap:false,catalog:null,debounce:null,loading:false};
+function codeActiveTab(){return codeState.tabs.find(t=>t.address===codeState.active)||null;}
+function scheduleCodeLoad(){clearTimeout(codeState.debounce);codeState.debounce=setTimeout(()=>loadCodeCatalog(true),200);}
+function clearCodeFilters(){$('codeSearch').value='';$('codeKind').value='all';codeState.q='';codeState.kind='all';codeState.category='all';codeState.offset=0;loadCodeCatalog(false);}
+async function loadCodeCatalog(reset){
+  if(codeState.loading)return;
+  codeState.loading=true;
+  if(reset)codeState.offset=0;
+  codeState.q=$('codeSearch').value.trim();codeState.kind=$('codeKind').value;codeState.category=codeState.category||'all';
+  try{
+    const d=await api(`/api/code/catalog?q=${encodeURIComponent(codeState.q)}&category=${encodeURIComponent(codeState.category)}&kind=${encodeURIComponent(codeState.kind)}&limit=${codeState.limit}&offset=${codeState.offset}`);
+    codeState.catalog=d;
+    if(codeState.category!=='all'&&!d.categories.some(c=>c.key===codeState.category))codeState.category='all';
+    renderCodeCategories(d.categories||[]);
+    renderCodeFiles(d);
+    $('codeCount').textContent=`${d.total} files`;
+    const start=d.total?d.offset+1:0,end=Math.min(d.total,d.offset+(d.rows||[]).length);
+    $('codePageInfo').textContent=`${start}–${end} of ${d.total}`;
+    $('codePrev').disabled=d.offset<=0;$('codeNext').disabled=d.offset+(d.rows||[]).length>=d.total;
+    if(!codeActiveTab()&&d.rows&&d.rows.length)openCodeFile(d.rows[0].address);
+  }catch(e){$('codeFileList').innerHTML=`<div class="small" style="padding:8px;color:var(--red)">${esc(e.message)}</div>`;}
+  finally{codeState.loading=false;}
+}
+function renderCodeCategories(cats){
+  const el=$('codeCategories');if(!el)return;
+  el.innerHTML=cats.map(c=>`<div class="cat-item ${codeState.category===c.key?'active':''}" style="--cat-color:${c.color||'#39d5ff'}" title="${esc(c.description||'')}" onclick="selectCodeCategory('${esc(c.key)}')"><span class="cat-dot"></span><span>${esc(c.label)}</span><span class="cat-count">${c.count}</span></div>`).join('');
+}
+function selectCodeCategory(key){codeState.category=key;codeState.offset=0;loadCodeCatalog(false);}
+function codePage(delta){const d=codeState.catalog;const max=Math.max(0,d.total-d.limit);codeState.offset=Math.max(0,Math.min(max,codeState.offset+delta*codeState.limit));loadCodeCatalog(false);}
+function renderCodeFiles(d){
+  const el=$('codeFileList');if(!el)return;
+  const rows=d.rows||[];if(!rows.length){el.innerHTML='<div class="small" style="padding:10px">No matching source files.</div>';return;}
+  el.innerHTML=rows.map(r=>{
+    const active=codeState.active===r.address?'active':'';
+    const tier=String(r.tier||'').toUpperCase();
+    const icon=(r.language==='cpp'||r.language==='c')?'C++':'SRC';
+    return `<div class="file-item ${active}" onclick="openCodeFile('${esc(r.address)}')"><span class="file-badge">${icon}</span><span class="file-tier ${esc(tier)}"></span><div class="file-meta"><div class="file-name">${esc(r.qualified_name||r.name||r.address)}</div><div class="file-addr">${esc(r.address)}${r.namespace?` · ${esc(r.namespace)}`:''}</div></div></div>`;
+  }).join('');
+}
+async function openCodeFile(address,forceReload=false){
+  if(!address)return;
+  let tab=codeState.tabs.find(t=>t.address===address);
+  if(tab&&!forceReload){codeState.active=address;renderCodeTabs();renderCodeCurrent();renderCodeFiles(codeState.catalog||{rows:[]});return;}
+  try{
+    const data=await api(`/api/code/source?address=${encodeURIComponent(address)}`);
+    if(tab){tab.data=data;tab.full=false;}else{tab={address,data,full:false};codeState.tabs.push(tab);if(codeState.tabs.length>7)codeState.tabs.shift();}
+    codeState.active=address;
+    renderCodeTabs();renderCodeCurrent();renderCodeFiles(codeState.catalog||{rows:[]});
+  }catch(e){$('codeEditor').innerHTML=`<div class="code-empty" style="color:var(--red)">${esc(e.message)}</div>`;}
+}
+function renderCodeTabs(){
+  const el=$('codeTabs');if(!el)return;
+  if(!codeState.tabs.length){el.innerHTML='<div class="small" style="padding:9px 12px">No open tabs</div>';return;}
+  el.innerHTML=codeState.tabs.map(t=>{const d=t.data||{};const nm=String(d.qualified_name||d.name||t.address).split('::').pop();return `<div class="code-tab ${codeState.active===t.address?'active':''}" onclick="activateCodeTab('${esc(t.address)}')"><span class="file-badge">C++</span><span class="tab-title" title="${esc(d.qualified_name||t.address)}">${esc(nm)}</span><span class="tab-close" onclick="closeCodeTab(event,'${esc(t.address)}')">×</span></div>`;}).join('');
+}
+function activateCodeTab(address){codeState.active=address;renderCodeTabs();renderCodeCurrent();renderCodeFiles(codeState.catalog||{rows:[]});}
+function closeCodeTab(e,address){e.stopPropagation();const i=codeState.tabs.findIndex(t=>t.address===address);if(i<0)return;codeState.tabs.splice(i,1);if(codeState.active===address)codeState.active=codeState.tabs.length?codeState.tabs[Math.min(i,codeState.tabs.length-1)].address:null;renderCodeTabs();renderCodeCurrent();renderCodeFiles(codeState.catalog||{rows:[]});}
+function codeTok(cls,txt){return `<span class="${cls}">${esc(txt)}</span>`;}
+function highlightCodeLine(line,lang,state){
+  if(line==='' )return ' ';
+  if(lang==='asm'){
+    let s=esc(line);s=s.replace(/^0x[0-9a-fA-F]+:/gm,m=>`<span class="tok-m">${m}</span>`).replace(/\b(r\d+|lr|pc|sp|s\d+|d\d+)\b/g,'<span class="tok-n">$1</span>');return s;
+  }
+  const kw=new Set(('alignas alignof and and_eq asm auto bitand bitor bool break case catch char char16_t char32_t class compl concept const constexpr const_cast continue co_await co_return co_yield decltype default delete do double dynamic_cast else enum explicit export extern false float for friend goto if inline int long mutable namespace new noexcept not not_eq nullptr operator or or_eq private protected public register reinterpret_cast requires return short signed sizeof static static_assert static_cast struct switch template this thread_local throw true try typedef typeid typename union unsigned using virtual void volatile wchar_t while xor xor_eq').split(' '));
+  const types=new Set('uint8_t int8_t uint16_t int16_t uint32_t int32_t uint64_t int64_t uintptr_t intptr_t size_t ssize_t ptrdiff_t FILE'.split(' '));
+  let out='',i=0,n=line.length;
+  while(i<n){
+    if(state.inBlock){const idx=line.indexOf('*/',i);if(idx<0){out+=codeTok('tok-c',line.slice(i));break;}out+=codeTok('tok-c',line.slice(i,idx+2));i=idx+2;state.inBlock=false;continue;}
+    if(line.startsWith('//',i)){out+=codeTok('tok-c',line.slice(i));break;}
+    if(line.startsWith('/*',i)){const idx=line.indexOf('*/',i+2);if(idx<0){state.inBlock=true;out+=codeTok('tok-c',line.slice(i));break;}out+=codeTok('tok-c',line.slice(i,idx+2));i=idx+2;continue;}
+    const ch=line[i];
+    if(ch==='"'||ch==="'"){let j=i+1;while(j<n){if(line[j]==='\\'){j+=2;continue;}if(line[j]===ch){j++;break;}j++;}out+=codeTok('tok-s',line.slice(i,j));i=j;continue;}
+    if(ch==='#'&&line.slice(0,i).trim()===''){out+=codeTok('tok-p',line.slice(i));break;}
+    const rest=line.slice(i);
+    const num=rest.match(/^(?:0[xX][0-9a-fA-F]+|\d+(?:\.\d*)?(?:[eE][+-]?\d+)?[fFlLuU]*)/);
+    if(num){out+=codeTok('tok-n',num[0]);i+=num[0].length;continue;}
+    const id=rest.match(/^[A-Za-z_][A-Za-z0-9_]*/);
+    if(id){const tok=id[0];if(kw.has(tok))out+=codeTok('tok-k',tok);else if(types.has(tok))out+=codeTok('tok-t',tok);else if(/^[A-Z_]/.test(tok))out+=codeTok('tok-f',tok);else out+=esc(tok);i+=tok.length;continue;}
+    out+=esc(ch);i++;
+  }
+  return out;
+}
+function renderCodeCurrent(){
+  const tab=codeActiveTab();
+  if(!tab||!tab.data){
+    $('codeEditor').innerHTML='<div class="code-empty">Select a function from the Explorer to view its source</div>';
+    $('codeBreadcrumbs').textContent='No file open';$('codeStatusLeft').textContent='Ready';$('codeStatusRight').textContent='Read-only';
+    $('codeInfo').innerHTML='<div class="small">Pick a function to inspect its source metadata, tags and status.</div>';
+    $('codeFullBtn').style.display='none';return;
+  }
+  const d=tab.data;const code=String(d.code||'');const lines=code.split('\n');
+  const state={inBlock:false};
+  const html=lines.map((line,i)=>`<div class="code-line"><span class="ln">${(d.start_line||1)+i}</span><span class="lc">${highlightCodeLine(line,d.language,state)}</span></div>`).join('');
+  $('codeEditor').innerHTML=`<div class="code-lines ${codeState.wrap?'wrapped':''}">${html}</div>`;
+  $('codeEditor').scrollTop=0;
+  const root='pokemoon-autodecomp';const src=String(d.source||'');
+  $('codeBreadcrumbs').innerHTML=`<span style="color:#6f81a8">${esc(root)}</span> / ${src.split('/').map(esc).join(' / ')} / <b>${esc(d.qualified_name||d.name||d.address)}</b>`;
+  $('codeStatusLeft').textContent=`${d.language==='cpp'?'C++11':String(d.language||'').toUpperCase()} · Ln ${d.start_line}–${d.end_line} of ${d.total_lines} · ${d.extracted?'function block':(d.full_file?'full source':'source')}`;
+  $('codeStatusRight').textContent=`${d.tier||''} · ${d.address} · ${d.size||0}B · Read-only`;
+  $('codeWrapBtn').classList.toggle('active',codeState.wrap);
+  const fb=$('codeFullBtn');fb.style.display=d.full_available?'inline-block':'none';fb.textContent=tab.full?'Function only':'Full file';fb.classList.toggle('active',!!tab.full);
+  const cats=((codeState.catalog||{}).categories||[]).filter(c=>c.key!=='all'&&(d.categories||[]).includes(c.key));
+  const tags=cats.map(c=>`<span class="tag" style="--tag-color:${c.color}">${esc(c.label)}</span>`).join('')||'<span class="small">—</span>';
+  $('codeInfo').innerHTML=`<h3>Source Info</h3>
+    <div class="info-block"><div class="info-k">Function</div><div class="info-v">${esc(d.qualified_name||d.name||'')}</div><div class="row" style="margin-top:5px">${badge(d.status||d.tier)}${badge(d.tier)}</div></div>
+    <div class="info-block"><div class="info-k">Address</div><div class="info-v mono addr">${esc(d.address)}</div></div>
+    <div class="info-block"><div class="info-k">Source</div><div class="info-v mono">${esc(d.source||'')}</div><div class="small">lines ${d.start_line}–${d.end_line} / ${d.total_lines}</div></div>
+    <div class="info-block"><div class="info-k">Namespace / Subsystem</div><div class="info-v">${esc(d.namespace||'—')}</div><div class="small">${esc(d.subsystem||'')}</div></div>
+    <div class="info-block"><div class="info-k">Categories</div><div class="tag-row">${tags}</div></div>
+    <div class="info-block"><div class="info-k">Symbol</div><div class="info-v mono">${esc(d.symbol||'—')}</div></div>
+    <div class="info-block"><div class="info-k">Size / x86-64</div><div class="info-v">${d.size||0} bytes · ${esc(d.x86_status||'unknown')}</div></div>
+    ${d.notes?`<div class="info-block"><div class="info-k">Notes</div><div class="small">${esc(d.notes)}</div></div>`:''}
+    <div class="info-block"><button class="btn code-btn" onclick="openActiveFunction()">Open attempt inspector</button></div>`;
+}
+function toggleCodeWrap(){codeState.wrap=!codeState.wrap;renderCodeCurrent();}
+async function toggleCodeFull(){
+  const tab=codeActiveTab();if(!tab||!tab.data||!tab.data.full_available)return;
+  const want=!tab.full;
+  try{const d=await api(`/api/code/source?address=${encodeURIComponent(tab.address)}&full=${want?1:0}`);tab.data=d;tab.full=want;renderCodeCurrent();}catch(e){toast(e.message);}
+}
+async function copyCode(){
+  const tab=codeActiveTab();if(!tab)return;
+  try{await navigator.clipboard.writeText(tab.data.code||'');$('livePill').textContent='code copied';}catch(e){$('livePill').textContent='copy failed';}
+}
+function openActiveFunction(){const tab=codeActiveTab();if(tab)openFunction(tab.address);}
+async function loadHistory(){const range=$('range').value;const d=await api('/api/history?range='+range);
+ drawProgressChart(d.snapshots);drawDailyChart(d.daily);drawThroughputChart(d.throughput);
+ const note=$('historyNote'),ac=d.accounting_correction||{};
+ if(note){note.innerHTML=ac.revision?`Accounting correction <b>${esc(ac.revision)}</b>: ${esc(ac.legacy_awaiting_verification||0)} legacy source rows awaiting behavioral verification separated; ${esc(ac.verified_equivalent_preserved||0)} independently evidenced equivalents preserved; ${esc(ac.portable_status_newly_unclassified||0)} compiled rows marked portability-unclassified. Historical snapshots are preserved; the chart includes the previous classification and corrected semantics.`:'No accounting correction recorded in this range snapshot.';}
+ $('modelRates').innerHTML=d.models.map(m=>`<div class="model-row"><div class="ellipsis">${esc(m.model)}</div><div class="small">${m.accepted}/${m.total}</div><div>${m.rate}%</div><div class="small">$${Number(m.cost||0).toFixed(4)}</div></div>`).join('')||'<div class="small">No attempts yet.</div>';}
+function setupCanvas(id){const c=$(id),r=c.getBoundingClientRect(),dpr=window.devicePixelRatio||1;c.width=Math.max(300,r.width*dpr);c.height=220*dpr;const x=c.getContext('2d');x.scale(dpr,dpr);x.clearRect(0,0,r.width,220);return {x,w:r.width,h:220}}
+function axes(x,w,h,max){x.strokeStyle='#25325c';x.fillStyle='#8d99c4';x.font='11px monospace';x.lineWidth=1;for(let i=0;i<=4;i++){const y=20+(h-45)*i/4;x.beginPath();x.moveTo(45,y);x.lineTo(w-12,y);x.stroke();x.fillText(Math.round(max*(1-i/4)),5,y+4)}}
+function drawLine(x,w,h,pts,max,color){if(!pts.length)return;x.strokeStyle=color;x.lineWidth=2;x.beginPath();pts.forEach((p,i)=>{const px=45+(w-60)*(pts.length===1?0.5:i/(pts.length-1)),py=20+(h-45)*(1-p/max);i?x.lineTo(px,py):x.moveTo(px,py)});x.stroke()}
+function drawProgressChart(snaps){const {x,w,h}=setupCanvas('chartProgress');const a=snaps.map(s=>s.reconstruction_pct),b=snaps.map(s=>s.exact_pct),c=snaps.map(s=>(s.verified_semantic||0)*100/Math.max(1,s.total||18945)),mx=Math.max(20,...a,...b,...c)*1.15;axes(x,w,h,mx);drawLine(x,w,h,a,mx,'#b78cff');drawLine(x,w,h,c,mx,'#39d5ff');drawLine(x,w,h,b,mx,'#3ee6a8');x.fillStyle='#b78cff';x.fillText('reconstructed %',55,h-8);x.fillStyle='#39d5ff';x.fillText('verified %',185,h-8);x.fillStyle='#3ee6a8';x.fillText('exact %',290,h-8)}
+function drawDailyChart(rows){const {x,w,h}=setupCanvas('chartDaily');const mx=Math.max(1,...rows.map(r=>r.accepted+r.rejected+r.nonmatching));axes(x,w,h,mx);const bw=Math.max(6,(w-70)/Math.max(1,rows.length));rows.forEach((r,i)=>{const px=50+i*bw,base=h-25,sc=(h-55)/mx;x.fillStyle='#3ee6a8';x.fillRect(px,base-r.accepted*sc,Math.max(3,bw*.55),r.accepted*sc);x.fillStyle='#ff6b81';x.fillRect(px,base-(r.accepted+r.rejected)*sc,Math.max(3,bw*.55),r.rejected*sc);x.fillStyle='#ffc857';x.fillRect(px,base-(r.accepted+r.rejected+r.nonmatching)*sc,Math.max(3,bw*.55),r.nonmatching*sc)});x.fillStyle='#8d99c4';x.fillText(rows.length?rows[0].date+' → '+rows[rows.length-1].date:'no data',55,h-8)}
+function drawThroughputChart(rows){const {x,w,h}=setupCanvas('chartThroughput');const mx=Math.max(1,...rows.map(r=>r.total));axes(x,w,h,mx);const bw=Math.max(4,(w-70)/Math.max(1,rows.length));rows.forEach((r,i)=>{const px=50+i*bw,base=h-25,sc=(h-55)/mx;x.fillStyle='#39d5ff';x.fillRect(px,base-r.total*sc,Math.max(2,bw*.55),r.total*sc);x.fillStyle='#3ee6a8';x.fillRect(px,base-r.accepted*sc,Math.max(2,bw*.55),r.accepted*sc)});x.fillStyle='#8d99c4';x.fillText('accepted / total',55,h-8)}
+
+let models=[];async function loadModels(){const d=await api('/api/models');models=d.models;const opts=models.filter(m=>m.safe_for_source||d.allow_training_source_models).map(m=>`<option value="${esc(m.id)}">${esc(m.id)}${m.training?' [TRAINING]':''}</option>`).join('');$('revModel').innerHTML=opts;$('chkModel').innerHTML=opts;if(d.reverser)$('revModel').value=d.reverser;if(d.checker)$('chkModel').value=d.checker;$('trainConsent').checked=!!d.allow_training_source_models;
+ renderAllowance($('modelsAllowance'),d.allowance||{});
+ $('modelList').innerHTML=models.map(m=>`<label class="model-row"><span><b>${esc(m.id)}</b> ${tierPill(m.source_tier)}<br><span class="small">${esc(m.retention||'')}</span></span><span>${m.training?'<span class="pill bad">training/unclear</span>':'<span class="pill good">no training</span>'}</span><span class="small">${m.available?'available':'unavailable'}${m.rate_limited_until>Date.now()/1000?' · rate-limited until '+fmtReset(m.rate_limited_until*1000):''}${m.last_error?' · '+esc(String(m.last_error).slice(0,60)):''}</span><input type="checkbox" ${m.enabled?'checked':''} data-id="${esc(m.id)}" onchange="saveModels()"></label>`).join('');
+ $('modelHealth').innerHTML=models.map(m=>`<div class="row between" style="padding:8px 0;border-bottom:1px solid #1d294d"><span class="mono">${esc(m.id)} ${tierPill(m.source_tier)}</span><span class="row">${badge(m.listed?'listed':'unlisted')}${badge(m.operational?'operational':'circuit '+(m.circuit_state||'open'))}${m.fallback_active?'<span class="pill warn">fallback active</span>':''}</span><span class="small">${Number(m.success_rate_1h||0).toFixed(0)}% 1h · ${Math.round(Number(m.avg_latency_ms||0))}ms · ${esc(m.circuit_reason||m.last_error||'healthy')} · cap ${m.concurrency_cap||0}${m.cooldown_seconds?` · ${m.cooldown_seconds}s cooldown`:''}</span></div>`).join('');
+ const sys=await api('/api/system');$('modelHealth').innerHTML+='<div class="small" style="margin-top:8px">Provider connectivity: '+badge(sys.network_ok?'online':'offline')+' · rate-limited: '+esc((sys.rate_limited||[]).join(', ')||'none')+' · Ghidra cache: '+esc(sys.ghidra_cache_functions||0)+' functions</div>';}
+function tierPill(t){t=t||'go_unlimited';const cls=t==='go_unlimited'?'good':t==='go_fallback'?'warn':'bad';const label=t==='go_unlimited'?'Go unlimited':t==='go_fallback'?'DeepSeek fallback':t;return `<span class="pill ${cls}">${esc(label)}</span>`}
+async function saveModels(){const checked=[...document.querySelectorAll('#modelList input[type=checkbox]:checked')].map(x=>x.dataset.id);await api('/api/settings',{method:'POST',body:JSON.stringify({enabled_models:checked,allow_training_source_models:$('trainConsent').checked})});await loadModels();}
+async function saveRoles(){await api('/api/settings',{method:'POST',body:JSON.stringify({reverser_model:$('revModel').value,checker_model:$('chkModel').value})});await loadModels();}
+async function saveConcurrency(){await api('/api/settings',{method:'POST',body:JSON.stringify({compiler_concurrency:Number($('compilerConc').value),max_workers:Number($('maxConc').value)})});await loadSystem();}
+
+function renderSystem(d){$('systemCards').innerHTML=[metricCard('CPU',Number(d.cpu_percent||0).toFixed(1)+'%',`load ${d.load.map(x=>x.toFixed(2)).join(' / ')}`,'cyan'),metricCard('RAM',Number(d.ram.percent||0).toFixed(1)+'%',`${(d.ram.used/1073741824).toFixed(1)} / ${(d.ram.total/1073741824).toFixed(1)} GB`),metricCard('Disk',Number(d.disk.percent||0).toFixed(1)+'%',`${(d.disk.free/1073741824).toFixed(1)} GB free`,d.disk.percent>90?'bad':''),metricCard('Temperature',d.temperature_c?d.temperature_c[0]+'°C':'n/a', 'thermal zones'),metricCard('Compilers',d.active_compilers,`limit ${d.compiler_concurrency}`),metricCard('Ghidra Memory',d.ghidra_memory_mb+' MB','running java/ghidra processes'),metricCard('Permitted Models',d.free_models_available,'available enabled'),metricCard('DeepSeek Fallback Left',formatGoLeft(d.go_allowance||{}),'Use balance '+(d.go_allowance&&d.go_allowance.use_balance===false?'OFF':'unverified'),'cyan'),metricCard('Ghidra Cache',d.ghidra_cache_functions||0,'cached pseudocode functions'),metricCard('Additional Paid Spend','$'+Number(d.paid_api_estimated||0).toFixed(2),'must be 0.00','good')].join('');
+ $('compilerConc').value=d.compiler_concurrency||2;$('maxConc').value=(d.go_allowance||{}).max_workers||(d.go_allowance||{}).max_concurrency||8;
+ $('probeRows').innerHTML=(d.recent_probes||[]).map(p=>`<tr><td class="small">${new Date(p.ts*1000).toLocaleTimeString()}</td><td class="mono small">${esc(p.model)}</td><td>${p.ok?'✓':'✗'}</td><td>$${Number(p.cost||0).toFixed(4)}</td><td>${p.latency_ms}ms</td><td class="small">${esc(p.error||'')}</td></tr>`).join('')||'<tr><td colspan="6" class="small">No probes yet.</td></tr>';}
+async function loadCommits(){const d=await api('/api/commits');$('commits').innerHTML='<div class="small">Branch '+esc(d.branch)+' · '+esc(d.worktree)+'</div>'+d.controlled_commits.slice(0,8).map(c=>`<div class="small"><span class="mono addr">${c.sha.slice(0,10)}</span> ${esc(c.message)}</div>`).join('')+'<details><summary>Raw git log</summary><pre>'+esc(d.recent.join('\n'))+'</pre></details>';}
+
+async function control(action){try{await api('/api/control',{method:'POST',body:JSON.stringify({action})});toast(action+' ok');await refreshAll();}catch(e){alert(e.message)}}
+function switchTab(v){document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.view===v));document.querySelectorAll('.view').forEach(s=>s.classList.toggle('active',s.id==='view-'+v));if(v==='explorer')loadExplorer(0);if(v==='code')loadCodeCatalog(false);if(v==='history')loadHistory();if(v==='models')loadModels();if(v==='system')loadSystem();if(v==='current')refreshCurrent();}
+async function loadSystem(){renderSystem(await api('/api/system'));await loadCommits();}
+function renderOverviewAll(d){renderOverview({...d.overview,workers:d.workers,current:d.current});renderSystemLite(d.system)}
+function renderSystemLite(s){const p=$('livePill');p.textContent=`live · CPU ${Number(s.cpu||0).toFixed(0)}% · ${new Date().toLocaleTimeString()}`;p.className='pill good'}
+let currentView='overview';
+async function refreshAll(){const [ov,cur]=await Promise.all([api('/api/overview'),api('/api/current')]);renderOverview({...ov,workers:cur.workers,current:cur});if(currentView==='explorer')await loadExplorer(page);if(currentView==='current')renderCurrentPanel($('currentInspector'),cur);if(currentView==='models')await loadModels();if(currentView==='system')await loadSystem();}
+async function startSSE(){try{const r=await fetch('/api/events',{credentials:'same-origin'});if(!r.ok||!r.body)throw new Error('sse unavailable');const reader=r.body.getReader(),dec=new TextDecoder();let buf='';for(;;){const {value,done}=await reader.read();if(done)break;buf+=dec.decode(value,{stream:true});let idx;while((idx=buf.indexOf('\n\n'))>=0){const chunk=buf.slice(0,idx);buf=buf.slice(idx+2);const line=chunk.split('\n').find(x=>x.startsWith('data: '));if(!line)continue;try{const d=JSON.parse(line.slice(6));const cur=await api('/api/current');renderOverview({...d.overview,workers:cur.workers,current:cur});renderSystemLite(d.system);if(currentView==='explorer'){/* rows stable until filter */}if(currentView==='current')renderCurrentPanel($('currentInspector'),cur);}catch(e){}}}}catch(e){$('livePill').textContent='polling';setInterval(refreshAll,4000);}}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{currentView=b.dataset.view;switchTab(currentView)});
+document.addEventListener('DOMContentLoaded',async()=>{try{await refreshAll();setInterval(()=>{if(currentView==='system')loadSystem();else if(currentView==='models')loadModels();else if(currentView==='explorer')loadExplorer(page);},5000);startSSE();}catch(e){document.body.insertAdjacentHTML('afterbegin','<div style="padding:12px;color:#ff6b81">'+esc(e.message)+'</div>')}});
+</script>
+</body>
+</html>

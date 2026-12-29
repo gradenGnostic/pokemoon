@@ -1,0 +1,7 @@
+// PROVISIONAL candidate retained for future behavioral verification.
+#include <stdint.h>
+uint32_t FUN_001b7aa0(uint32_t arg0, uint32_t arg1, uint16_t* arg2, uint32_t arg3, uint32_t arg4, uint32_t arg5, uint32_t arg6);
+extern "C" uint32_t Auto_001b7a30(uint32_t arg0, uint32_t arg1, uint16_t* arg2, uint32_t arg3, uint32_t arg4, uint32_t arg5) __asm__("Auto_001b7a30");
+extern "C" uint32_t Auto_001b7a30(uint32_t arg0, uint32_t arg1, uint16_t* arg2, uint32_t arg3, uint32_t arg4, uint32_t arg5) {
+return FUN_001b7aa0(arg0, arg1, arg2, arg3, arg4, arg5, (uint32_t)0);
+}

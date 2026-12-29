@@ -1,0 +1,13 @@
+// PROVISIONAL candidate retained for future behavioral verification.
+#include <stdint.h>
+void sub_00468f50(void*);
+void sub_00426748(void*, void*, void*);
+void sub_00426e8c(void*, void*, void*);
+uint32_t sub_004ab434(void*);
+void* sub_003e6be8(uint32_t);
+void sub_00423a10(void*, void*, uint32_t);
+extern void* DAT_00426c30;
+extern "C" void Auto_00426a68(void* arg0, void* arg1, uint32_t arg2, uint32_t arg3) __asm__("Auto_00426a68");
+extern "C" void Auto_00426a68(void* arg0, void* arg1, uint32_t arg2, uint32_t arg3) {
+uint8_t* self = (uint8_t*)arg0; uint8_t t = self[0x1d]; if (t < 0x25 || t > 0x2a) return; switch (t) { case 0x25: case 0x26: case 0x29: { *(uint32_t*)(self + 0x20) = 0; *(uint32_t*)(self + 0x24) = 0; sub_00468f50(self + 0x58); uint32_t local = arg3; *(uint32_t*)(self + 0x20) = (uint32_t)(uintptr_t)(self + 0x58); sub_00426748(arg1, &local, self + 0x20); break; } case 0x27: case 0x28: { *(uint32_t*)(self + 0x28) = 0; *(uint32_t*)(self + 0x2c) = 0; *(uint32_t*)(self + 0x30) = 0; *(uint32_t*)(self + 0x34) = 0; for (uint32_t i = 0; i < 3; ++i) sub_00468f50(self + 0x58 + i * 0x248); *(uint32_t*)(self + 0x30) = (uint32_t)(uintptr_t)(self + 0x4e8); *(uint32_t*)(self + 0x2c) = (uint32_t)(uintptr_t)(self + 0x2a0); uint32_t local = arg3; *(uint32_t*)(self + 0x28) = (uint32_t)(uintptr_t)(self + 0x58); sub_00426e8c(arg1, &local, self + 0x28); break; } case 0x2a: { *(uint32_t*)(self + 0x38) = 0; *(uint32_t*)(self + 0x3c) = 0; *(uint32_t*)(self + 0x40) = 0; *(uint32_t*)(self + 0x44) = 0; *(uint32_t*)(self + 0x48) = 0; *(uint32_t*)(self + 0x4c) = 0; *(uint32_t*)(self + 0x50) = 0; for (uint32_t i = 0; i < 3; ++i) { void* buf = self + 0x58 + i * 0x248; *(uint32_t*)(self + 0x48 + i * 4) = (uint32_t)(uintptr_t)buf; if (sub_004ab434(buf) != 0) { uint32_t c = *(uint32_t*)(self + 0x40); *(uint32_t*)(self + 0x40) = c + 1; } } void* tbl = DAT_00426c30; uint8_t* t = (uint8_t*)tbl; uint32_t k0 = *(uint32_t*)(t); float v0 = *(float*)(t + 4); uint32_t k1 = *(uint32_t*)(t + 8); float v1 = *(float*)(t + 12); uint32_t k2 = *(uint32_t*)(t + 16); float v2 = *(float*)(t + 20); uint32_t k3 = *(uint32_t*)(t + 24); float v3 = *(float*)(t + 28); uint32_t k4 = *(uint32_t*)(t + 32); float v4 = *(float*)(t + 36); uint32_t key = self[0x1e]; if (key == k0) *(float*)(self + 0x3c) = v0; else if (key == k1) *(float*)(self + 0x3c) = v1; else if (key == k2) *(float*)(self + 0x3c) = v2; else if (key == k3) *(float*)(self + 0x3c) = v3; else if (key == k4) *(float*)(self + 0x3c) = v4; *(uint32_t*)(self + 0x44) = 0; sub_003e6be8(0x20); sub_00423a10(arg1, self + 0x38, k3); break; } default: break; }
+}

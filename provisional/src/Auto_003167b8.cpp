@@ -1,0 +1,7 @@
+// PROVISIONAL candidate retained for future behavioral verification.
+#include <stdint.h>
+extern "C" void FUN_0033ea04(void*, void*);
+extern "C" void Auto_003167b8(void* arg0, void* arg1) __asm__("Auto_003167b8");
+extern "C" void Auto_003167b8(void* arg0, void* arg1) {
+uint32_t* slot = reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(*reinterpret_cast<uint32_t*>(0x316848u))); if (*slot != 0u) return; *slot = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(arg1)); uint8_t buf[0x2c]; *reinterpret_cast<uint32_t*>(buf + 4) = 0xffffffffu; *reinterpret_cast<uint8_t*>(buf + 8) = 0x10u; *reinterpret_cast<uint8_t*>(buf + 0x10) = 0xffu; *reinterpret_cast<uint32_t*>(buf + 0x14) = 0u; *reinterpret_cast<uint8_t*>(buf + 0x18) = 0u; *reinterpret_cast<uint8_t*>(buf + 0x19) = 0u; *reinterpret_cast<uint8_t*>(buf + 0x1a) = 1u; *reinterpret_cast<uint32_t*>(buf + 0x1c) = 0u; *reinterpret_cast<uint32_t*>(buf + 0x20) = 0u; *reinterpret_cast<uint32_t*>(buf + 0x24) = 0u; *reinterpret_cast<uint32_t*>(buf + 0x28) = 0u; *reinterpret_cast<uint32_t*>(buf + 0) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(arg1)); *reinterpret_cast<void**>(buf + 0xc) = arg0; void** vt = *reinterpret_cast<void***>(arg0); void* (*fn)(void*) = reinterpret_cast<void*(*)(void*)>(vt[13]); void* res = fn(arg0); *reinterpret_cast<void**>(buf + 0x14) = res; *reinterpret_cast<uint8_t*>(buf + 0x18) = 1u; void* globalObj = *reinterpret_cast<void**>(static_cast<uintptr_t>(*reinterpret_cast<uint32_t*>(0x31684Cu))); FUN_0033ea04(globalObj, buf);
+}

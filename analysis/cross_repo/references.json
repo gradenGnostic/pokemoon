@@ -1,0 +1,89 @@
+[
+  {
+    "commit": "29c4ad5d0fca3aa975cf0321dff86a9a2184814a",
+    "files": 944,
+    "license": {
+      "license_files": [],
+      "notes": "No LICENSE file: unlicensed/all rights reserved; metadata only, no source copied."
+    },
+    "name": "Mewtwocoder1/Pokemon-Moon-Decomp",
+    "path": "$MOON_REF_ROOT/Pokemon-Moon-Decomp",
+    "target_identity": {
+      "code_sha256_reference": "fbe0ce6da21542542f49645fff78ba1b7e5e7cc172ce4daceeb5c26ab54adba1",
+      "evidence": "README/docs match code.bin hash and 5,713,920 byte size; 18,682 of 18,945 inventory starts match reference slices.",
+      "same_binary_as_ours": true,
+      "title_id": "0004000000175E00"
+    }
+  },
+  {
+    "commit": "de99112f4282d2c6199644aeb12161c17918e8ad",
+    "files": 3967,
+    "license": {
+      "license_files": [
+        "LICENSE"
+      ],
+      "notes": "CC0 1.0 Universal (source and headers); tools submodule is MIT (not copied)."
+    },
+    "name": "ShiromiyaG/Solstice",
+    "path": "$MOON_REF_ROOT/Solstice",
+    "target_identity": {
+      "evidence": "Different title id, code.bin hash, and function addresses; cross-version candidate mapping only.",
+      "game": "Ultra Sun / Ultra Moon US v1.2",
+      "same_binary_as_ours": false,
+      "title_id": "00040000001b5000"
+    }
+  },
+  {
+    "commit": "839c02be53edce019f2bba46be48eb65dbade2c6",
+    "files": 3979,
+    "license": {
+      "license_files": [
+        "LICENSE"
+      ],
+      "notes": "CC0 1.0 Universal snapshot of the same project."
+    },
+    "name": "Yvonne-Aizawa/Solstice",
+    "path": "$MOON_REF_ROOT/Solstice-Yvonne",
+    "target_identity": {
+      "evidence": "Different title id, code.bin hash, and function addresses; cross-version candidate mapping only.",
+      "game": "Ultra Sun / Ultra Moon US v1.2",
+      "same_binary_as_ours": false,
+      "title_id": "00040000001b5000"
+    }
+  },
+  {
+    "commit": "913eed4969163ea15e354dacb8e2bfe0a2439de5",
+    "files": 74,
+    "license": {
+      "license_files": [],
+      "notes": "No LICENSE file: unlicensed/all rights reserved; metadata only, no source copied."
+    },
+    "name": "tylergraydev/UltraSunnyMoon",
+    "path": "$MOON_REF_ROOT/UltraSunnyMoon",
+    "target_identity": {
+      "evidence": "Different title id and code hash; reference tools/analysis only.",
+      "game": "Ultra Sun base v0",
+      "same_binary_as_ours": false,
+      "title_id": "00040000001b5000"
+    }
+  },
+  {
+    "commit": "21007338e0655b675ab116273e602ff7d37e28e6",
+    "files": 221,
+    "license": {
+      "license_files": [
+        "LICENSE",
+        "LICENSE-3dsrecomp",
+        "LICENSE-zakuro"
+      ],
+      "notes": "MIT License; native 3DS recompiler runtime reference."
+    },
+    "name": "ShiromiyaG/Bergamota",
+    "path": "$MOON_REF_ROOT/Bergamota",
+    "target_identity": {
+      "evidence": "Engine/runtime framework, not a Moon decompilation.",
+      "game": "3DS recompiler/native runtime",
+      "same_binary_as_ours": false
+    }
+  }
+]

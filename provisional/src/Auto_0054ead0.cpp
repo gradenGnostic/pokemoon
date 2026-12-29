@@ -1,0 +1,50 @@
+// PROVISIONAL candidate retained for future behavioral verification.
+#include <stdint.h>
+void FUN_001b9e64(void* arg0, int32_t arg1, void* arg2);
+void* FUN_001e82f0(void* arg0, int32_t arg1);
+void* FUN_002283d4(void* arg0);
+void FUN_00216664(void* arg0);
+void* FUN_00236f28(void* arg0);
+void* FUN_00554ff8(void* arg0, int32_t arg1);
+void* FUN_005559c0(void* arg0, int32_t arg1);
+void* FUN_00240c5c(void* arg0, void* arg1);
+extern uint32_t unk_0054EBB4;
+extern uint32_t unk_0054EBB8;
+extern uint32_t unk_0054EBBC;
+extern uint32_t unk_0054EBC0;
+extern "C" void Auto_0054ead0(uint8_t* arg0) __asm__("Auto_0054ead0");
+extern "C" void Auto_0054ead0(uint8_t* arg0) {
+uint32_t local0 = 0;
+FUN_001b9e64(arg0, 2, &local0);
+*(uint32_t*)(arg0 + 0x0) = unk_0054EBB4;
+*(uint32_t*)(arg0 + 0x68) = 0;
+*(uint32_t*)(arg0 + 0x6C) = 0;
+*(uint32_t*)(arg0 + 0x70) = 0;
+arg0[0x74] = 1;
+*(uint32_t*)(arg0 + 0x78) = 0;
+*(uint32_t*)(arg0 + 0x7C) = 0;
+*(uint32_t*)(arg0 + 0x80) = 0;
+*(uint32_t*)(arg0 + 0x84) = 0;
+*(uint32_t*)(arg0 + 0x88) = 0;
+*(uint32_t*)(arg0 + 0x8C) = 0;
+uint8_t* r4 = (uint8_t*)FUN_002283d4((uint8_t*)FUN_001e82f0(arg0 + 0x90, 0) + 0x78);
+*(uint32_t*)(r4 + 0x0) = unk_0054EBB8;
+FUN_00216664(r4);
+r4 = r4 + 0x9C;
+*(uint32_t*)(r4 + 0) = 0;
+r4 = r4 + 4;
+*(uint32_t*)(r4 + 0) = unk_0054EBBC;
+*(uint8_t*)(r4 + 4) = 0;
+uint8_t* r0 = (uint8_t*)FUN_00236f28(r4 + 0x10);
+r0 = (uint8_t*)FUN_00554ff8(r0 + 8, 0);
+r0 = (uint8_t*)FUN_00554ff8(r0 + 0xC, 0);
+r0 = (uint8_t*)FUN_005559c0(r0 + 0xC, 0);
+*(uint32_t*)(r0 + 0x10) = 0;
+r0 = r0 - 0x30;
+*(uint32_t*)(r0 + 0) = unk_0054EBC0;
+*(uint32_t*)(r0 + 0x44) = 0;
+uint8_t local1 = 1;
+r0 = (uint8_t*)FUN_00240c5c(r0 - 0x1A8 + 0x1F0, &local1);
+r0 = r0 - 0x1F0;
+*(uint32_t*)(r0 + 0x1FC) = 0;
+}

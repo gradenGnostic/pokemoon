@@ -1,0 +1,57 @@
+// PROVISIONAL candidate retained for future behavioral verification.
+#include <stdint.h>
+void* FUN_00245188(void*, uint32_t, void*, void*);
+void* FUN_0023345c(void*, void*);
+void FUN_00233780(void*, void*);
+void FUN_00233580(void*);
+void* FUN_00240cb0(void*);
+void* FUN_00240c90(void*, void*);
+void FUN_00240ce4(void*, void*);
+extern uint8_t VT_001e2488_0;
+extern uint8_t VT_001e2488_1;
+extern uint8_t G_001e2488_0;
+extern uint8_t G_001e2488_1;
+extern "C" void* Auto_001e2488(void* arg0, uint32_t arg1, void* arg2, uint32_t arg3, void* arg4, uint32_t arg5, void* arg6) __asm__("Auto_001e2488");
+extern "C" void* Auto_001e2488(void* arg0, uint32_t arg1, void* arg2, uint32_t arg3, void* arg4, uint32_t arg5, void* arg6) {
+uint16_t p2 = (uint16_t)arg1;
+void* p3 = arg2;
+uint32_t p4 = arg3;
+void* p5 = arg4;
+uint32_t p6 = arg5;
+void* p7 = arg6;
+void* r0 = FUN_00245188(arg0, *(uint32_t*)p3, p3, p5);
+void* r4 = r0;
+*(void**)r4 = &VT_001e2488_0;
+*(uint32_t*)((uint8_t*)r4 + 0x18) = 0;
+*(uint8_t*)((uint8_t*)r4 + 0x1c) = 1;
+void* g = &G_001e2488_0;
+uint8_t* fp = (uint8_t*)r4 + 0x10;
+*(void**)fp = g;
+*((uint32_t*)(fp + 4)) = 0;
+float f = *(float*)p5;
+uint8_t sp[0x40];
+*(float*)(sp + 0x20) = f;
+void* ptr = FUN_0023345c(sp, sp + 0x20);
+*(void**)ptr = g;
+FUN_00233780(fp, ptr);
+FUN_00233580(sp);
+*(void**)r4 = &VT_001e2488_1;
+*(uint32_t*)((uint8_t*)r4 + 0x28) = 0;
+void* x = FUN_00240cb0((uint8_t*)r4 + 0x40);
+r4 = (uint8_t*)x - 0x40;
+*(uint16_t*)((uint8_t*)r4 + 0x30) = p2;
+*(uint16_t*)((uint8_t*)r4 + 0x32) = (uint16_t)p6;
+*(void**)((uint8_t*)r4 + 0x34) = p7;
+*(uint32_t*)((uint8_t*)r4 + 0x38) = p4;
+*(uint32_t*)((uint8_t*)r4 + 0x3c) = 0;
+void* g2 = &G_001e2488_1;
+*(void**)(sp + 0x1c) = g2;
+void* t = FUN_00240c90(sp + 0x10, sp + 0x1c);
+FUN_00240ce4((uint8_t*)r4 + 0x40, t);
+*(uint32_t*)((uint8_t*)r4 + 0x20) = 0;
+*(uint8_t*)((uint8_t*)r4 + 0x24) = 0;
+*(uint32_t*)((uint8_t*)r4 + 0x2c) = 0;
+uint8_t b = *(uint8_t*)((uint8_t*)p7 + 0x38);
+*(uint8_t*)((uint8_t*)r4 + 0x4c) = b;
+return r4;
+}

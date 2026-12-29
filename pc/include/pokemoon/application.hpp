@@ -3,6 +3,7 @@
 
 #include "gfl2/math/random.hpp"
 #include "pokemoon/game_manager.hpp"
+#include "pokemoon/pica_scene.hpp"
 #include "pokemoon/process_manager.hpp"
 #include "pokemoon/startup_language.hpp"
 #include "savedata/box.hpp"
@@ -22,6 +23,12 @@ enum class StartupPoint {
     NativeSchedulerReady,
 };
 
+enum class ActiveScene {
+    StartupLanguage,
+    TitleMenu,
+    FieldScene,
+};
+
 class Application {
 public:
     explicit Application(Platform::Runtime& platform);
@@ -30,23 +37,28 @@ public:
     void shutdown();
     void update();
     StartupPoint startup_point() const;
+    ActiveScene active_scene() const;
     std::uint64_t frame_count() const;
 
 private:
     class TitleMenuFrameCell;
     class TitleMenuProcess;
+    class FieldSceneProcess;
     class StartupLanguageProcess;
 
     void run_native_frame();
     void apply_startup_language_profile(StartupLanguageProfile profile);
+    void queue_field_scene(gfl2::proc::Manager& manager);
 
     Platform::Runtime& platform_;
     gfl2::math::Random random_{};
     Savedata::Situation situation_{};
     Savedata::BOX box_{};
     std::unique_ptr<GameSys::GameManager> game_manager_;
+    std::unique_ptr<PicaFieldScene> field_scene_;
     gfl2::proc::Manager process_manager_;
     StartupPoint startup_point_ = StartupPoint::HostEntry;
+    ActiveScene active_scene_ = ActiveScene::TitleMenu;
     std::uint64_t frame_count_ = 0;
     StartupLanguageProfile startup_language_profile_{};
 };

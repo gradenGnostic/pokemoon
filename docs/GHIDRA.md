@@ -2,7 +2,7 @@
 
 ## Environment
 
-- Ghidra: 12.1.2 DEV, build 2026-06-29, installed at `/opt/ghidra`
+- Ghidra: 12.1.2 DEV, build 2026-06-29 (installed at `$GHIDRA_INSTALL_DIR`, commonly `/opt/ghidra`)
 - Ghidra runtime: OpenJDK 26
 - ghidra-mcp: commit `6f7e7e8988e1efde5dd23372df71fe05c115722e`
 - MCP reachability: live, but no project/program was open during bootstrap
@@ -19,14 +19,14 @@ Ghidra 12 changed `AbstractLibrarySupportLoader.load` to accept
 `CROLoader.kt`; behavior was unchanged. The extension then built successfully:
 
 ```sh
-JAVA_HOME=/usr/lib/jvm/java-21-openjdk GHIDRA_INSTALL_DIR=/opt/ghidra ./gradlew clean buildExtension
+JAVA_HOME="${JAVA_HOME:-/usr/lib/jvm/java-21-openjdk}" GHIDRA_INSTALL_DIR="${GHIDRA_INSTALL_DIR:-/opt/ghidra}" ./gradlew clean buildExtension
 ```
 
 Built archive:
 `tools/ghidra-ctr-loader/dist/ghidra_12.1.2_DEV_20260829_ghidra-ctr-loader.zip`
 
 Installed under:
-`/home/granddijay/.config/ghidra/ghidra_12.1.2_DEV/Extensions/ghidra-ctr-loader`
+`$HOME/.config/ghidra/<ghidra-version>/Extensions/ghidra-ctr-loader`
 
 Ghidra must be restarted to load the newly installed extension.
 
@@ -50,7 +50,7 @@ extracted CRS alone must not be used for the primary program.
 ## Imported Program
 
 - Project: `PokemonMoon_US_v1_0`
-- Path: `/mnt/samsung/pokemonMoondecomp/pokemoon-decomp/ghidra/PokemonMoon_US_v1_0`
+- Project path: `ghidra/PokemonMoon_US_v1_0` (or `$MOON_GHIDRA_PROJECTS/PokemonMoon_US_v1_0`)
 - Program: `/romfs/static.crs`
 - Loader: `CRS Loader`
 - Language: `ARM:LE:32:v7`, default compiler specification

@@ -1,6 +1,7 @@
 #include "pokemoon/platform.hpp"
 
 #include <SDL.h>
+#define GL_GLEXT_PROTOTYPES 1
 #include <SDL_opengl.h>
 
 #include <algorithm>
@@ -135,27 +136,46 @@ bool Graphics::initialize() {
     if (SDL_InitSubSystem(SDL_INIT_VIDEO) != 0) {
         return false;
     }
-    SDL_GL_SetAttribute(SDL_GL_CONTEXT_MAJOR_VERSION, 2);
-    SDL_GL_SetAttribute(SDL_GL_CONTEXT_MINOR_VERSION, 1);
-    SDL_GL_SetAttribute(SDL_GL_DOUBLEBUFFER, 1);
-    window_ = SDL_CreateWindow("Pokemon Moon PC",
-                               SDL_WINDOWPOS_CENTERED,
-                               SDL_WINDOWPOS_CENTERED,
-                               600,
-                               720,
-                               SDL_WINDOW_OPENGL | SDL_WINDOW_RESIZABLE | SDL_WINDOW_ALLOW_HIGHDPI);
-    if (window_ == nullptr) {
-        SDL_QuitSubSystem(SDL_INIT_VIDEO);
-        return false;
+    struct ContextRequest {
+        int major;
+        int minor;
+    };
+    constexpr std::array<ContextRequest, 3> requests{{
+        {4, 3}, {3, 3}, {2, 1},
+    }};
+    for (const auto request : requests) {
+        SDL_GL_ResetAttributes();
+        SDL_GL_SetAttribute(SDL_GL_CONTEXT_MAJOR_VERSION, request.major);
+        SDL_GL_SetAttribute(SDL_GL_CONTEXT_MINOR_VERSION, request.minor);
+        SDL_GL_SetAttribute(SDL_GL_CONTEXT_PROFILE_MASK,
+                            SDL_GL_CONTEXT_PROFILE_COMPATIBILITY);
+        SDL_GL_SetAttribute(SDL_GL_DOUBLEBUFFER, 1);
+        SDL_GL_SetAttribute(SDL_GL_DEPTH_SIZE, 24);
+        window_ = SDL_CreateWindow("Pokemon Moon PC",
+                                   SDL_WINDOWPOS_CENTERED,
+                                   SDL_WINDOWPOS_CENTERED,
+                                   600,
+                                   720,
+                                   SDL_WINDOW_OPENGL | SDL_WINDOW_RESIZABLE |
+                                       SDL_WINDOW_ALLOW_HIGHDPI);
+        if (window_ != nullptr) {
+            context_ = SDL_GL_CreateContext(static_cast<SDL_Window*>(window_));
+        }
+        if (context_ != nullptr) {
+            break;
+        }
+        if (window_ != nullptr) {
+            SDL_DestroyWindow(static_cast<SDL_Window*>(window_));
+            window_ = nullptr;
+        }
     }
-    context_ = SDL_GL_CreateContext(static_cast<SDL_Window*>(window_));
     if (context_ == nullptr) {
-        SDL_DestroyWindow(static_cast<SDL_Window*>(window_));
-        window_ = nullptr;
         SDL_QuitSubSystem(SDL_INIT_VIDEO);
         return false;
     }
     SDL_GL_SetSwapInterval(1);
+    glUseProgram(0);
+    glBindFramebuffer(GL_FRAMEBUFFER, 0);
     glDisable(GL_DEPTH_TEST);
     glEnable(GL_BLEND);
     glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
@@ -214,6 +234,15 @@ void Graphics::begin_frame() {
     int width = 0;
     int height = 0;
     SDL_GL_GetDrawableSize(static_cast<SDL_Window*>(window_), &width, &height);
+    glBindFramebuffer(GL_FRAMEBUFFER, 0);
+    glUseProgram(0);
+    glDisable(GL_DEPTH_TEST);
+    glDisable(GL_SCISSOR_TEST);
+    glDisable(GL_CULL_FACE);
+    glColorMask(GL_TRUE, GL_TRUE, GL_TRUE, GL_TRUE);
+    glEnable(GL_BLEND);
+    glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
+    glActiveTexture(GL_TEXTURE0);
     glViewport(0, 0, width, height);
     glMatrixMode(GL_PROJECTION);
     glLoadIdentity();
@@ -371,6 +400,15 @@ void Graphics::present() {
     }
 }
 
+bool Graphics::swap_current_window() {
+    SDL_Window* window = SDL_GL_GetCurrentWindow();
+    if (window == nullptr) {
+        return false;
+    }
+    SDL_GL_SwapWindow(window);
+    return true;
+}
+
 void Graphics::shutdown() {
     if (context_ != nullptr) {
         SDL_GL_DeleteContext(static_cast<SDL_GLContext>(context_));
@@ -464,6 +502,26 @@ bool Runtime::initialize(const Config& config) {
     } else {
         log("external game data unavailable: " + files_.root().string());
     }
+    if (!config_.native_save_root.empty()) {
+        if (native_files_.initialize(config_.native_save_root, config_.native_content_image)) {
+            log("native rooted filesystem ready: save root " + native_files_.save_root().string());
+        } else {
+            log("native rooted filesystem initialization failed");
+            input_.shutdown();
+            graphics_.shutdown();
+            return false;
+        }
+    }
+    if (graphics_.available()) {
+        if (native_renderer_.attach(400, 240, &Graphics::swap_current_window)) {
+            log("TriAevum PICA renderer attached: OpenGL 4.3 compatibility context");
+        } else {
+            log(std::string("TriAevum PICA renderer attachment skipped: ") +
+                NativeRenderer::last_error());
+        }
+    } else {
+        log("TriAevum PICA renderer bridge available (headless host: no GL context)");
+    }
     return true;
 }
 
@@ -500,6 +558,8 @@ void Runtime::log(const std::string& message) const {
 
 void Runtime::shutdown() {
     if (initialized_) {
+        native_renderer_.detach();
+        native_files_.shutdown();
         input_.shutdown();
         graphics_.shutdown();
         log("platform shutdown complete");
@@ -509,6 +569,14 @@ void Runtime::shutdown() {
 
 const FileSystem& Runtime::files() const {
     return files_;
+}
+
+NativeFileManager& Runtime::native_files() {
+    return native_files_;
+}
+
+NativeRenderer& Runtime::native_renderer() {
+    return native_renderer_;
 }
 
 const Input& Runtime::input() const {

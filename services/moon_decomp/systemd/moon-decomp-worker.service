@@ -1,0 +1,24 @@
+[Unit]
+Description=Moon Decomp autonomous decompilation worker
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/pokemoon
+Environment=MOON_MAIN_ROOT=%h/pokemoon
+Environment=MOON_WORKTREE=%h/pokemoon-autodecomp
+Environment=MOON_ARM_TOOLCHAIN=%h/toolchain/root/usr/bin
+Environment=PATH=%h/toolchain/root/usr/bin:%h/.opencode/bin:%h/.local/bin:/usr/local/bin:/usr/bin:/bin
+Environment=PYTHONUNBUFFERED=1
+ExecStart=%h/.local/bin/moon-decomp worker
+Restart=always
+RestartSec=5
+TimeoutStopSec=30
+KillSignal=SIGTERM
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=full
+
+[Install]
+WantedBy=default.target

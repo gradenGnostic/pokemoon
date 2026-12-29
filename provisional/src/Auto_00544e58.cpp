@@ -1,0 +1,6 @@
+// PROVISIONAL candidate retained for future behavioral verification.
+#include <stdint.h>
+extern "C" void Auto_00544e58(void* arg0) __asm__("Auto_00544e58");
+extern "C" void Auto_00544e58(void* arg0) {
+void* arr = reinterpret_cast<void*>(static_cast<uintptr_t>(*reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(arg0) + 8))); if (arr == nullptr) return; uintptr_t ip = static_cast<uintptr_t>(*reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(0x00544EE0))); uint32_t count = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(ip) + 0x88); uint32_t c1 = *reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(0x00544EE4)); uint32_t c2 = *reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(0x00544EE8)); uintptr_t i = 0; while (i < count) { uint8_t* elem = static_cast<uint8_t*>(arr) + i * 0x2Bu * 4u; *reinterpret_cast<uint32_t*>(elem + 4) = c1; *reinterpret_cast<uint32_t*>(elem + 8) = c2; ++i; } void* base = static_cast<uint8_t*>(arr) - 8; void* dtor = reinterpret_cast<void*>(static_cast<uintptr_t>(*reinterpret_cast<uint32_t*>(base))); if (dtor != nullptr) { reinterpret_cast<void (*)(void*)>(dtor)(base); } else { reinterpret_cast<void (*)(void*)>(static_cast<uintptr_t>(0x002FEAA8))(base); } *reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(arg0) + 8) = 0u;
+}
