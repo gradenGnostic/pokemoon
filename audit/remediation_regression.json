@@ -1,0 +1,670 @@
+{
+  "schema": "moon-audit-v2-offline-regression",
+  "generated_at_utc": "2026-12-24T22:15:50+00:00",
+  "note": "Representative historical/legacy stored-source re-verification with verifier v4; no AI calls. Full detailed evidence is stored in the service verification_evidence table and summarized here without prompts/credentials.",
+  "historical_sample": {
+    "kind": "historical",
+    "sample_requested": 30,
+    "evaluated": 30,
+    "statuses": {
+      "pass": 3,
+      "inconclusive": 27
+    },
+    "before_tiers": {
+      "EQUIVALENT": 30
+    },
+    "upgraded": [],
+    "results": [
+      {
+        "address": "0x00105D80",
+        "before_tier": "EQUIVALENT",
+        "before_standard": "historical_summary_v1",
+        "status": "pass",
+        "reason": "5/5 clean simple behavioral scenarios matched (failed=0)",
+        "source": "src/autonomous/functional_equivalent.cpp",
+        "trusted_return_type": "uint",
+        "candidate_return_type": "uint32_t",
+        "block_sha256": "4e7bc802ac52e0751b8c48ce1fe959e8c2553881fef0ec2d956a5d3fc8e92f5f"
+      },
+      {
+        "address": "0x00172D70",
+        "before_tier": "EQUIVALENT",
+        "before_standard": "historical_summary_v1",
+        "status": "inconclusive",
+        "reason": "insufficient clean comparisons (pass=0, failed=0, inconclusive=12, clean=0/8, needed=0/12, profile=complex); scenario 0: call 0: unresolved external call identity original 0x00173CFC / candidate 0x1100E8C4",
+        "source": "src/autonomous/functional_equivalent.cpp",
+        "trusted_return_type": "undefined8",
+        "candidate_return_type": "double",
+        "block_sha256": "1489a428c2344027fc24de0e227a8e8e9d7893178116b8bcfb7046e794b7f8a3"
+      },
+      {
+        "address": "0x003663BC",
+        "before_tier": "EQUIVALENT",
+        "before_standard": "historical_summary_v1",
+        "status": "inconclusive",
+        "reason": "insufficient clean comparisons (pass=0, failed=0, inconclusive=5, clean=0/4, needed=0/5, profile=simple); original function fell through declared boundary",
+        "source": "src/autonomous/functional_equivalent.cpp",
+        "trusted_return_type": "float",
+        "candidate_return_type": "uint32_t",
+        "block_sha256": "a048f53e88e20b65442fae21b3f02ba1ddaa296a0aa710affb392ffd7009c1aa"
+      },
+      {
+        "address": "0x00107EC8",
+        "before_tier": "EQUIVALENT",
+        "before_standard": "historical_summary_v1",
+        "status": "inconclusive",
+        "reason": "trusted function return type is unavailable or ambiguous",
+        "source": "src/autonomous/functional_equivalent.cpp",
+        "trusted_return_type": "undefined",
+        "candidate_return_type": "void",
+        "block_sha256": "e7a0acf8719e4e5e07b8a00c72cbcc9f78a5f01ea17040446189c3ebdbcaa79d"
+      },
+      {
+        "address": "0x00178F08",
+        "before_tier": "EQUIVALENT",
+        "before_standard": "historical_summary_v1",
+        "status": "inconclusive",
+        "reason": "insufficient clean comparisons (pass=3, failed=0, inconclusive=9, clean=3/8, needed=4/12, profile=complex); original could not execute scenario cleanly: Invalid memory mapping (UC_ERR_MAP)",
+        "source": "src/autonomous/functional_equivalent.cpp",
+        "trusted_return_type": "undefined4",
+        "candidate_return_type": "uint32_t",
+        "block_sha256": "6f461b9134a597ba65f96b9f8759e97376a5e9fdfb29382a1da6ab50ee2bde18"
+      },
+      {
+        "address": "0x003A40BC",
+        "before_tier": "EQUIVALENT",
+        "before_standard": "historical_summary_v1",
+        "status": "inconclusive",
+        "reason": "insufficient clean comparisons (pass=0, failed=0, inconclusive=12, clean=0/8, needed=0/12, profile=complex); original function fell through declared boundary",
+        "source": "src/autonomous/functional_equivalent.cpp",
+        "trusted_return_type": "undefined8",
+        "candidate_return_type": "double",
+        "block_sha256": "9399cc37ba2b4619f296d7b9f14681364634f14ce7a6c11e3ef93e20ff839727"
+      },
+      {
+        "address": "0x00243DF8",
+        "before_tier": "EQUIVALENT",
+        "before_standard": "historical_summary_v1",
+        "status": "inconclusive",
+        "reason": "trusted function return type is unavailable or ambiguous",
+        "source": "src/autonomous/functional_equivalent.cpp",
+        "trusted_return_type": "undefined",
+        "candidate_return_type": "void",
+        "block_sha256": "af5baf8b89b0fc0cbb3412aec08690788811fb4bee91a5301b577d270dd650a9"
+      },
+      {
+        "address": "0x002DA614",
+        "before_tier": "EQUIVALENT",
+        "before_standard": "historical_summary_v1",
+        "status": "inconclusive",
+        "reason": "insufficient clean comparisons (pass=7, failed=0, inconclusive=5, clean=7/8, needed=6/12, profile=complex); original could not execute scenario cleanly: Invalid memory read (UC_ERR_READ_UNMAPPED)",
+        "source": "src/autonomous/functional_equivalent.cpp",
+        "trusted_return_type": "uint",
+        "candidate_return_type": "uint32_t",
+        "block_sha256": "68be2fcc4de624e6eda01b2b678ff477d47e2bf80198e331a2cff0d044cb32f1"
+      },
+      {
+        "address": "0x0049FE34",
+        "before_tier": "EQUIVALENT",
+        "before_standard": "historical_summary_v1",
+        "status": "inconclusive",
+        "reason": "candidate return type 'bool' is incompatible with trusted type 'undefined8'",
+        "source": "src/autonomous/functional_equivalent.cpp",
+        "trusted_return_type": "undefined8",
+        "candidate_return_type": "bool",
+        "block_sha256": "04a52bd0e21cdd193c6ff97657a3279561dd9b5fe45bf17f651b4865d69d9301"
+      },
+      {
+        "address": "0x00220484",
+        "before_tier": "EQUIVALENT",
+        "before_standard": "historical_summary_v1",
+        "status": "inconclusive",
+        "reason": "trusted function return type is unavailable or ambiguous",
+        "source": "src/autonomous/functional_equivalent.cpp",
+        "trusted_return_type": "undefined",
+        "candidate_return_type": "void",
+        "block_sha256": "2501d2bbe5ff36dab2769f1688c01a4ccdc00899a58ca5426815fb70dcf61d80"
+      },
+      {
+        "address": "0x00488D20",
+        "before_tier": "EQUIVALENT",
+        "before_standard": "historical_summary_v1",
+        "status": "inconclusive",
+        "reason": "insufficient clean comparisons (pass=0, failed=0, inconclusive=12, clean=0/8, needed=0/12, profile=complex); original could not execute scenario cleanly: Invalid memory mapping (UC_ERR_MAP)",
+        "source": "src/autonomous/functional_equivalent.cpp",
+        "trusted_return_type": "undefined4",
+        "candidate_return_type": "uint32_t",
+        "block_sha256": "573e3b03438ebbe42b015a4e993f82dab4fa198a8eae50492c10f07c5e1ffbf9"
+      },
+      {
+        "address": "0x0031561C",
+        "before_tier": "EQUIVALENT",
+        "before_standard": "historical_summary_v1",
+        "status": "inconclusive",
+        "reason": "candidate return type 'uint32_t' is incompatible with trusted type 'undefined8'",
+        "source": "src/autonomous/functional_equivalent.cpp",
+        "trusted_return_type": "undefined8",
+        "candidate_return_type": "uint32_t",
+        "block_sha256": "833a06ede4491bcb1744e193f89a4d50cc27f60ba6b04707e2270c41d45f5494"
+      },
+      {
+        "address": "0x002C1E78",
+        "before_tier": "EQUIVALENT",
+        "before_standard": "historical_summary_v1",
+        "status": "inconclusive",
+        "reason": "trusted function return type is unavailable or ambiguous",
+        "source": "src/autonomous/functional_equivalent.cpp",
+        "trusted_return_type": "undefined",
+        "candidate_return_type": "void*",
+        "block_sha256": "944895442703fa98b5d66a0d64397e0528841ad29a723d34ee3eea60b141dc58"
+      },
+      {
+        "address": "0x0043B414",
+        "before_tier": "EQUIVALENT",
+        "before_standard": "historical_summary_v1",
+        "status": "inconclusive",
+        "reason": "insufficient clean comparisons (pass=0, failed=0, inconclusive=12, clean=0/8, needed=0/12, profile=complex); scenario 0: call 0: unresolved external call identity original 0x002FE954 / candidate 0x1100890C",
+        "source": "src/autonomous/functional_equivalent.cpp",
+        "trusted_return_type": "undefined4 *",
+        "candidate_return_type": "void*",
+        "block_sha256": "f8b44cfcd50f58f8536c3576de06adc7c8203dbe5bf23ba6e45a08ec08785de5"
+      },
+      {
+        "address": "0x002D9498",
+        "before_tier": "EQUIVALENT",
+        "before_standard": "historical_summary_v1",
+        "status": "inconclusive",
+        "reason": "insufficient clean comparisons (pass=0, failed=0, inconclusive=5, clean=0/4, needed=0/5, profile=simple); original could not execute scenario cleanly: Invalid memory read (UC_ERR_READ_UNMAPPED)",
+        "source": "src/autonomous/functional_equivalent.cpp",
+        "trusted_return_type": "undefined8",
+        "candidate_return_type": "double",
+        "block_sha256": "96300b417418db75c9b5cbf0e5cee047e5c36db0674e6de236380be57fbff24c"
+      },
+      {
+        "address": "0x00555E3C",
+        "before_tier": "EQUIVALENT",
+        "before_standard": "historical_summary_v1",
+        "status": "inconclusive",
+        "reason": "trusted function return type is unavailable or ambiguous",
+        "source": "src/autonomous/functional_equivalent.cpp",
+        "trusted_return_type": "undefined",
+        "candidate_return_type": "void",
+        "block_sha256": "66bd6d4aae9509525a56a63108ebb18750bf9a06919c91e6b8f4b7d4de82eb88"
+      },
+      {
+        "address": "0x001D0B10",
+        "before_tier": "EQUIVALENT",
+        "before_standard": "historical_summary_v1",
+        "status": "inconclusive",
+        "reason": "insufficient clean comparisons (pass=2, failed=0, inconclusive=10, clean=2/8, needed=4/12, profile=complex); scenario 0: call 0: unresolved external call identity original 0x001E82F0 / candidate 0x1100DE00",
+        "source": "src/autonomous/functional_equivalent.cpp",
+        "trusted_return_type": "undefined4",
+        "candidate_return_type": "uint32_t*",
+        "block_sha256": "423693f8afd0eba578f55bd3325572f6c3f37cc5b4a4656853e3217fddec92fa"
+      },
+      {
+        "address": "0x0031B21C",
+        "before_tier": "EQUIVALENT",
+        "before_standard": "historical_summary_v1",
+        "status": "inconclusive",
+        "reason": "candidate return type 'uint32_t' is incompatible with trusted type 'undefined8'",
+        "source": "src/autonomous/functional_equivalent.cpp",
+        "trusted_return_type": "undefined8",
+        "candidate_return_type": "uint32_t",
+        "block_sha256": "f9c5708cfe99b0840b69180ef1029844abff3bb4035b34bde1d246afcc39ac2e"
+      },
+      {
+        "address": "0x002DD0DC",
+        "before_tier": "EQUIVALENT",
+        "before_standard": "historical_summary_v1",
+        "status": "inconclusive",
+        "reason": "trusted function return type is unavailable or ambiguous",
+        "source": "src/autonomous/functional_equivalent.cpp",
+        "trusted_return_type": "undefined",
+        "candidate_return_type": "void",
+        "block_sha256": "a5dd6c16dff472bd49b6e12194e3db58a9ba7690ac3cbfca29c8df44e748671a"
+      },
+      {
+        "address": "0x00167380",
+        "before_tier": "EQUIVALENT",
+        "before_standard": "historical_summary_v1",
+        "status": "inconclusive",
+        "reason": "insufficient clean comparisons (pass=1, failed=0, inconclusive=11, clean=1/8, needed=4/12, profile=complex); scenario 0: call 0: unresolved external call identity original 0x00169534 / candidate 0x11008AD0",
+        "source": "src/autonomous/functional_equivalent.cpp",
+        "trusted_return_type": "int",
+        "candidate_return_type": "void*",
+        "block_sha256": "698593af4ba81bf900e22e8c9216abda8ac94de8bad9825f5a1ff4856baa7f84"
+      },
+      {
+        "address": "0x0049FF10",
+        "before_tier": "EQUIVALENT",
+        "before_standard": "historical_summary_v1",
+        "status": "inconclusive",
+        "reason": "candidate return type 'uint32_t' is incompatible with trusted type 'undefined8'",
+        "source": "src/autonomous/functional_equivalent.cpp",
+        "trusted_return_type": "undefined8",
+        "candidate_return_type": "uint32_t",
+        "block_sha256": "2af248e176f2fa13a61d76dfc79f1d44ce613d39000cfe0edee825e8a9ee44a1"
+      },
+      {
+        "address": "0x00358FDC",
+        "before_tier": "EQUIVALENT",
+        "before_standard": "historical_summary_v1",
+        "status": "inconclusive",
+        "reason": "trusted function return type is unavailable or ambiguous",
+        "source": "src/autonomous/functional_equivalent.cpp",
+        "trusted_return_type": "undefined",
+        "candidate_return_type": "void",
+        "block_sha256": "3bc876dbc4f0058c634ecbb91550b53b08dbb1352879a8dc17c326b7bca08af5"
+      },
+      {
+        "address": "0x00263720",
+        "before_tier": "EQUIVALENT",
+        "before_standard": "historical_summary_v1",
+        "status": "pass",
+        "reason": "8/12 clean complex behavioral scenarios matched (failed=0)",
+        "source": "src/autonomous/functional_equivalent.cpp",
+        "trusted_return_type": "undefined4",
+        "candidate_return_type": "uint32_t",
+        "block_sha256": "9560a300bd86594176067a9fa2a1373b0816f1d30c6f80e014ac093f73e4cbf4"
+      },
+      {
+        "address": "0x0046D73C",
+        "before_tier": "EQUIVALENT",
+        "before_standard": "historical_summary_v1",
+        "status": "inconclusive",
+        "reason": "candidate return type 'uint8_t' is incompatible with trusted type 'undefined8'",
+        "source": "src/autonomous/functional_equivalent.cpp",
+        "trusted_return_type": "undefined8",
+        "candidate_return_type": "uint8_t",
+        "block_sha256": "53947a83d4e4306450ba427892cc34fe3cdf20b3e9ae5d6c022ca87705dbd531"
+      },
+      {
+        "address": "0x0043FD0C",
+        "before_tier": "EQUIVALENT",
+        "before_standard": "historical_summary_v1",
+        "status": "inconclusive",
+        "reason": "trusted function return type is unavailable or ambiguous",
+        "source": "src/autonomous/functional_equivalent.cpp",
+        "trusted_return_type": "undefined",
+        "candidate_return_type": "void",
+        "block_sha256": "2008f35052dd3804f1afc36cd90e1a6942ee187f194fa007880d1d6eed98e33f"
+      },
+      {
+        "address": "0x003D35D0",
+        "before_tier": "EQUIVALENT",
+        "before_standard": "historical_summary_v1",
+        "status": "pass",
+        "reason": "6/8 clean medium behavioral scenarios matched (failed=0)",
+        "source": "src/autonomous/functional_equivalent.cpp",
+        "trusted_return_type": "bool",
+        "candidate_return_type": "uint32_t",
+        "block_sha256": "26a2f0a0f1b1d5eb5f711522c6cc2d347936da92fc99d3d11f4325be1524f03c"
+      },
+      {
+        "address": "0x002DA7DC",
+        "before_tier": "EQUIVALENT",
+        "before_standard": "historical_summary_v1",
+        "status": "inconclusive",
+        "reason": "candidate return type 'uint32_t' is incompatible with trusted type 'undefined8'",
+        "source": "src/autonomous/functional_equivalent.cpp",
+        "trusted_return_type": "undefined8",
+        "candidate_return_type": "uint32_t",
+        "block_sha256": "008df509ff1d86b4409545ee46595ade70c79c479ef522d796942fba6868a774"
+      },
+      {
+        "address": "0x002D9628",
+        "before_tier": "EQUIVALENT",
+        "before_standard": "historical_summary_v1",
+        "status": "inconclusive",
+        "reason": "trusted function return type is unavailable or ambiguous",
+        "source": "src/autonomous/functional_equivalent.cpp",
+        "trusted_return_type": "undefined",
+        "candidate_return_type": "void",
+        "block_sha256": "99d0555fffe4acd7b99c47eb329866ac7014485a69fceec817e05979afedaf11"
+      },
+      {
+        "address": "0x00499468",
+        "before_tier": "EQUIVALENT",
+        "before_standard": "historical_summary_v1",
+        "status": "inconclusive",
+        "reason": "insufficient clean comparisons (pass=0, failed=0, inconclusive=12, clean=0/8, needed=0/12, profile=complex); original could not execute scenario cleanly: Invalid memory read (UC_ERR_READ_UNMAPPED)",
+        "source": "src/autonomous/functional_equivalent.cpp",
+        "trusted_return_type": "int",
+        "candidate_return_type": "uint32_t",
+        "block_sha256": "b90b2cd5583eaa31b3af42fd703bb2e11ccbe16c52cb60decc538fa41b98fbc4"
+      },
+      {
+        "address": "0x003835CC",
+        "before_tier": "EQUIVALENT",
+        "before_standard": "historical_summary_v1",
+        "status": "inconclusive",
+        "reason": "candidate return type 'uint32_t' is incompatible with trusted type 'undefined8'",
+        "source": "src/autonomous/functional_equivalent.cpp",
+        "trusted_return_type": "undefined8",
+        "candidate_return_type": "uint32_t",
+        "block_sha256": "3b68c021502cc703af795607e13071acba0e2818b9ebc54960a9295940ee7e57"
+      }
+    ]
+  },
+  "legacy_sample": {
+    "kind": "legacy",
+    "sample_requested": 18,
+    "evaluated": 18,
+    "statuses": {
+      "pass": 1,
+      "inconclusive": 15,
+      "fail": 2
+    },
+    "before_tiers": {
+      "LEGACY_AWAITING_VERIFICATION": 18
+    },
+    "upgraded": [],
+    "results": [
+      {
+        "address": "0x004A7874",
+        "before_tier": "LEGACY_AWAITING_VERIFICATION",
+        "before_standard": "",
+        "status": "pass",
+        "reason": "8/12 clean complex behavioral scenarios matched (failed=0)",
+        "source": "src/savedata/box_accessors.cpp",
+        "trusted_return_type": "int",
+        "candidate_return_type": "uint32_t",
+        "block_sha256": "3222b3f731f6583b07b5d2828ca1264d8e3e4466fd3c5c96efee913c34b46d6d"
+      },
+      {
+        "address": "0x003EDC50",
+        "before_tier": "LEGACY_AWAITING_VERIFICATION",
+        "before_standard": "",
+        "status": "inconclusive",
+        "reason": "compile failed",
+        "source": "pc/src/frame_manager.cpp"
+      },
+      {
+        "address": "0x00441170",
+        "before_tier": "LEGACY_AWAITING_VERIFICATION",
+        "before_standard": "",
+        "status": "inconclusive",
+        "reason": "trusted function return type is unavailable or ambiguous",
+        "source": "src/savedata/box_accessors.cpp",
+        "trusted_return_type": "undefined",
+        "candidate_return_type": "uint32_t",
+        "block_sha256": "a1ee38ce8d59d95af72c8af461d1ed705f2865f0011caeb32a790fd521afb47e"
+      },
+      {
+        "address": "0x0043B61C",
+        "before_tier": "LEGACY_AWAITING_VERIFICATION",
+        "before_standard": "",
+        "status": "fail",
+        "reason": "1/5 behavioral scenario(s) mismatched",
+        "source": "src/reagent/speculative/batch_000298.cpp",
+        "trusted_return_type": "bool",
+        "candidate_return_type": "bool",
+        "block_sha256": "6f05cd6287a03daed0c8b6a8e2bd75df1dd60d053b87c9bc01a643275d62b41d"
+      },
+      {
+        "address": "0x004A8518",
+        "before_tier": "LEGACY_AWAITING_VERIFICATION",
+        "before_standard": "",
+        "status": "inconclusive",
+        "reason": "candidate return type 'uint32_t' is incompatible with trusted type 'undefined8'",
+        "source": "src/reagent/speculative/batch_000298.cpp",
+        "trusted_return_type": "undefined8",
+        "candidate_return_type": "uint32_t",
+        "block_sha256": "74ffc92a1935ee239e57c6383de4aafb571a3b13ae455f0ffbc396f1e528bfcb"
+      },
+      {
+        "address": "0x00438978",
+        "before_tier": "LEGACY_AWAITING_VERIFICATION",
+        "before_standard": "",
+        "status": "inconclusive",
+        "reason": "trusted function return type is unavailable or ambiguous",
+        "source": "src/reagent/speculative/batch_000298.cpp",
+        "trusted_return_type": "undefined",
+        "candidate_return_type": "void",
+        "block_sha256": "694b3eacca9830addbc483670b23e0b56c0ec80f7303481a722d99a6ba860f1e"
+      },
+      {
+        "address": "0x002CEE80",
+        "before_tier": "LEGACY_AWAITING_VERIFICATION",
+        "before_standard": "",
+        "status": "inconclusive",
+        "reason": "candidate return type 'bool' is incompatible with trusted type 'undefined4'",
+        "source": "src/reagent/yellow_clusters/cluster_77255679c641.cpp",
+        "trusted_return_type": "undefined4",
+        "candidate_return_type": "bool",
+        "block_sha256": "1e495a8d185a69b1b18dcabe6733d6cfd0589003019a9985ef413123d52d351e"
+      },
+      {
+        "address": "0x0049EFC0",
+        "before_tier": "LEGACY_AWAITING_VERIFICATION",
+        "before_standard": "",
+        "status": "inconclusive",
+        "reason": "candidate return type 'int32_t' is incompatible with trusted type 'undefined8'",
+        "source": "src/reagent/yellow_clusters/cluster_fe410cd11430.cpp",
+        "trusted_return_type": "undefined8",
+        "candidate_return_type": "int32_t",
+        "block_sha256": "68093304eb60b8dc957e3d555cc90f720d52c0e77feba0752790493dedca9cae"
+      },
+      {
+        "address": "0x004A4100",
+        "before_tier": "LEGACY_AWAITING_VERIFICATION",
+        "before_standard": "",
+        "status": "inconclusive",
+        "reason": "insufficient clean comparisons (pass=0, failed=0, inconclusive=12, clean=0/8, needed=0/12, profile=complex); original could not execute scenario cleanly: Invalid instruction (UC_ERR_INSN_INVALID)",
+        "source": "src/reagent/yellow_clusters/cluster_fcd01c305496.cpp",
+        "trusted_return_type": "float",
+        "candidate_return_type": "uint32_t",
+        "block_sha256": "f2c292b8cf129c73227bfda1eda3787305da19376789f538859ea7e9bb8b586b"
+      },
+      {
+        "address": "0x00397684",
+        "before_tier": "LEGACY_AWAITING_VERIFICATION",
+        "before_standard": "",
+        "status": "inconclusive",
+        "reason": "trusted function return type is unavailable or ambiguous",
+        "source": "src/reagent/yellow_clusters/cluster_fb0cd367f908.cpp",
+        "trusted_return_type": "undefined",
+        "candidate_return_type": "void",
+        "block_sha256": "b46f593767add1e3a45c09fbc14f6915888a05630866a1f5858b55196e3e835d"
+      },
+      {
+        "address": "0x003591D4",
+        "before_tier": "LEGACY_AWAITING_VERIFICATION",
+        "before_standard": "",
+        "status": "inconclusive",
+        "reason": "insufficient clean comparisons (pass=0, failed=0, inconclusive=5, clean=0/4, needed=0/5, profile=simple); original could not execute scenario cleanly: Invalid instruction (UC_ERR_INSN_INVALID)",
+        "source": "src/gfl2/math/random.cpp",
+        "trusted_return_type": "gfl2_math_RandomState *",
+        "candidate_return_type": "uint32_t",
+        "block_sha256": "ba09bd84ca7a2492628cfcb0807fc087dc4b6e7e42e691c352361f42cc117c78"
+      },
+      {
+        "address": "0x004A7A18",
+        "before_tier": "LEGACY_AWAITING_VERIFICATION",
+        "before_standard": "",
+        "status": "inconclusive",
+        "reason": "candidate return type 'uint32_t' is incompatible with trusted type 'undefined8'",
+        "source": "src/savedata/box_accessors.cpp",
+        "trusted_return_type": "undefined8",
+        "candidate_return_type": "uint32_t",
+        "block_sha256": "1c249cfdde205035af1b02b7db2366cb268b28c489278e753e21f47ef4ce4fb8"
+      },
+      {
+        "address": "0x00492728",
+        "before_tier": "LEGACY_AWAITING_VERIFICATION",
+        "before_standard": "",
+        "status": "inconclusive",
+        "reason": "trusted function return type is unavailable or ambiguous",
+        "source": "src/pml/pokepara/core_param.cpp",
+        "trusted_return_type": "undefined",
+        "candidate_return_type": "uint32_t",
+        "block_sha256": "f1a4d3aa2c3e1883d3151db4144224a752bc862ad916f9ac3b64c48456f59941"
+      },
+      {
+        "address": "0x00486074",
+        "before_tier": "LEGACY_AWAITING_VERIFICATION",
+        "before_standard": "",
+        "status": "fail",
+        "reason": "1/8 behavioral scenario(s) mismatched",
+        "source": "src/reagent/speculative/batch_000298.cpp",
+        "trusted_return_type": "short",
+        "candidate_return_type": "uint16_t",
+        "block_sha256": "8a27986180670e45862adb39ac9e4ae20c77daf5f990c1d0d54f9a2ec72a5e7a"
+      },
+      {
+        "address": "0x003738C4",
+        "before_tier": "LEGACY_AWAITING_VERIFICATION",
+        "before_standard": "",
+        "status": "inconclusive",
+        "reason": "compile failed",
+        "source": "src/reagent/speculative/batch_000298.cpp"
+      },
+      {
+        "address": "0x0010363C",
+        "before_tier": "LEGACY_AWAITING_VERIFICATION",
+        "before_standard": "",
+        "status": "inconclusive",
+        "reason": "insufficient clean comparisons (pass=5, failed=0, inconclusive=7, clean=5/8, needed=4/12, profile=complex); original could not execute scenario cleanly: Invalid memory read (UC_ERR_READ_UNMAPPED)",
+        "source": "src/reagent/yellow_clusters/cluster_e2c2496ada12.cpp",
+        "trusted_return_type": "byte *",
+        "candidate_return_type": "uint8_t*",
+        "block_sha256": "7c5b3567cef2c2c3f805b923c76167bd00825c45d506ba54e8f41b519b0939e3"
+      },
+      {
+        "address": "0x00474B88",
+        "before_tier": "LEGACY_AWAITING_VERIFICATION",
+        "before_standard": "",
+        "status": "inconclusive",
+        "reason": "candidate return type 'uint32_t' is incompatible with trusted type 'undefined8'",
+        "source": "src/reagent/yellow_clusters/cluster_3ea00974f838.cpp",
+        "trusted_return_type": "undefined8",
+        "candidate_return_type": "uint32_t",
+        "block_sha256": "0635bf6d5a382224c0c4d6d507805bc036e6b0797c29ebe9d8de010c138d0c8d"
+      },
+      {
+        "address": "0x004A3C28",
+        "before_tier": "LEGACY_AWAITING_VERIFICATION",
+        "before_standard": "",
+        "status": "inconclusive",
+        "reason": "insufficient clean comparisons (pass=0, failed=0, inconclusive=12, clean=0/8, needed=0/12, profile=complex); original could not execute scenario cleanly: Invalid instruction (UC_ERR_INSN_INVALID)",
+        "source": "src/reagent/yellow_clusters/cluster_fcd01c305496.cpp",
+        "trusted_return_type": "float",
+        "candidate_return_type": "uint32_t",
+        "block_sha256": "2892207b9374ea567334edc2ed95912b15470cdb9a593bf165df8f22c5804234"
+      }
+    ]
+  },
+  "targeted_reverified_applied": {
+    "kind": "all",
+    "sample_requested": 24,
+    "evaluated": 8,
+    "statuses": {
+      "pass": 8
+    },
+    "before_tiers": {
+      "EQUIVALENT": 4,
+      "LEGACY_AWAITING_VERIFICATION": 4
+    },
+    "upgraded": [
+      "0x00105D80",
+      "0x00263720",
+      "0x003D35D0",
+      "0x004AB320",
+      "0x0049CF20",
+      "0x00359158",
+      "0x004A32AC",
+      "0x003021AC"
+    ],
+    "results": [
+      {
+        "address": "0x00105D80",
+        "before_tier": "EQUIVALENT",
+        "before_standard": "historical_summary_v1",
+        "status": "pass",
+        "reason": "5/5 clean simple behavioral scenarios matched (failed=0)",
+        "source": "src/autonomous/functional_equivalent.cpp",
+        "trusted_return_type": "uint",
+        "candidate_return_type": "uint32_t",
+        "block_sha256": "4e7bc802ac52e0751b8c48ce1fe959e8c2553881fef0ec2d956a5d3fc8e92f5f"
+      },
+      {
+        "address": "0x00263720",
+        "before_tier": "EQUIVALENT",
+        "before_standard": "historical_summary_v1",
+        "status": "pass",
+        "reason": "8/12 clean complex behavioral scenarios matched (failed=0)",
+        "source": "src/autonomous/functional_equivalent.cpp",
+        "trusted_return_type": "undefined4",
+        "candidate_return_type": "uint32_t",
+        "block_sha256": "9560a300bd86594176067a9fa2a1373b0816f1d30c6f80e014ac093f73e4cbf4"
+      },
+      {
+        "address": "0x003D35D0",
+        "before_tier": "EQUIVALENT",
+        "before_standard": "historical_summary_v1",
+        "status": "pass",
+        "reason": "6/8 clean medium behavioral scenarios matched (failed=0)",
+        "source": "src/autonomous/functional_equivalent.cpp",
+        "trusted_return_type": "bool",
+        "candidate_return_type": "uint32_t",
+        "block_sha256": "26a2f0a0f1b1d5eb5f711522c6cc2d347936da92fc99d3d11f4325be1524f03c"
+      },
+      {
+        "address": "0x004AB320",
+        "before_tier": "EQUIVALENT",
+        "before_standard": "historical_summary_v1",
+        "status": "pass",
+        "reason": "6/8 clean medium behavioral scenarios matched (failed=0)",
+        "source": "src/autonomous/functional_equivalent.cpp",
+        "trusted_return_type": "bool",
+        "candidate_return_type": "bool",
+        "block_sha256": "5d9b4b996092ccf4912bddf62776e10f423d99d7f1fd6dc580f3921debe62d06"
+      },
+      {
+        "address": "0x0049CF20",
+        "before_tier": "LEGACY_AWAITING_VERIFICATION",
+        "before_standard": "",
+        "status": "pass",
+        "reason": "6/8 clean medium behavioral scenarios matched (failed=0)",
+        "source": "src/reagent/speculative/batch_000298.cpp",
+        "trusted_return_type": "bool",
+        "candidate_return_type": "bool",
+        "block_sha256": "eaacf4726fffb829a1cad66193a06e132b1a253fa6ffc355ef03fb82b4995c28"
+      },
+      {
+        "address": "0x00359158",
+        "before_tier": "LEGACY_AWAITING_VERIFICATION",
+        "before_standard": "",
+        "status": "pass",
+        "reason": "8/12 clean complex behavioral scenarios matched (failed=0)",
+        "source": "src/gfl2/math/random.cpp",
+        "trusted_return_type": "uint",
+        "candidate_return_type": "uint32_t",
+        "block_sha256": "e73d11a4731bc43ca0102fd6499319e1bd7d7c9d3a5986f388c9283ffe6be0e7"
+      },
+      {
+        "address": "0x004A32AC",
+        "before_tier": "LEGACY_AWAITING_VERIFICATION",
+        "before_standard": "",
+        "status": "pass",
+        "reason": "6/8 clean medium behavioral scenarios matched (failed=0)",
+        "source": "src/reagent/speculative/batch_000298.cpp",
+        "trusted_return_type": "int",
+        "candidate_return_type": "int32_t",
+        "block_sha256": "824b10edc98ea419e2c6b17ffa0314ab6ed4239ab9c7762f884becb5f3fdaf94"
+      },
+      {
+        "address": "0x003021AC",
+        "before_tier": "LEGACY_AWAITING_VERIFICATION",
+        "before_standard": "",
+        "status": "pass",
+        "reason": "6/8 clean medium behavioral scenarios matched (failed=0)",
+        "source": "src/reagent/yellow_clusters/cluster_e2c2496ada12.cpp",
+        "trusted_return_type": "bool",
+        "candidate_return_type": "bool",
+        "block_sha256": "a1e471206a9f18c4b6448ebe438c40ff31a5fda43e69378871e7661fd5edaac7"
+      }
+    ]
+  }
+}

@@ -8,6 +8,9 @@
 #include <string>
 #include <vector>
 
+#include "pokemoon/native_filesystem.hpp"
+#include "pokemoon/native_renderer.hpp"
+
 namespace Platform {
 
 enum class Button : std::uint8_t {
@@ -84,6 +87,7 @@ public:
                            Color tint = {});
     void present();
     void shutdown();
+    static bool swap_current_window();
 
 private:
     void* window_ = nullptr;
@@ -93,6 +97,8 @@ private:
 
 struct Config {
     std::filesystem::path data_root;
+    std::filesystem::path native_save_root;
+    std::filesystem::path native_content_image;
     std::uint32_t update_hz = 60;
     bool sleep_enabled = true;
     bool graphics_enabled = true;
@@ -124,12 +130,16 @@ public:
     void shutdown();
 
     const FileSystem& files() const;
+    NativeFileManager& native_files();
+    NativeRenderer& native_renderer();
     const Input& input() const;
     Graphics& graphics();
 
 private:
     Config config_{};
     FileSystem files_{"game-data"};
+    NativeFileManager native_files_{};
+    NativeRenderer native_renderer_{};
     Input input_{};
     Graphics graphics_{};
     std::chrono::steady_clock::time_point next_frame_{};

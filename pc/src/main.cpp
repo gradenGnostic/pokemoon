@@ -46,6 +46,10 @@ Options parse_options(int argc, char** argv) {
                 throw std::invalid_argument("--update-hz is out of range");
             }
             options.platform.update_hz = static_cast<std::uint32_t>(rate);
+        } else if (argument == "--native-save-root" && index + 1 < argc) {
+            options.platform.native_save_root = argv[++index];
+        } else if (argument == "--native-content-image" && index + 1 < argc) {
+            options.platform.native_content_image = argv[++index];
         } else if (argument == "--no-sleep") {
             options.platform.sleep_enabled = false;
         } else if (argument == "--headless") {

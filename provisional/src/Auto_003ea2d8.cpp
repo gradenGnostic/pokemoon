@@ -1,0 +1,52 @@
+// PROVISIONAL candidate retained for future behavioral verification.
+#include <stdint.h>
+void FUN_00341cd4(void *p);
+void FUN_002fe954(void *p, uint32_t n);
+void FUN_00341ce4(void *p, uint32_t a, uint32_t b);
+void FUN_00341d34(void *a, void *b);
+void FUN_00341d64(void *a, int32_t *b, void *c, void *d, uint32_t e, uint32_t f, uint32_t g);
+void FUN_00341edc(void *a, int32_t *b, uint32_t c, uint32_t d, uint32_t e);
+void *FUN_00341ebc(void *p);
+void FUN_0033f7f4(void *a, void *b, uint32_t c, int32_t *d, uint32_t e, uint32_t f, uint32_t g, uint32_t h);
+extern uint8_t *DAT_003ea410;
+extern uint8_t DAT_003ea418[];
+extern uint32_t DAT_003ea41c;
+extern "C" int32_t Auto_003ea2d8(int32_t* arg0) __asm__("Auto_003ea2d8");
+extern "C" int32_t Auto_003ea2d8(int32_t* arg0) {
+uint8_t stk[0x430];
+uint8_t *p410 = stk + 0x410;
+uint8_t *p420 = stk + 0x420;
+void *ret;
+uint32_t tmp0;
+uint32_t tmp1;
+FUN_00341cd4(p410);
+FUN_002fe954(stk + 0x10, 0x200u);
+FUN_002fe954(stk + 0x210, 0x200u);
+*(uint32_t *)(DAT_003ea410 + 8) = 0u;
+*(uint32_t *)(DAT_003ea410 + 12) = 0u;
+stk[0x418] = 0u;
+FUN_00341ce4(stk, 0u, 0u);
+tmp0 = ((uint32_t *)stk)[0];
+tmp1 = ((uint32_t *)stk)[1];
+((uint32_t *)p410)[0] = tmp0;
+((uint32_t *)p410)[1] = tmp1;
+FUN_00341d34(stk, stk + 0x418);
+tmp0 = ((uint32_t *)stk)[0];
+tmp1 = ((uint32_t *)stk)[1];
+((uint32_t *)p410)[0] = tmp0;
+((uint32_t *)p410)[1] = tmp1;
+FUN_00341d64(p420, arg0, DAT_003ea418 - 8, DAT_003ea418, 0x1000u, 0x80u, 1u);
+tmp0 = ((uint32_t *)p420)[0];
+tmp1 = ((uint32_t *)p420)[1];
+((uint32_t *)p410)[0] = tmp0;
+((uint32_t *)p410)[1] = tmp1;
+FUN_00341edc(stk + 8, arg0, 0xFu, 0x11u, 0x1E0u);
+tmp0 = ((uint32_t *)(stk + 8))[0];
+tmp1 = ((uint32_t *)(stk + 8))[1];
+((uint32_t *)p410)[0] = tmp0;
+((uint32_t *)p410)[1] = tmp1;
+ret = FUN_00341ebc(p410);
+FUN_0033f7f4(p420, ret, 0u, arg0, DAT_003ea41c, (uint32_t)(uintptr_t)DAT_003ea418, 0u, 0u);
+*(uint32_t *)(DAT_003ea410 + 8) = (uint32_t)(uintptr_t)ret;
+return (int32_t)(uintptr_t)ret;
+}

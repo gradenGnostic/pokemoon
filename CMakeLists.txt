@@ -5,6 +5,9 @@ project(pokemoon_pc VERSION 0.1.0 LANGUAGES CXX)
 find_package(SDL2 REQUIRED CONFIG)
 find_package(OpenGL REQUIRED)
 
+option(POKEMOON_ENABLE_NATIVE_BRIDGE "Build Nebby/TriAevum PICA renderer and rooted filesystem bridge" ON)
+include(CTest)
+
 option(POKEMOON_ENABLE_SANITIZERS "Enable AddressSanitizer and UndefinedBehaviorSanitizer" OFF)
 option(PC_STARTUP_LANGUAGE "Enable the reconstructed fresh-profile language selector" OFF)
 if(PC_STARTUP_LANGUAGE)
@@ -21,18 +24,35 @@ add_library(pokemoon_portable_core STATIC
 target_include_directories(pokemoon_portable_core PUBLIC include)
 target_compile_features(pokemoon_portable_core PUBLIC cxx_std_17)
 
+if(POKEMOON_ENABLE_NATIVE_BRIDGE)
+    add_subdirectory(pc/native)
+endif()
+
 add_library(pokemoon_platform STATIC
     pc/src/frame_manager.cpp
     pc/src/game_manager.cpp
     pc/src/platform.cpp
     pc/src/process_manager.cpp
 )
+if(POKEMOON_ENABLE_NATIVE_BRIDGE)
+    target_sources(pokemoon_platform PRIVATE
+        pc/src/native_filesystem.cpp
+        pc/src/native_renderer.cpp
+    )
+endif()
 target_include_directories(pokemoon_platform PUBLIC pc/include)
 target_compile_features(pokemoon_platform PUBLIC cxx_std_17)
-target_link_libraries(pokemoon_platform PUBLIC SDL2::SDL2 OpenGL::GL)
+if(POKEMOON_ENABLE_NATIVE_BRIDGE)
+    target_compile_definitions(pokemoon_platform PUBLIC POKEMOON_NATIVE_BRIDGE=1)
+    target_link_libraries(pokemoon_platform PUBLIC SDL2::SDL2 OpenGL::GL ctr_native_filesystem moon_triaevum_frontend)
+else()
+    target_sources(pokemoon_platform PRIVATE pc/src/native_fallback.cpp)
+    target_link_libraries(pokemoon_platform PUBLIC SDL2::SDL2 OpenGL::GL)
+endif()
 
 add_library(pokemoon_application STATIC
     pc/src/application.cpp
+    pc/src/pica_scene.cpp
     pc/src/startup_language.cpp
     pc/src/title_resources.cpp
 )
@@ -59,7 +79,6 @@ foreach(target pokemoon_portable_core pokemoon_platform pokemoon_application pok
     endif()
 endforeach()
 
-include(CTest)
 if(BUILD_TESTING)
     add_test(NAME native_bootstrap COMMAND pokemoon-pc --frames 3 --no-sleep --headless)
     add_executable(game_manager_test pc/tests/game_manager_test.cpp)
@@ -95,6 +114,21 @@ if(BUILD_TESTING)
     target_link_libraries(title_input_test PRIVATE pokemoon_application SDL2::SDL2)
     if(NOT PC_STARTUP_LANGUAGE)
         add_test(NAME title_native_input_transition COMMAND title_input_test)
+    endif()
+
+    if(POKEMOON_ENABLE_NATIVE_BRIDGE)
+        add_executable(field_pica_render_test pc/tests/field_pica_render_test.cpp)
+        target_include_directories(field_pica_render_test PRIVATE pc/include)
+        target_compile_features(field_pica_render_test PRIVATE cxx_std_17)
+        target_compile_options(field_pica_render_test PRIVATE -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion)
+        if(POKEMOON_ENABLE_SANITIZERS AND CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
+            target_compile_options(field_pica_render_test PRIVATE -fsanitize=address,undefined -fno-omit-frame-pointer)
+            target_link_options(field_pica_render_test PRIVATE -fsanitize=address,undefined)
+        endif()
+        target_link_libraries(field_pica_render_test PRIVATE pokemoon_application SDL2::SDL2 OpenGL::GL)
+        add_test(NAME field_scene_pica_render COMMAND field_pica_render_test)
+        set_tests_properties(field_scene_pica_render PROPERTIES
+            ENVIRONMENT "SDL_VIDEODRIVER=offscreen")
     endif()
 
     add_executable(title_resources_test pc/tests/title_resources_test.cpp)

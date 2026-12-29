@@ -1,0 +1,43 @@
+{
+  "category_counts": {
+    "already_matching": 311,
+    "missing": 15698,
+    "not_in_our_inventory": 6726,
+    "present_nonmatching": 2673
+  },
+  "commit": "29c4ad5d0fca3aa975cf0321dff86a9a2184814a",
+  "flag_counts": {
+    "asm_different": 2672,
+    "has_callees": 13033,
+    "near_match": 1,
+    "semantic_reconstructed_nonidentical": 2670,
+    "semantic_unverified": 3,
+    "size_boundary_differs": 9569,
+    "thunk": 384,
+    "unknown_types": 15937
+  },
+  "license": {
+    "license_files": [],
+    "notes": "No LICENSE file: unlicensed/all rights reserved; metadata only, no source copied."
+  },
+  "notes": [
+    "Local target code.bin SHA-256 matches the documented Pokemon Moon EU v1.0 reference."
+  ],
+  "our_inventory_functions": 18945,
+  "reference_compilers": "GCC 5.4.1 and ARMCC 4.1 b1049 (project-level; see reference docs/BUILD.md)",
+  "reference_flags": "-march=armv6k -marm -mabi=aapcs -mtune=mpcore -mfpu=vfp -mfloat-abi=hard -O2; ARMCC --cpu=MPCore --arm -O3 -Otime etc.",
+  "reference_provider_counts": {
+    "assembly": 18144,
+    "source_c": 2141,
+    "source_c++": 5123
+  },
+  "reference_slice_count": 25408,
+  "reference_source_already_matching": 51,
+  "reference_source_functions": 7264,
+  "reference_source_missing_candidates": 3058,
+  "reference_source_present_nonmatching": 857,
+  "repository": "https://github.com/Mewtwocoder1/Pokemon-Moon-Decomp",
+  "same_start_address_matches": 18682,
+  "source_provenance_policy": "Unlicensed repository: metadata and binary-derived address facts only; no source copied.",
+  "target_code_sha256": "fbe0ce6da21542542f49645fff78ba1b7e5e7cc172ce4daceeb5c26ab54adba1"
+}

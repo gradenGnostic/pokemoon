@@ -1,0 +1,103 @@
+{
+  "schema": "moon-audit-v2-build-test-results",
+  "generated_at_utc": "2026-12-25T10:02:00+00:00",
+  "python_regression_suites": {
+    "command": "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=services python3 -m unittest tests.test_infrastructure tests.test_code_viewer tests.test_semantic_verifier tests.test_audit_remediation -v",
+    "suites": [
+      "tests.test_infrastructure (14 tests)",
+      "tests.test_code_viewer (4 tests)",
+      "tests.test_semantic_verifier (12 tests)",
+      "tests.test_audit_remediation (7 tests)"
+    ],
+    "tests_run": 37,
+    "status": "PASS",
+    "exit_code": 0,
+    "log_sha256": "e07a50034f2720867d7f472339608e17d7bb0c938d5626dedce4706eff397bad"
+  },
+  "native_pc_full_suite": {
+    "command": "make pc-test PC_JOBS=4",
+    "status": "PASS",
+    "exit_code": 0,
+    "ctest_tests_passed": 12,
+    "ctest_tests_failed": 0,
+    "ctest_tests_total": 12,
+    "tests": [
+      "native_bootstrap",
+      "game_manager_lifecycle",
+      "scheduler_lifecycle",
+      "title_native_input_transition",
+      "field_scene_pica_render",
+      "title_retail_resource_decode",
+      "startup_language_profile",
+      "title_process_120_frames",
+      "ctr_native_filesystem_persistence",
+      "moon_renderer_lifecycle",
+      "native_filesystem_wrapper",
+      "triaevum_frontend_abi"
+    ],
+    "log_sha256": "c0c067f4d56a832b2aea0ed91c68aac5fad922dab83719a9efbfcf8d9966f483",
+    "note": "Full native PC build complete including moon_triaevum_frontend without excluded title-derived OOT3D shader artifacts; all 12 CTest cases passed, including the offscreen TriAevum PICA 3D field render integration test."
+  },
+  "generic_native_components_synthetic_tests": [
+    {
+      "name": "generic PICA vertex shader renderer without excluded title artifacts",
+      "source": "audit/generic_shader_synthetic_test.cpp",
+      "command": "g++ -std=c++20 -O0 -I .tools/pcroot/usr/include -I third_party/triaevum/runtime/three_ds_recomp/include -I third_party/triaevum/tools/oot3d/third_party/azahar_pica -I third_party/triaevum/tools/oot3d/native_pica_frontend -I third_party/triaevum/tools/oot3d/native_game_runtime -I third_party/triaevum/tools/oot3d/source_native_runtime -I third_party/triaevum/runtime/three_ds_recomp/third_party/imgui audit/generic_shader_synthetic_test.cpp third_party/triaevum/tools/oot3d/native_pica_frontend/oot3d_native_pica_shader_gen.cpp third_party/triaevum/tools/oot3d/native_pica_frontend/oot3d_native_pica_draw_state.cpp third_party/triaevum/tools/oot3d/third_party/azahar_pica/video_core/shader/generator/glsl_shader_decompiler.cpp -L .tools/pcroot/usr/lib/x86_64-linux-gnu -Wl,-rpath,$PWD/.tools/pcroot/usr/lib/x86_64-linux-gnu -lfmt -o /tmp/test_generic_shader",
+      "status": "PASS",
+      "exit_code": 0,
+      "result": "GENERIC_RENDERER_SYNTHETIC_PASS source_bytes=3790 excluded_error=translated title vertex programs are excluded from the public source tree",
+      "log_sha256": "d4e824fa36999c454a02365b53de73fd72b162fc93c4356d2cd027ca9172c31d"
+    },
+    {
+      "name": "generic rooted CTR filesystem persistence with synthetic temp roots",
+      "source": "pc/native/tests/filesystem_persistence.cpp",
+      "command": "g++ -std=c++20 -O0 -I pc/native -I third_party/triaevum/runtime/triaevum_module/include pc/native/tests/filesystem_persistence.cpp pc/native/filesystem/ctr_native_filesystem.cpp third_party/triaevum/runtime/triaevum_module/src/rooted_filesystem_backend.cpp -o /tmp/ctr_fs_synthetic_test",
+      "status": "PASS",
+      "exit_code": 0,
+      "result": "PASS durable write/reopen/resize/remove/traversal; symlink checks=2/2\nTest artifacts retained: \"/tmp/ctr-native-fs-test-378022930922680-0\"",
+      "log_sha256": "dea38b7f6f7bd597e18c618244d4b27a94074e5abc95adcb2bb812c5320b6b79"
+    }
+  ],
+  "notes": [
+    "No AI/provider calls or paid APIs were used for build/test validation.",
+    "Full native PC CTest suite passed 12/12; focused synthetic generic renderer and filesystem tests also passed.",
+    "The 3D field scene is a reconstructed portable renderer/gameplay demonstration using procedurally generated geometry; it is not the full retail Pokemon Moon overworld or battle campaign.",
+    "The 3DS exact/semantic build still requires proprietary retail inputs and the external 3DS-Decomp-Pipeline checkout not included in the archive."
+  ],
+  "extracted_archive_tests": {
+    "clean_without_retail_inputs": {
+      "status": "EXPECTED_ONE_FAILURE_MISSING_AUTHORIZED_RETAIL_INPUT",
+      "tests_run": 37,
+      "passed": 36,
+      "failed": 1,
+      "failed_test": "tests.test_infrastructure.InfrastructureTests.test_load_disasm_thumb_pop_pc_and_literal_return",
+      "log_sha256": "e9d24b85b329f52229815061b7a0250dec3decbc63c9c0927e19d44be2a7845f",
+      "note": "Proprietary extracted/exefs/code.bin is intentionally excluded from the public archive."
+    },
+    "with_authorized_local_inputs": {
+      "status": "PASS",
+      "tests_run": 37,
+      "passed": 37,
+      "failed": 0,
+      "command": "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=services MOON_MAIN_ROOT=$HOME/pokemoon MOON_WORKTREE=$HOME/pokemoon-autodecomp MOON_CODE_BIN=$HOME/pokemoon/extracted/exefs/code.bin python3 -m unittest tests.test_infrastructure tests.test_code_viewer tests.test_semantic_verifier tests.test_audit_remediation -v",
+      "log_sha256": "7c01f52aec30d78030ca989beb5b56987d6a81e02a66ec773553d8fc88b49d4b"
+    }
+  },
+  "field_scene_pica_render": {
+    "command": "SDL_VIDEODRIVER=offscreen field_pica_render_test (via make pc-test PC_JOBS=4)",
+    "status": "PASS",
+    "resolved_draws_observed": 23,
+    "frames_presented_observed": 23,
+    "rejected_draws_observed": 0,
+    "front_buffer_nonblack_pixels_observed": 96000,
+    "front_buffer_total_pixels": 96000,
+    "front_buffer_color_buckets_observed": 48,
+    "movement_changed_pixels_threshold": 1000,
+    "note": "Title A transitions to FieldSceneProcess; a PICA register command list (framebuffer/TEV/vertex loaders/vertex shader/uniforms/draw) is decoded by TriAevum and rendered through GfxRenderingAPIOGL, then cleared/scanned out. Geometry/colors are original procedural data; no retail assets or title-derived shaders are used."
+  },
+  "native_pc_bridge_disabled_smoke": {
+    "command": "cmake -DPOKEMOON_ENABLE_NATIVE_BRIDGE=OFF ... && cmake --build --target pokemoon-pc && pokemoon-pc --frames 3 --no-sleep --headless",
+    "status": "PASS",
+    "note": "Optional lightweight PC build links with native_fallback stubs and completes the headless title smoke run."
+  }
+}

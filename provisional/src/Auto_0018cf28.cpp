@@ -1,0 +1,6 @@
+// PROVISIONAL candidate retained for future behavioral verification.
+#include <stdint.h>
+extern "C" void Auto_0018cf28(void* arg0, uint32_t arg1, uint8_t* arg2) __asm__("Auto_0018cf28");
+extern "C" void Auto_0018cf28(void* arg0, uint32_t arg1, uint8_t* arg2) {
+void* r4=arg0; int32_t v=*(int32_t*)((uint8_t*)r4+0x10); void* r0; void* r2; if((v&1)==0){ r2=*(void**)((uint8_t*)r4+0xC); r0=(void*)((uint8_t*)r4+(v>>1)); } else { r0=(void*)((uint8_t*)r4+(v>>1)); void* r1=*(void**)r0; r2=*(void**)((uint8_t*)r4+0xC); r2=*(void**)((uint8_t*)r1+(uintptr_t)r2); } void* ip=*(void**)((uintptr_t)0x0018D004); alignas(8) uint8_t sp[0x18]; *(uint8_t*)(sp+0xC)=0; *(void**)(sp+8)=ip; *(uint16_t*)(sp+0xE)=0; reinterpret_cast<void(*)(void*,void*)>((uintptr_t)r2)(r0,sp+8); void** p=(void**)((uint8_t*)r4+4); void* r5=p[0]; void* r6=p[1]; reinterpret_cast<void(*)(void*,void*,void*,void*,int32_t)>((uintptr_t)0x0018D6DC)(sp+0x10,r4,r5,r6,2); while(true){ reinterpret_cast<void(*)(void*,void*,void*,void*,int32_t)>((uintptr_t)0x0018D6DC)(sp+0x10,r4,r5,r6,1); int32_t r1v=*(int32_t*)(sp+0x10); int32_t r0v=*(int32_t*)(sp+0x14); if(r1v!=0) break; if((r0v&1)!=0 && r0v!=0) break; p=(void**)((uint8_t*)r4+4); r5=p[0]; r6=p[1]; reinterpret_cast<void(*)(void*,void*,void*,void*,int32_t)>((uintptr_t)0x0018D6DC)(sp+0x10,r4,r5,r6,2); }
+}

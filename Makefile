@@ -6,6 +6,7 @@ SHELL := /bin/bash
 MODE ?= exact
 SEMANTIC_VERSION ?= dev
 PYTHON ?= python3
+GHIDRA_HOME ?= /opt/ghidra
 CXX := arm-none-eabi-g++
 AS := arm-none-eabi-as
 LD := arm-none-eabi-ld
@@ -48,7 +49,8 @@ DEPENDENCIES := $(OBJECTS:.o=.d)
 COMPILE_FLAGS := $(shell $(PYTHON) $(MANAGER) flags)
 
 .PHONY: all code cxi verify check progress exact semantic diff list status clean help force-tool-stamp \
-	reagent-preflight reagent-select reagent-export reagent-dry-run reagent-reverse
+	reagent-preflight reagent-select reagent-export reagent-dry-run reagent-reverse \
+	pc pc-deps pc-native pc-test pc-clean
 
 all: code
 
@@ -131,7 +133,7 @@ reagent-select: reagent-preflight
 	$(PYTHON) scripts/reagent/targets.py select --limit 10
 
 reagent-export: reagent-select
-	/opt/ghidra/support/analyzeHeadless ghidra PokemonMoon_US_v1_0 -process static.crs \
+	$(GHIDRA_HOME)/support/analyzeHeadless ghidra PokemonMoon_US_v1_0 -process static.crs \
 		-recursive -readOnly -noanalysis -scriptPath scripts -postScript ExportReagentTargets.java \
 		"$(CURDIR)/reports/re-agent/targets.csv" "$(CURDIR)/.ghidra-exports/static.crs"
 
@@ -152,6 +154,34 @@ diff:
 list:
 	$(PYTHON) $(MANAGER) list $(if $(STATUS),--status "$(STATUS)") \
 		$(if $(MODULE),--module "$(MODULE)") $(if $(SUBSYSTEM),--subsystem "$(SUBSYSTEM)")
+
+# Native PC build: portable runtime + Nebby/TriAevum PICA renderer bridge and
+# rooted CTR filesystem manager.  See docs/pc-native.md for host dependencies.
+PC_BUILD_DIR ?= build/pc
+PC_BUILD_TYPE ?= Release
+PC_CMAKE ?= cmake
+PC_JOBS ?= 2
+PC_CMAKE_ARGS ?=
+PC_LOCAL_DEPS ?= $(CURDIR)/.tools/pcroot/usr
+PC_LOCAL_ARGS := $(if $(wildcard $(PC_LOCAL_DEPS)/lib/x86_64-linux-gnu/cmake/SDL2/sdl2-config.cmake),-DCMAKE_PREFIX_PATH=$(PC_LOCAL_DEPS) -DCMAKE_FIND_ROOT_PATH=$(PC_LOCAL_DEPS),)
+PC_RUNTIME_LIBPATH := $(if $(wildcard $(PC_LOCAL_DEPS)/lib/x86_64-linux-gnu),$(PC_LOCAL_DEPS)/lib/x86_64-linux-gnu:)$(CURDIR)/$(PC_BUILD_DIR)
+
+pc-deps:
+	scripts/install_pc_deps.sh
+
+pc:
+	$(PC_CMAKE) -S . -B $(PC_BUILD_DIR) -DCMAKE_BUILD_TYPE=$(PC_BUILD_TYPE) $(PC_LOCAL_ARGS) $(PC_CMAKE_ARGS)
+	$(PC_CMAKE) --build $(PC_BUILD_DIR) --parallel $(PC_JOBS)
+
+pc-native:
+	$(PC_CMAKE) -S . -B $(PC_BUILD_DIR) -DCMAKE_BUILD_TYPE=$(PC_BUILD_TYPE) $(PC_LOCAL_ARGS) $(PC_CMAKE_ARGS)
+	$(PC_CMAKE) --build $(PC_BUILD_DIR) --target pokemoon-pc ctr_native_filesystem moon_triaevum_frontend --parallel $(PC_JOBS)
+
+pc-test: pc
+	LD_LIBRARY_PATH="$(PC_RUNTIME_LIBPATH)$${LD_LIBRARY_PATH:+:$${LD_LIBRARY_PATH}}" ctest --test-dir $(PC_BUILD_DIR) --output-on-failure
+
+pc-clean:
+	rm -rf $(PC_BUILD_DIR)
 
 clean:
 	$(PYTHON) $(MANAGER) clean --mode $(MODE) --work-dir $(WORK_DIR) \
@@ -175,6 +205,11 @@ help:
 		'make reagent-dry-run FUNC=...  Resolve one run without invoking a model' \
 		'make reagent-reverse FUNC=...  Generate a candidate under reports/re-agent' \
 		'make clean            Remove generated outputs for the selected MODE only' \
+		'make pc               Configure and build the native PC target (SDL2/OpenGL + renderer/filesystem bridge)' \
+		'make pc-native        Build the PC target and native bridge libraries only' \
+		'make pc-test          Build and run PC/native bridge tests' \
+		'make pc-deps          Fetch PC dependencies into ignored .tools/pcroot without root' \
+		'make pc-clean         Remove build/pc' \
 		'Overrides: MODE=exact|semantic and optional config.mk tool paths'
 
 -include $(wildcard $(DEPENDENCIES))

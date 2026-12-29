@@ -145,12 +145,35 @@ int main() {
             throw std::runtime_error("SDL A release did not reach Platform::Input");
         }
 
-        for (int frame = 0; frame < 12 && !platform.quit_requested(); ++frame) {
+        for (int frame = 0; frame < 40; ++frame) {
+            platform.poll_events();
+            application.update();
+            if (application.active_scene() == PokemonMoon::ActiveScene::FieldScene) {
+                break;
+            }
+        }
+        if (application.active_scene() != PokemonMoon::ActiveScene::FieldScene) {
+            throw std::runtime_error("title selection did not reach the reconstructed field scene");
+        }
+        if (platform.quit_requested()) {
+            throw std::runtime_error("title selection still quit instead of entering the field scene");
+        }
+        for (int frame = 0; frame < 3; ++frame) {
             platform.poll_events();
             application.update();
         }
+
+        SDL_Event exit_press{};
+        exit_press.type = SDL_KEYDOWN;
+        exit_press.key.repeat = 0;
+        exit_press.key.keysym.sym = SDLK_b;
+        if (SDL_PushEvent(&exit_press) != 1) {
+            throw std::runtime_error("could not inject SDL B press");
+        }
+        platform.poll_events();
+        application.update();
         if (!platform.quit_requested()) {
-            throw std::runtime_error("title selection did not reach the completion boundary");
+            throw std::runtime_error("field scene cancellation did not request a clean exit");
         }
 
         application.shutdown();

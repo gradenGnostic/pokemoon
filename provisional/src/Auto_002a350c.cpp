@@ -1,0 +1,9 @@
+// PROVISIONAL candidate retained for future behavioral verification.
+#include <stdint.h>
+extern "C" void FUN_004856a8(void*, int32_t, int32_t, void*, float);
+extern "C" uint32_t* FUN_002a3a00(void*, uint32_t*);
+extern "C" void FUN_00108b84(void*, const void*, uint32_t);
+extern "C" uint32_t* Auto_002a350c(void* arg0, uint32_t* arg1, int32_t arg2, int32_t arg3, void* arg4, float arg5) __asm__("Auto_002a350c");
+extern "C" uint32_t* Auto_002a350c(void* arg0, uint32_t* arg1, int32_t arg2, int32_t arg3, void* arg4, float arg5) {
+uint8_t* self = reinterpret_cast<uint8_t*>(arg0); uint32_t* param2 = reinterpret_cast<uint32_t*>(arg1); int32_t param3 = arg2; int32_t param4 = arg3; uint8_t* param5 = reinterpret_cast<uint8_t*>(arg4); float param6 = arg5; uint8_t* r6 = param5; bool skip = ((*reinterpret_cast<uint8_t*>(r6 + 0x7c) & 8) != 0) && (*reinterpret_cast<uint8_t*>(r6 + 0x66) == 0); if (!skip) FUN_004856a8(self, param3, param4, r6, param6); uint8_t r5 = *reinterpret_cast<uint8_t*>(r6 + 0x64); uint32_t old618 = *reinterpret_cast<uint32_t*>(self + 0x618); uint8_t* r8 = r6 + 4; uint8_t r6b = *reinterpret_cast<uint8_t*>(r6 + 0x65); if (old618 != r5) { uint8_t flag30 = *reinterpret_cast<uint8_t*>(self + 0x30); if (flag30) param2 = FUN_002a3a00(self, param2); *reinterpret_cast<uint32_t*>(self + 0x618) = r5; } if (r5 != 0) { if (r5 >= 2) { uint8_t flag30 = *reinterpret_cast<uint8_t*>(self + 0x30); if (flag30) param2 = FUN_002a3a00(self, param2); } uint8_t old33 = *reinterpret_cast<uint8_t*>(self + 0x33); uint8_t* dest = self + static_cast<uint32_t>(old33) * 16 + 0x3f8; float s0 = static_cast<float>(old33 + 0x20); *reinterpret_cast<float*>(self + 0x604) = s0; FUN_00108b84(dest, r8, static_cast<uint32_t>(r5) << 4); *reinterpret_cast<uint8_t*>(self + 0x33) = static_cast<uint8_t>(old33 + r5); } *reinterpret_cast<uint8_t*>(self + 0x5fa) = r6b; return param2;
+}

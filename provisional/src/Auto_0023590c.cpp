@@ -1,0 +1,56 @@
+// PROVISIONAL candidate retained for future behavioral verification.
+#include <stdint.h>
+extern void* DAT_002359EC;
+extern void* DAT_002359F0;
+extern void* DAT_002359F4;
+extern void* DAT_002359F8;
+extern uint32_t DAT_002359FC;
+extern "C" void Auto_0023590c(uint32_t* arg0) __asm__("Auto_0023590c");
+extern "C" void Auto_0023590c(uint32_t* arg0) {
+uint8_t* p = (uint8_t*)arg0;
+*reinterpret_cast<void**>(p + 0x00) = DAT_002359EC;
+*reinterpret_cast<uint32_t*>(p + 0x04) = 0;
+*reinterpret_cast<uint32_t*>(p + 0x04) = 1;
+*(p + 0x08) = 0;
+*reinterpret_cast<uint32_t*>(p + 0x0C) = 0;
+*reinterpret_cast<uint32_t*>(p + 0x10) = 0;
+*reinterpret_cast<uint32_t*>(p + 0x14) = 0;
+*reinterpret_cast<uint32_t*>(p + 0x18) = 0;
+*reinterpret_cast<uint32_t*>(p + 0x1C) = 0;
+*reinterpret_cast<uint32_t*>(p + 0x20) = 0;
+*(p + 0x24) = 0;
+*(p + 0x25) = 0;
+*(p + 0x26) = 0;
+*reinterpret_cast<uint32_t*>(p + 0x38) = 0;
+*reinterpret_cast<uint16_t*>(p + 0x3C) = 0;
+*reinterpret_cast<void**>(p + 0x40) = DAT_002359F0;
+*reinterpret_cast<uint16_t*>(p + 0x44) = 0;
+*reinterpret_cast<void**>(p + 0x48) = DAT_002359F0;
+*reinterpret_cast<uint16_t*>(p + 0x4C) = 0;
+*reinterpret_cast<uint32_t*>(p + 0x60) = 0;
+*(p + 0x64) = 0;
+*(p + 0x65) = 0;
+*(p + 0x66) = 0;
+*(p + 0x67) = 0;
+*(p + 0x84) = 0;
+*reinterpret_cast<uint16_t*>(p + 0x86) = 0;
+*(p + 0x88) = 0;
+*(p + 0x89) = 0;
+*reinterpret_cast<uint32_t*>(p + 0x8C) = 0;
+*reinterpret_cast<void**>(p + 0x90) = DAT_002359F4;
+*reinterpret_cast<uint32_t*>(p + 0x94) = 0;
+*reinterpret_cast<void**>(p + 0x98) = DAT_002359F8;
+*reinterpret_cast<uint32_t*>(p + 0x9C) = 0;
+*(p + 0xD4) = 0;
+*reinterpret_cast<uint32_t*>(p + 0xD8) = 0;
+*reinterpret_cast<uint32_t*>(p + 0xDC) = DAT_002359FC;
+*reinterpret_cast<uint32_t*>(p + 0xE0) = 0;
+*(p + 0xE1) = 2;
+*reinterpret_cast<uint32_t*>(p + 0xE4) = 0;
+*reinterpret_cast<uint32_t*>(p + 0x100) = 0;
+*reinterpret_cast<uint32_t*>(p + 0x104) = 0;
+*reinterpret_cast<uint32_t*>(p + 0x108) = 0;
+*reinterpret_cast<uint32_t*>(p + 0x10C) = 0;
+*reinterpret_cast<uint32_t*>(p + 0x110) = 0;
+*reinterpret_cast<uint32_t*>(p + 0x114) = 0;
+}

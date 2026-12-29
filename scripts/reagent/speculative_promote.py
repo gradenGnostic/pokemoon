@@ -293,17 +293,21 @@ def manifest_row(row: dict[str, str], source: Path, asm_status: str) -> dict[str
     artifact = f"Speculative_{row['address'][2:].lower()}"
     size = int(row["size"])
     exact = asm_status == "ASM_MATCH"
+    tier = "MATCHING" if exact else "LEGACY_AWAITING_VERIFICATION"
+    semantic_status = "SEMANTIC_VERIFIED" if exact else "BEHAVIORAL_VERIFICATION_PENDING"
     return {
         "address": row["address"], "retail_size": f"0x{size:02X}", "module": "static.crs", "binary": "code.bin",
         "name": row["qualified_name"], "namespace": row["namespace"], "source": str(source.relative_to(ROOT)),
         "symbol": row["symbol"], "artifact": artifact, "adapter_mode": "macro_select",
         "adapter_macro": "POKEMOON_SPLIT_FUNCTION", "adapter": f"src/code.bin/{artifact}.cpp",
         "object": f"build/code.bin/{artifact}.o", "source_status": "SOURCE_WRITTEN", "compile_status": "COMPILES",
-        "semantic_status": "SEMANTIC_VERIFIED", "asm_status": asm_status, "runtime_ready": "false",
+        "semantic_status": semantic_status, "asm_status": asm_status, "runtime_ready": "false",
         "runtime_tested": "false", "subsystem": "reagent", "provenance": "RETAIL_ORIGINAL_SYMBOL",
         "compiler": "arm-none-eabi-g++ 16.2.0", "matched_bytes": str(size) if exact else "",
         "total_bytes": str(size) if exact else "",
-        "notes": "Phase 4H compile-first speculative promotion; runtime-inactive",
+        "notes": "Phase 4H compile-first speculative promotion; runtime-inactive; "
+                 + ("exact ARM byte match" if exact else "awaiting independent behavioral verification"),
+        "tier": tier, "x86_status": "UNKNOWN", "semantic_evidence": "", "portable_status": "UNVERIFIED",
     }
 
 
@@ -383,6 +387,9 @@ def promote_batch(connection: sqlite3.Connection, batch_size: int) -> dict[str, 
     source.write_text(source_text([row for row, _asm in passed]), encoding="utf-8")
     base = resolver.read_csv(resolver.MANIFEST)
     fields = list(base[0])
+    for extra_field in ("tier", "x86_status", "semantic_evidence", "portable_status"):
+        if extra_field not in fields:
+            fields.append(extra_field)
     additions = [manifest_row(row, source, asm_status) for row, asm_status in passed]
     good, bad = bisect_integrations(base, additions, fields)
     resolver.write_csv(resolver.MANIFEST, base + good, fields)

@@ -1,0 +1,51 @@
+// PROVISIONAL candidate retained for future behavioral verification.
+#include <stdint.h>
+extern uint32_t* g_0046b1c4;
+extern uint32_t G_0046b1c8;
+void FUN_001074bc(uint32_t,uint32_t,uint32_t);
+uint8_t FUN_00250bb0(void);
+extern "C" uint32_t* Auto_0046b0d0(uint32_t* arg0) __asm__("Auto_0046b0d0");
+extern "C" uint32_t* Auto_0046b0d0(uint32_t* arg0) {
+if (g_0046b1c4 != 0) FUN_001074bc(0, 0, 0);
+g_0046b1c4 = arg0;
+uint32_t* t = arg0;
+uint8_t* b = (uint8_t*)t;
+t[5] = 0;
+t[7] = 0;
+t[8] = 0;
+uint32_t base = G_0046b1c8;
+t[0] = base;
+t[1] = base + 0x2C;
+t[2] = base + 0x40;
+b[0x2D] = 0;
+t[4] = 0;
+b[0x2C] = 0;
+b[0x2E] = 1;
+b[0xC] = (uint8_t)FUN_00250bb0();
+*(uint32_t*)(b + 0x30) = 0;
+*(uint32_t*)(b + 0x34) = 0;
+*(uint32_t*)(b + 0x24) = 0;
+*(uint32_t*)(b + 0x28) = 0;
+*(uint32_t*)(b + 0x38) = 0;
+*(uint32_t*)(b + 0x18) = 0;
+b[0x3C] = 1;
+*(uint32_t*)(b + 0x40) = 0;
+*(uint32_t*)(b + 0x44) = 0;
+*(uint32_t*)(b + 0x48) = 0;
+*(uint32_t*)(b + 0x4C) = 0;
+*(uint32_t*)(b + 0x50) = 0;
+*(uint32_t*)(b + 0x54) = 0;
+*(uint32_t*)(b + 0x58) = 0;
+*(uint32_t*)(b + 0x5C) = 0;
+*(uint32_t*)(b + 0x60) = 0;
+*(uint32_t*)(b + 0x64) = 0;
+*(uint32_t*)(b + 0x68) = 0;
+*(uint32_t*)(b + 0x6C) = 0;
+*(uint32_t*)(b + 0x70) = 0;
+*(uint32_t*)(b + 0x74) = 0;
+*(uint32_t*)(b + 0x78) = 0;
+*(uint16_t*)(b + 0x7C) = 0;
+*(uint32_t*)(b + 0x80) = 0;
+*(uint32_t*)(b + 0x84) = 0;
+return t;
+}

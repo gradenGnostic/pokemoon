@@ -1,0 +1,24 @@
+Project licensing notice
+========================
+
+This file is a scope notice, not a license grant.
+
+No license is granted for the original decompilation, reconstruction, service,
+tooling, documentation, or other project-authored material in this repository
+unless a separate written grant is provided by the rights holder. Copyright in
+original project material remains with its respective authors. Copyright in
+the underlying Pokémon Moon game, its code, assets, and trademarks remains with
+its respective owners; this repository grants no rights to those materials.
+
+Third-party components included in this tree remain under their own licenses
+and notices. See `LICENSING.md`, `docs/third_party_provenance_and_licensing.md`,
+and the license/notice files distributed with each component (for example,
+`third_party/triaevum/LICENSE`, `third_party/triaevum/LICENSE_SCOPE.md`,
+`third_party/triaevum/THIRD_PARTY_NOTICES.md`,
+`third_party/triaevum/LICENSES/`, `pc/native/Nebby_LICENSE.txt`, and
+`include/third_party/solstice_cc0/LICENSE`). Nothing in this file relicenses
+donor or third-party code or grants rights to Nintendo game code or assets.
+
+Title-derived Ocarina of Time 3D shader artifacts were removed from this
+public source tree pending redistribution authorization; see
+`third_party/triaevum/tools/oot3d/native_pica_frontend/EXCLUDED_TITLE_ARTIFACTS.md`.

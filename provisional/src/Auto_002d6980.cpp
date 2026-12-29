@@ -1,0 +1,67 @@
+// PROVISIONAL candidate retained for future behavioral verification.
+#include <stdint.h>
+void* f_003f467c(void*);
+void f_004b4aa4(void*);
+void* f_002e10b0(void*);
+void f_00108a70(void*, uint32_t);
+extern "C" void* Auto_002d6980(void* arg0, uint32_t arg1) __asm__("Auto_002d6980");
+extern "C" void* Auto_002d6980(void* arg0, uint32_t arg1) {
+uint8_t* p = (uint8_t*)f_003f467c(arg0);
+uint32_t v0 = *(uint32_t*)(uintptr_t)0x002D6AB4u;
+*(uint32_t*)(p + 0x00) = v0;
+*(uint32_t*)(p + 0x18) = arg1;
+*(uint32_t*)(p + 0x1C) = 0;
+*(uint32_t*)(p + 0x100) = 0;
+*(uint16_t*)(p + 0x104) = 0;
+*(uint16_t*)(p + 0x106) = 0;
+*(p + 0x108) = 0x12;
+*(p + 0x109) = 0x12;
+*(p + 0x10A) = 0;
+*(p + 0x10B) = 0;
+*(p + 0x10C) = 3;
+*(p + 0x113) = 0x19;
+*(p + 0x114) = 0;
+*(p + 0x115) = 0;
+*(p + 0x116) = 0;
+*(p + 0x117) = 2;
+f_004b4aa4(p + 0x10D);
+*(p + 0x120) = 0;
+uint8_t* q = (uint8_t*)f_002e10b0(p + 0x124);
+uint8_t* r4 = q - 4;
+*(uint32_t*)(r4 + 0x2C) = 0;
+*(uint32_t*)(r4 + 0x30) = 0;
+*(uint32_t*)(r4 + 0x34) = 0;
+*(r4 + 0x38) = 1;
+*(uint32_t*)(r4 + 0x58) = 0;
+*(r4 + 0x5C) = 0;
+*(r4 + 0x5D) = 0;
+*(r4 + 0x5E) = 0;
+f_00108a70(r4 + 0x39, 0x1E);
+uint8_t* q2 = (uint8_t*)f_002e10b0(r4 + 0xE0);
+uint8_t* s1 = q2 - 0x200;
+uint8_t* s0 = q2 + 0x2C;
+*(uint32_t*)(s0 + 0x00) = 0;
+*(s0 + 0x04) = 0;
+*(s0 + 0x08) = 0;
+*(s0 + 0x09) = 0;
+*(uint32_t*)(s0 + 0x0C) = 0;
+*(uint32_t*)(s0 + 0x10) = 0;
+uint8_t* t = s1 + 0x240;
+*(uint16_t*)(t + 0x00) = 0xFFFF;
+*(uint16_t*)(t + 0x02) = 0xFFFF;
+*(uint16_t*)(t + 0x04) = 0xFFFF;
+*(uint16_t*)(t + 0x06) = 0xFFFF;
+*(uint16_t*)(t + 0x08) = 0xFFFF;
+uint32_t i = 0;
+uint32_t j = 0;
+do {
+  *(uint16_t*)(t + (uintptr_t)i * 2u + 0x0A) = 0xFFFF;
+  i = i + 1;
+  j = j + 2;
+  *(uint16_t*)(t + (uintptr_t)i * 2u + 0x0A) = 0xFFFF;
+  i = i + 1;
+} while (j < 0x0E);
+*(t + 0x26) = 0;
+*(t + 0x27) = 0;
+return (void*)s1;
+}

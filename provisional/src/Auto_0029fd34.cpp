@@ -1,0 +1,7 @@
+// PROVISIONAL candidate retained for future behavioral verification.
+#include <stdint.h>
+uint32_t FUN_0029f3a0(void*, void*, void*);
+extern "C" void Auto_0029fd34(uint32_t* arg0, uint32_t* arg1, uint32_t arg2) __asm__("Auto_0029fd34");
+extern "C" void Auto_0029fd34(uint32_t* arg0, uint32_t* arg1, uint32_t arg2) {
+uint8_t* self = (uint8_t*)arg0; uint32_t* r6 = *(uint32_t**)(self + 0xc); uint32_t* r7 = (uint32_t*)((uint8_t*)r6 + *(uint32_t*)((uint8_t*)r6 + 0x10)); uint16_t total = *(uint16_t*)((uint8_t*)r6 + 0xe); if (total == 0) return; uint16_t idx = 0; while (1) { uint32_t* r5 = (uint32_t*)((uint8_t*)r6 + r7[idx]); uint8_t flag = *(uint8_t*)((uint8_t*)r5 + 0x1d); void** vtbl = *(void***)arg1; void* fn; void* ret; if (flag != 0) { fn = *(void**)((uint8_t*)vtbl + 0x30); ret = ((void*(*)(void*, void*, uint32_t))fn)(arg1, r5, arg2); } else { fn = *(void**)((uint8_t*)vtbl + 0x2c); ret = ((void*(*)(void*, void*, uint32_t))fn)(arg1, r5, arg2); } if (ret != 0) { if (flag != 0) { uint32_t ok = FUN_0029f3a0(arg0, ret, r5); if (ok == 0) break; } else { uint16_t cur = *(uint16_t*)(self + 0x20); uint16_t cap = *(uint16_t*)(self + 0x22); if (cur >= cap) break; uint32_t* base = *(uint32_t**)(self + 0x1c); *(uint16_t*)(self + 0x20) = (uint16_t)(cur + 1); uint32_t* slot = (uint32_t*)((uint8_t*)base + (uintptr_t)cur * 8); slot[0] = (uint32_t)(uintptr_t)ret; slot[1] = (uint32_t)(uintptr_t)r5; } } idx = (uint16_t)(idx + 1); if (idx >= total) break; }
+}

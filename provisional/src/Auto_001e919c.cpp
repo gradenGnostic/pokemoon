@@ -1,0 +1,8 @@
+// PROVISIONAL candidate retained for future behavioral verification.
+#include <stdint.h>
+void f_0055f418(void*, void*, void*, void*);
+void* f_0055fbc8(void*, void*, void*);
+extern "C" void* Auto_001e919c(void* arg0, void* arg1) __asm__("Auto_001e919c");
+extern "C" void* Auto_001e919c(void* arg0, void* arg1) {
+void* r6 = arg0; void* a1 = arg1; uint8_t b = *(uint8_t*)((uint8_t*)a1 + 4); void* r4 = (uint8_t*)r6 + 8; void* r5 = (uint8_t*)a1 + 8; *(uint8_t*)((uint8_t*)r6 + 4) = b; if (r4 != r5) { uint8_t local[16]; uint8_t* sp = local; void* t4 = *(void**)((uint8_t*)r4 + 0x10); *(void**)(sp + 4) = t4; *(void**)sp = *(void**)((uint8_t*)t4 + 8); f_0055f418(sp + 8, r4, sp, sp + 4); void* r0 = *(void**)((uint8_t*)r5 + 0x10); void* node = *(void**)((uint8_t*)r4 + 0x10); void* r1 = *(void**)((uint8_t*)r0 + 4); void* res = f_0055fbc8(r4, r1, node); *(void**)((uint8_t*)node + 4) = res; if (res == 0) { *(void**)((uint8_t*)node + 8) = node; void* n0 = *(void**)((uint8_t*)r4 + 0x10); *(void**)((uint8_t*)n0 + 0xc) = n0; } else { void* cur = res; void* nxt = *(void**)((uint8_t*)res + 8); if (nxt != 0) { void* tail = nxt; while (*(void**)((uint8_t*)tail + 8) != 0) tail = *(void**)((uint8_t*)tail + 8); cur = tail; } *(void**)((uint8_t*)node + 8) = cur; void* n2 = *(void**)((uint8_t*)r4 + 0x10); void* head = *(void**)((uint8_t*)n2 + 4); void* cur2 = head; void* nxt2 = *(void**)((uint8_t*)head + 0xc); if (nxt2 != 0) { void* tail2 = nxt2; while (*(void**)((uint8_t*)tail2 + 0xc) != 0) tail2 = *(void**)((uint8_t*)tail2 + 0xc); cur2 = tail2; } *(void**)((uint8_t*)n2 + 0xc) = cur2; } *(void**)((uint8_t*)r4 + 0x14) = *(void**)((uint8_t*)r5 + 0x14); } return r6;
+}

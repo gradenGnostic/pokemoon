@@ -1,0 +1,77 @@
+// PROVISIONAL candidate retained for future behavioral verification.
+#include <stdint.h>
+void* FUN_00421a70(void* arg0, uint32_t arg1);
+void* FUN_00107374(uint32_t arg0);
+void FUN_002fe954(void* arg0, uintptr_t arg1);
+void* FUN_00100050(void* arg0, uintptr_t arg1, uint32_t arg2, uint32_t arg3);
+extern uint32_t DAT_0042913C;
+extern uintptr_t DAT_00429140;
+extern uintptr_t DAT_00429144;
+extern "C" void* Auto_00428fd0(void* arg0, uint32_t arg1) __asm__("Auto_00428fd0");
+extern "C" void* Auto_00428fd0(void* arg0, uint32_t arg1) {
+uint8_t* s = (uint8_t*)FUN_00421a70(arg0, arg1);
+uint8_t* b = s + 0x2000;
+*(uint32_t*)(s + 0x00) = DAT_0042913C;
+*(uint32_t*)(s + 0x18) = DAT_0042913C + 0x28u;
+*(void**)(s + 0x20) = FUN_00107374(0x0Bu);
+*(uint32_t*)(s + 0x24) = 0u;
+*(uint32_t*)(s + 0x28) = 0u;
+*(uint8_t*)(s + 0x2C) = 0u;
+*(uint32_t*)(s + 0x30) = 0u;
+*(uint32_t*)(s + 0x34) = 0u;
+*(uint32_t*)(s + 0x38) = 0u;
+*(uint32_t*)(s + 0x3C) = 0u;
+*(uint32_t*)(s + 0x40) = 0u;
+*(uint16_t*)(s + 0x44) = 0u;
+*(uint8_t*)(s + 0x46) = 0u;
+*(uint32_t*)(s + 0x48) = 0u;
+*(uint32_t*)(s + 0x4C) = 0u;
+*(uint32_t*)(s + 0x50) = 0u;
+*(uint32_t*)(s + 0x54) = 0u;
+*(uint32_t*)(s + 0x58) = 0u;
+*(uint32_t*)(s + 0x5C) = 0u;
+*(uint32_t*)(s + 0x60) = 0u;
+*(uint32_t*)(b + 0x64) = 0u;
+*(uint32_t*)(b + 0x68) = 0u;
+*(uint32_t*)(b + 0x6C) = 0u;
+*(uint32_t*)(b + 0x74) = 0u;
+*(uint8_t*)(b + 0x68) = 1u;
+*(uint8_t*)(b + 0x69) = 1u;
+*(uint8_t*)(b + 0x6A) = 0u;
+*(uint8_t*)(b + 0x6B) = 0u;
+*(uint8_t*)(b + 0x6C) = 0u;
+*(uint32_t*)(b + 0x70) = 0x0000FFFFu;
+*(uint32_t*)(b + 0x78) = 0u;
+*(uint32_t*)(b + 0x7C) = 0u;
+*(uint32_t*)(b + 0x80) = 0u;
+*(uint32_t*)(b + 0x84) = 0u;
+*(uint32_t*)(b + 0x88) = 0u;
+*(uint8_t*)(b + 0x8C) = 0u;
+*(uint32_t*)(b + 0x90) = 0u;
+*(uint8_t*)(b + 0x94) = 0u;
+*(uint8_t*)(b + 0x95) = 0u;
+*(uint8_t*)(b + 0x96) = 0u;
+*(uint8_t*)(b + 0x97) = 0u;
+*(uint32_t*)(b + 0x98) = 0u;
+*(uint32_t*)(b + 0x9C) = 0u;
+*(uint32_t*)(b + 0xA0) = 0u;
+*(uint8_t*)(b + 0xA4) = 0u;
+*(uint8_t*)(b + 0xA5) = 0u;
+*(uint8_t*)(b + 0xA6) = 0u;
+*(uint8_t*)(b + 0xA7) = 0u;
+*(uint8_t*)(b + 0xA8) = 0u;
+*(uint8_t*)(b + 0xA9) = 0u;
+*(uint32_t*)(b + 0x124) = 0u;
+FUN_002fe954(s + 0x2128, DAT_00429140);
+{
+  uint8_t* p = (uint8_t*)FUN_00100050(s + 0x21B4, DAT_00429144, 0x90u, 4u);
+  uint8_t* q = p + 0x4AC;
+  *(uint8_t*)q = 0u;
+  *(uint32_t*)(q + 4) = 0u;
+  *(uint32_t*)(q + 8) = 0u;
+  *(uint8_t*)(q + 0x0C) = 0u;
+}
+FUN_002fe954(s + 0x64, 0x2000u);
+FUN_002fe954(s + 0x20AC, 0x78u);
+return (void*)s;
+}

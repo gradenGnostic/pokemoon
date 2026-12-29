@@ -1,0 +1,6 @@
+// PROVISIONAL candidate retained for future behavioral verification.
+#include <stdint.h>
+extern "C" void Auto_00480578(uint32_t* arg0, const uint32_t* arg1, float arg2) __asm__("Auto_00480578");
+extern "C" void Auto_00480578(uint32_t* arg0, const uint32_t* arg1, float arg2) {
+uint32_t bits; union { float f; uint32_t u; } _v; _v.f = arg2; bits = _v.u; if (arg2 == 0.0f) { arg0[0] = 0; arg0[1] = 0; return; } if (bits == 0x3F800000u) { arg0[0] = arg1[0]; arg0[1] = arg1[1]; return; } if (arg2 > 1.0f) { int64_t s = (int64_t)arg2; uint64_t v = ((uint64_t)arg1[1] << 32) | (uint64_t)arg1[0]; uint64_t r = (uint64_t)s * v; arg0[0] = (uint32_t)r; arg0[1] = (uint32_t)(r >> 32); return; } { float inv = 1.0f / arg2; int64_t t = (int64_t)inv; uint64_t v = ((uint64_t)arg1[1] << 32) | (uint64_t)arg1[0]; uint64_t q = v / (uint64_t)t; uint32_t rem; int32_t adj; arg0[0] = (uint32_t)q; arg0[1] = (uint32_t)(q >> 32); rem = (uint32_t)(arg1[0] - (uint32_t)((uint32_t)t * (uint32_t)q)); adj = (int32_t)((float)(int32_t)rem / inv); if (adj < 0) { uint64_t rr = (((uint64_t)arg0[1] << 32) | (uint64_t)arg0[0]) - (uint32_t)(-adj); arg0[0] = (uint32_t)rr; arg0[1] = (uint32_t)(rr >> 32); } else { uint64_t rr = (((uint64_t)arg0[1] << 32) | (uint64_t)arg0[0]) + (uint32_t)adj; arg0[0] = (uint32_t)rr; arg0[1] = (uint32_t)(rr >> 32); } }
+}

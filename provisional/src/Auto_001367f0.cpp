@@ -1,0 +1,76 @@
+// PROVISIONAL candidate retained for future behavioral verification.
+#include <stdint.h>
+extern "C" void Auto_001367f0(uint16_t* arg0, int32_t* arg1, int32_t arg2) __asm__("Auto_001367f0");
+extern "C" void Auto_001367f0(uint16_t* arg0, int32_t* arg1, int32_t arg2) {
+uint8_t* r0 = (uint8_t*)arg0 + 2;
+uint8_t* dst = (uint8_t*)arg1;
+int count = arg2;
+const uint32_t mask = 0x7FFF7FFFu;
+uint32_t a0 = *(uint16_t*)(r0 - 2);
+uint32_t a1 = *(uint32_t*)r0;
+uint32_t a2 = *(uint32_t*)(r0 + 4);
+uint32_t a3 = *(uint32_t*)(r0 + 8);
+uint32_t lr = *(uint16_t*)(r0 + 12);
+r0 += 0x200;
+a0 = a0 + (a1 << 16);
+a1 = (a1 >> 16) + (a2 << 16);
+a2 = (a2 >> 16) + (a3 << 16);
+a3 = (a3 >> 16) + (lr << 16);
+a0 = mask & (a0 >> 1);
+a1 = mask & (a1 >> 1);
+a2 = mask & (a2 >> 1);
+a3 = mask & (a3 >> 1);
+while (count > 0) {
+    uint32_t b0 = *(uint16_t*)(r0 - 2);
+    uint32_t b1 = *(uint32_t*)r0;
+    uint32_t b2 = *(uint32_t*)(r0 + 4);
+    uint32_t b3 = *(uint32_t*)(r0 + 8);
+    uint32_t b4 = *(uint16_t*)(r0 + 12);
+    r0 += 0x200;
+    b0 = b0 + (b1 << 16);
+    b1 = (b1 >> 16) + (b2 << 16);
+    b2 = (b2 >> 16) + (b3 << 16);
+    b3 = (b3 >> 16) + (b4 << 16);
+    b0 = mask & (b0 >> 1);
+    b1 = mask & (b1 >> 1);
+    b2 = mask & (b2 >> 1);
+    b3 = mask & (b3 >> 1);
+    a0 += b0;
+    a1 += b1;
+    a2 += b2;
+    a3 += b3;
+    *(uint32_t*)dst = a0;
+    *(uint32_t*)(dst + 4) = a1;
+    *(uint32_t*)(dst + 8) = a2;
+    *(uint32_t*)(dst + 12) = a3;
+    dst += 0x200;
+    uint32_t c0 = *(uint16_t*)(r0 - 2);
+    uint32_t c1 = *(uint32_t*)r0;
+    uint32_t c2 = *(uint32_t*)(r0 + 4);
+    uint32_t c3 = *(uint32_t*)(r0 + 8);
+    uint32_t c4 = *(uint16_t*)(r0 + 12);
+    r0 += 0x200;
+    c0 = c0 + (c1 << 16);
+    c1 = (c1 >> 16) + (c2 << 16);
+    c2 = (c2 >> 16) + (c3 << 16);
+    c3 = (c3 >> 16) + (c4 << 16);
+    c0 = mask & (c0 >> 1);
+    c1 = mask & (c1 >> 1);
+    c2 = mask & (c2 >> 1);
+    c3 = mask & (c3 >> 1);
+    b0 += c0;
+    b1 += c1;
+    b2 += c2;
+    b3 += c3;
+    *(uint32_t*)dst = b0;
+    *(uint32_t*)(dst + 4) = b1;
+    *(uint32_t*)(dst + 8) = b2;
+    *(uint32_t*)(dst + 12) = b3;
+    dst += 0x200;
+    count -= 2;
+    a0 = c0;
+    a1 = c1;
+    a2 = c2;
+    a3 = c3;
+}
+}

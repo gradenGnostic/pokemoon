@@ -1,0 +1,56 @@
+// PROVISIONAL candidate retained for future behavioral verification.
+#include <stdint.h>
+extern void* DAT_001cc454;
+extern void* DAT_001cc458;
+extern uint32_t DAT_001cc45c;
+extern void* DAT_001cc460;
+extern void* DAT_001cc464;
+void FUN_00108a70(void*,uint32_t);
+void* FUN_002686e8(void*);
+void* FUN_001b0860(void*,uint32_t);
+extern "C" void Auto_001cc360(void* arg0) __asm__("Auto_001cc360");
+extern "C" void Auto_001cc360(void* arg0) {
+void* r4 = arg0;
+*(void**)r4 = DAT_001cc454;
+*((uint8_t*)r4 + 4) = 2;
+*(uint32_t*)((uint8_t*)r4 + 8) = 0x10;
+*((uint8_t*)r4 + 0xc) = 0;
+*((uint8_t*)r4 + 0xd) = 1;
+*((uint8_t*)r4 + 0xe) = 1;
+FUN_00108a70((uint8_t*)r4 + 0xf, 0x29);
+*(void**)r4 = DAT_001cc458;
+void* r0 = FUN_002686e8((uint8_t*)r4 + 0x38);
+void* r2 = (uint8_t*)r0 - 0x38;
+*(void**)((uint8_t*)r0 + 0x10) = 0;
+r0 = (uint8_t*)r0 + 0x10;
+*((uint8_t*)r0 + 4) = 1;
+void* r0b = (uint8_t*)r2 + 0x1050;
+*(uint32_t*)r0b = 0x00010001;
+r0b = (uint8_t*)r0b + 4;
+*(uint32_t*)r0b = DAT_001cc45c;
+*(uint32_t*)((uint8_t*)r0b + 4) = 0x73;
+void* q0 = FUN_001b0860((uint8_t*)r2 + 0x105c, 0x20000000);
+*(void**)q0 = DAT_001cc460;
+*((uint8_t*)q0 + 0x28) = 0;
+*((uint8_t*)q0 + 0x29) = 0;
+*((uint8_t*)q0 + 0x2a) = 0;
+*((uint8_t*)q0 + 0x2b) = 0;
+*((uint8_t*)q0 + 0x2c) = 0;
+*(uint32_t*)((uint8_t*)q0 + 0x30) = 0;
+const float* srcf = (const float*)DAT_001cc464;
+float* dstf = (float*)((uint8_t*)q0 + 0x34);
+for (int i = 0; i < 8; ++i) dstf[i] = srcf[i];
+*(uint32_t*)((uint8_t*)q0 + 0x54) = 0x4000;
+*(uint32_t*)((uint8_t*)q0 + 0x58) = 0;
+*(uint32_t*)((uint8_t*)q0 + 0x5c) = 0;
+q0 = (uint8_t*)q0 + 0x5c;
+*(uint32_t*)((uint8_t*)q0 + 4) = 0;
+*(uint32_t*)((uint8_t*)q0 + 8) = 0;
+q0 = (uint8_t*)q0 - 0x1000 - 0xb8;
+void* r1 = (uint8_t*)q0 + 0x1000;
+*(uint32_t*)((uint8_t*)r1 + 0xc4) = 0;
+*(uint32_t*)((uint8_t*)r1 + 0xc8) = 0;
+*((uint8_t*)r1 + 0xcc) = 0;
+*((uint8_t*)r1 + 0xcd) = 0;
+*((uint8_t*)r1 + 0xce) = 0;
+}

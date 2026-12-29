@@ -1,0 +1,15 @@
+// PROVISIONAL candidate retained for future behavioral verification.
+#include <stdint.h>
+void* read_tpidruro(void);
+uint32_t kernel_svc_0x32(uint32_t value);
+extern uint32_t kTlsSetupValue;
+extern "C" uint32_t Auto_0016b56c(uint32_t* arg0) __asm__("Auto_0016b56c");
+extern "C" uint32_t Auto_0016b56c(uint32_t* arg0) {
+uint32_t* tls = (uint32_t*)read_tpidruro();
+tls[0x20] = kTlsSetupValue;
+uint32_t result = kernel_svc_0x32(*arg0);
+if ((result & 0x80000000u) == 0) {
+    return tls[0x21];
+}
+return result;
+}

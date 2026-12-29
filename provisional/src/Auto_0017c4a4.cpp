@@ -1,0 +1,7 @@
+// PROVISIONAL candidate retained for future behavioral verification.
+#include <stdint.h>
+void* FUN_00190d9c(uint32_t);
+extern "C" void Auto_0017c4a4(void* arg0, int32_t arg1, uint32_t* arg2, int32_t arg3) __asm__("Auto_0017c4a4");
+extern "C" void Auto_0017c4a4(void* arg0, int32_t arg1, uint32_t* arg2, int32_t arg3) {
+uint8_t* self=(uint8_t*)arg0; uint32_t value=*arg2; int32_t flag=arg3; void* anchor; if(flag!=0) anchor=*(void**)(self+0x24); else anchor=*(void**)(*(void**)(self+0x24)); void** free_head=(void**)(self+0x18); void* slot=*free_head; if(slot!=0){*free_head=*(void**)slot;}else{void** pool=(void**)(self+0x14); void** cur=(void**)(self+0x1C); void** end=(void**)(self+0x20); if(*cur==*end){void* old_pool=*pool; uint32_t cap; if(old_pool==0) cap=0x20; else{uint32_t old_cap=*(uint32_t*)((uint8_t*)old_pool+4); uint32_t grown=old_cap+(old_cap>>1); cap=grown+(old_cap>>3); uint32_t alt=old_cap+0x20; if(alt>cap) cap=alt;} void* new_pool=FUN_00190d9c(0xC); void* arr=FUN_00190d9c(cap<<4); *(void**)((uint8_t*)new_pool+8)=arr; *(void**)((uint8_t*)new_pool+0)=old_pool; *(uint32_t*)((uint8_t*)new_pool+4)=cap; *pool=new_pool; *cur=arr; *end=(uint8_t*)arr+(cap<<4);} slot=*cur; *cur=(uint8_t*)(*cur)+0x10;} *(uint32_t*)((uint8_t*)slot+8)=(uint32_t)arg1; *(uint32_t*)((uint8_t*)slot+12)=value; *(void**)((uint8_t*)slot+0)=anchor; void* nxt=*(void**)((uint8_t*)anchor+4); *(void**)((uint8_t*)slot+4)=nxt; *(void**)((uint8_t*)nxt+0)=slot; *(void**)((uint8_t*)anchor+4)=slot; uint32_t* cnt=(uint32_t*)(self+0x28); ++(*cnt);
+}

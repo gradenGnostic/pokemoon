@@ -555,6 +555,9 @@ def promote(cluster: dict[str, str], approved: list[dict[str, str]], review_by_a
     temporary.replace(source)
     manifest = resolver.read_csv(resolver.MANIFEST)
     fields = list(manifest[0])
+    for extra_field in ("tier", "x86_status", "semantic_evidence", "portable_status"):
+        if extra_field not in fields:
+            fields.append(extra_field)
     canonical = {resolver.normalize(row["address"]) for row in manifest}
     for row in compiled:
         address = row["address"]
@@ -565,6 +568,8 @@ def promote(cluster: dict[str, str], approved: list[dict[str, str]], review_by_a
         artifact = f"YellowAuto_{address[2:].lower()}"
         size = int(review["size"])
         asm_status = row["asm_status"]
+        exact = asm_status == "ASM_MATCH"
+        tier = "MATCHING" if exact else "LEGACY_AWAITING_VERIFICATION"
         manifest.append({
             "address": address, "retail_size": f"0x{size:02X}", "module": "static.crs", "binary": "code.bin",
             "name": review["qualified_name"], "namespace": info.get("namespace") or "Global",
@@ -572,14 +577,17 @@ def promote(cluster: dict[str, str], approved: list[dict[str, str]], review_by_a
             "adapter_mode": "macro_select", "adapter_macro": "POKEMOON_SPLIT_FUNCTION",
             "adapter": f"src/code.bin/{artifact}.cpp", "object": f"build/code.bin/{artifact}.o",
             "source_status": "SOURCE_WRITTEN", "compile_status": "COMPILES",
-            "semantic_status": "SEMANTIC_VERIFIED", "asm_status": asm_status,
-            "runtime_ready": "false", "runtime_tested": "false", "subsystem": "reagent",
-            "provenance": "RETAIL_ORIGINAL_SYMBOL", "compiler": "arm-none-eabi-g++ 16.2.0",
-            "matched_bytes": str(size) if asm_status == "ASM_MATCH" else "",
-            "total_bytes": str(size) if asm_status == "ASM_MATCH" else "",
+            "semantic_status": "SEMANTIC_VERIFIED" if exact else "BEHAVIORAL_VERIFICATION_PENDING",
+            "asm_status": asm_status, "runtime_ready": "false", "runtime_tested": "false",
+            "subsystem": "reagent", "provenance": "RETAIL_ORIGINAL_SYMBOL",
+            "compiler": "arm-none-eabi-g++ 16.2.0",
+            "matched_bytes": str(size) if exact else "",
+            "total_bytes": str(size) if exact else "",
             "notes": f"Phase 4E cluster {cluster['cluster_id']}; "
                      + ("model-assisted reconstruction with exact retail ARM match"
-                        if require_asm_match else f"{RECONSTRUCTOR_MODEL} reconstruction approved by {CHECKER_MODEL}"),
+                        if exact else f"{RECONSTRUCTOR_MODEL} reconstruction approved by {CHECKER_MODEL}; "
+                        "awaiting independent behavioral verification"),
+            "tier": tier, "x86_status": "UNKNOWN", "semantic_evidence": "", "portable_status": "UNVERIFIED",
         })
     resolver.write_csv(resolver.MANIFEST, manifest, fields)
     return len(compiled), "; ".join(failures)[:1500], time.monotonic() - started

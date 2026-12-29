@@ -1,0 +1,6 @@
+// PROVISIONAL candidate retained for future behavioral verification.
+#include <stdint.h>
+extern "C" void Auto_004b07f4(void* arg0) __asm__("Auto_004b07f4");
+extern "C" void Auto_004b07f4(void* arg0) {
+void* thisp = static_cast<uint8_t*>(arg0) - 0x20; void* field4 = *reinterpret_cast<void**>(static_cast<uint8_t*>(thisp) + 0x04); void* g = *reinterpret_cast<void**>(static_cast<uintptr_t>(0x004B0878)); *reinterpret_cast<void**>(thisp) = g; *reinterpret_cast<void**>(static_cast<uint8_t*>(thisp) + 0x20) = static_cast<uint8_t*>(g) + 0x10; void* obj = *reinterpret_cast<void**>(static_cast<uint8_t*>(thisp) + 0x28); if (field4 != 0) { void** vt = *reinterpret_cast<void***>(obj); reinterpret_cast<void(*)(void*, void*)>(vt[4])(obj, field4); } void* field8 = *reinterpret_cast<void**>(static_cast<uint8_t*>(thisp) + 0x08); if (field8 != 0) { void** vt = *reinterpret_cast<void***>(obj); reinterpret_cast<void(*)(void*, void*)>(vt[4])(obj, field8); } void* fieldc = *reinterpret_cast<void**>(static_cast<uint8_t*>(thisp) + 0x0C); if (fieldc != 0) { void** vt = *reinterpret_cast<void***>(obj); reinterpret_cast<void(*)(void*, void*)>(vt[4])(obj, fieldc); } void* f4 = *reinterpret_cast<void**>(static_cast<uint8_t*>(thisp) + 0x04); void** vt = *reinterpret_cast<void***>(f4); reinterpret_cast<void(*)(void*, void*)>(vt[4])(f4, thisp);
+}

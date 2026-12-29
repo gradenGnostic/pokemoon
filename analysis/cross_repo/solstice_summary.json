@@ -1,0 +1,21 @@
+{
+  "classes": 4752,
+  "commit": "de99112f4282d2c6199644aeb12161c17918e8ad",
+  "functions": 30149,
+  "high_confidence_candidates": 3281,
+  "license": {
+    "license_files": [
+      "LICENSE"
+    ],
+    "notes": "CC0 1.0 Universal (source and headers); tools submodule is MIT (not copied)."
+  },
+  "low_confidence_candidates": 30,
+  "mapped_class_candidates": 347,
+  "mapped_function_candidates": 4628,
+  "medium_confidence_candidates": 1317,
+  "repository": "https://github.com/ShiromiyaG/Solstice",
+  "source_commit_note": "Exact source/header tables used for cross-reference; binary validation against USUM was not possible without USUM dumps.",
+  "target": "Pokemon Ultra Sun/Ultra Moon US v1.2 (cross-version reference only)",
+  "validation_policy": "Candidate mapping only. Layouts and implementations must be independently checked against the Moon binary; do not assume USUM addresses or layouts are identical.",
+  "vtable_rows": 39331
+}

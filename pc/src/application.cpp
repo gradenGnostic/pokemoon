@@ -301,6 +301,7 @@ public:
     gfl2::proc::CallbackResult initialize(gfl2::proc::Manager&) override {
         if (!initialization_started_) {
             application_.platform_.log("TITLE_INIT_ENTER");
+            application_.active_scene_ = ActiveScene::TitleMenu;
             application_.platform_.log("TITLE_RESOURCE_REQUEST=TitleMenu.cro");
             constexpr std::array<std::pair<std::uint32_t, std::uint32_t>, 3> resources{{
                 {0x5e, 4},
@@ -358,13 +359,15 @@ public:
         return gfl2::proc::CallbackResult::Finish;
     }
 
-    gfl2::proc::CallbackResult update(gfl2::proc::Manager&) override {
+    gfl2::proc::CallbackResult update(gfl2::proc::Manager& manager) override {
         application_.platform_.log("TITLE_MAIN_ENTER");
         if (frame_manager_.main() == applib::frame::ManagerResult::Empty) {
             if (!transition_reported_) {
-                application_.platform_.log("TITLE_TRANSITION_COMPLETE");
-                application_.platform_.request_quit();
                 transition_reported_ = true;
+                application_.platform_.log("TITLE_TRANSITION_COMPLETE");
+                application_.platform_.log("FIELD_PROCESS_SELECTED");
+                application_.queue_field_scene(manager);
+                return gfl2::proc::CallbackResult::Finish;
             }
         }
         return gfl2::proc::CallbackResult::Continue;
@@ -408,6 +411,125 @@ private:
     bool initialization_started_ = false;
     bool transition_reported_ = false;
     NativeTitleTextures textures_{};
+};
+
+class Application::FieldSceneProcess final : public gfl2::proc::BaseProcess {
+public:
+    explicit FieldSceneProcess(Application& application) : application_(application) {}
+
+    gfl2::proc::CallbackResult initialize(gfl2::proc::Manager&) override {
+        application_.platform_.log("FIELD_INIT_ENTER");
+        application_.platform_.log("FIELD_WORLD_SOURCE=reconstructed_portable_3d_scene");
+        if (application_.field_scene_ == nullptr) {
+            application_.field_scene_ = std::make_unique<PicaFieldScene>();
+        }
+        auto& scene = *application_.field_scene_;
+        scene.reset();
+        if (!scene.prepare_frame()) {
+            throw std::logic_error(std::string("field scene preparation failed: ") +
+                                   scene.last_error());
+        }
+        application_.platform_.log(
+            "FIELD_MESH_READY vertices=" + std::to_string(scene.vertex_count()) +
+            " triangles=" + std::to_string(scene.triangle_count()));
+        application_.active_scene_ = ActiveScene::FieldScene;
+        const auto& renderer = application_.platform_.native_renderer();
+        application_.platform_.log(
+            std::string("FIELD_PICA_RENDERER=") +
+            (renderer.attached() ? "TRIAEVUM_ATTACHED" : "HEADLESS_UNAVAILABLE"));
+        application_.platform_.log("FIELD_INIT_READY");
+        return gfl2::proc::CallbackResult::Finish;
+    }
+
+    gfl2::proc::CallbackResult update(gfl2::proc::Manager&) override {
+        auto& scene = *application_.field_scene_;
+        application_.run_native_frame();
+        if (!main_reported_) {
+            application_.platform_.log("FIELD_MAIN_ENTER");
+            main_reported_ = true;
+        }
+
+        const auto& input_state = application_.platform_.input();
+        FieldInput input;
+        input.forward = input_state.button(Platform::Button::Up).held;
+        input.backward = input_state.button(Platform::Button::Down).held;
+        input.turn_left = input_state.button(Platform::Button::Left).held;
+        input.turn_right = input_state.button(Platform::Button::Right).held;
+        input.jump_pressed = input_state.button(Platform::Button::A).pressed;
+        const auto collected_before = scene.beacons_collected();
+        scene.step(input, 1.0f / 60.0f);
+        if (scene.beacons_collected() != collected_before) {
+            application_.platform_.log(
+                "FIELD_BEACON_COLLECTED=" +
+                std::to_string(scene.beacons_collected()));
+        }
+
+        if (!exit_requested_ && input_state.button(Platform::Button::B).pressed) {
+            exit_requested_ = true;
+            application_.platform_.log("FIELD_EXIT_REQUEST");
+            application_.platform_.request_quit();
+        }
+        return gfl2::proc::CallbackResult::Continue;
+    }
+
+    void draw(gfl2::proc::Manager&) override {
+        auto& scene = *application_.field_scene_;
+        if (!scene.prepare_frame()) {
+            if (!error_reported_) {
+                application_.platform_.log(
+                    std::string("FIELD_PREPARE_FAILED=") + scene.last_error());
+                error_reported_ = true;
+            }
+            return;
+        }
+        if (!draw_reported_) {
+            application_.platform_.log("FIELD_DRAW_REACHED");
+            draw_reported_ = true;
+        }
+
+        auto& renderer = application_.platform_.native_renderer();
+        if (!renderer.attached()) {
+            if (!headless_reported_) {
+                application_.platform_.log("FIELD_PICA_RENDER_SKIPPED=headless");
+                headless_reported_ = true;
+            }
+            return;
+        }
+        if (scene.submit(renderer)) {
+            if (!pica_reported_ || frame_count_ % 60U == 0U) {
+                application_.platform_.log(
+                    "FIELD_PICA_RENDERED draws=" +
+                    std::to_string(Platform::NativeRenderer::resolved_draws()) +
+                    " presents=" +
+                    std::to_string(Platform::NativeRenderer::frames_presented()));
+            }
+            pica_reported_ = true;
+        } else if (!error_reported_) {
+            application_.platform_.log(
+                std::string("FIELD_PICA_RENDER_FAILED=") + scene.last_error());
+            error_reported_ = true;
+        }
+        ++frame_count_;
+    }
+
+    gfl2::proc::CallbackResult end(gfl2::proc::Manager&) override {
+        application_.platform_.log("FIELD_END_COMPLETE");
+        return gfl2::proc::CallbackResult::Finish;
+    }
+
+    std::string_view name() const override {
+        return "FieldSceneProcess";
+    }
+
+private:
+    Application& application_;
+    std::uint32_t frame_count_ = 0;
+    bool main_reported_ = false;
+    bool draw_reported_ = false;
+    bool headless_reported_ = false;
+    bool pica_reported_ = false;
+    bool error_reported_ = false;
+    bool exit_requested_ = false;
 };
 
 #ifdef PC_STARTUP_LANGUAGE
@@ -497,6 +619,7 @@ public:
         }
         application_.platform_.log("LANGUAGE_INIT_READY");
         application_.platform_.log("LANGUAGE_SELECTION=1");
+        application_.active_scene_ = ActiveScene::StartupLanguage;
         return gfl2::proc::CallbackResult::Finish;
     }
 
@@ -1026,14 +1149,17 @@ bool Application::initialize() {
         platform_.log("LANGUAGE_PROFILE_LOADED");
         platform_.log("TITLE_PROCESS_SELECTED");
         initial_process = std::make_unique<TitleMenuProcess>(*this);
+        active_scene_ = ActiveScene::TitleMenu;
     } else {
         platform_.log("LANGUAGE_PROFILE_FRESH");
         platform_.log("LANGUAGE_PROCESS_SELECTED");
         initial_process = std::make_unique<StartupLanguageProcess>(*this);
+        active_scene_ = ActiveScene::StartupLanguage;
     }
 #else
     platform_.log("TITLE_PROCESS_SELECTED");
     initial_process = std::make_unique<TitleMenuProcess>(*this);
+    active_scene_ = ActiveScene::TitleMenu;
 #endif
     if (!process_manager_.call_proc(std::move(initial_process)) ||
             process_manager_.main() != gfl2::proc::ManagerResult::Pushed ||
@@ -1078,8 +1204,21 @@ void Application::apply_startup_language_profile(StartupLanguageProfile profile)
                   (profile.kanji_mode ? "1" : "0"));
 }
 
+void Application::queue_field_scene(gfl2::proc::Manager& manager) {
+    if (field_scene_ == nullptr) {
+        field_scene_ = std::make_unique<PicaFieldScene>();
+    }
+    if (!manager.change_proc(std::make_unique<FieldSceneProcess>(*this))) {
+        throw std::logic_error("field scene process was already queued");
+    }
+}
+
 StartupPoint Application::startup_point() const {
     return startup_point_;
+}
+
+ActiveScene Application::active_scene() const {
+    return active_scene_;
 }
 
 std::uint64_t Application::frame_count() const {

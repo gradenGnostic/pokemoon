@@ -1,0 +1,55 @@
+// PROVISIONAL candidate retained for future behavioral verification.
+#include <stdint.h>
+extern void fn_0045248C(void*, void*);
+extern void* fn_00354664(void*, uint32_t, uint32_t);
+extern void fn_00460EF4(void*, uint32_t, uint32_t);
+extern void fn_00454638(void*);
+extern void fn_00454850(void*);
+extern uint32_t lbl_004553D0;
+extern "C" void* Auto_004552ec(void* arg0, void* arg1, uint32_t arg2, uint32_t arg3) __asm__("_ZN9NetAppLib11JoinFestaUI38JoinFestaPlayerListSelectLowerViewBaseC1EPNS_6System19ApplicationWorkBaseEii");
+extern "C" void* Auto_004552ec(void* arg0, void* arg1, uint32_t arg2, uint32_t arg3) {
+fn_0045248C(arg0, arg1);
+uint32_t v = lbl_004553D0;
+uint32_t v3 = v + 0x7Cu;
+uint32_t v1 = v3 + 0x24u;
+uint32_t v2 = v3 + 0x3Cu;
+*(uint32_t*)((uint8_t*)arg0 + 0x00) = v;
+*(uint32_t*)((uint8_t*)arg0 + 0xC4) = v3;
+*(uint32_t*)((uint8_t*)arg0 + 0xC8) = v1;
+*(uint32_t*)((uint8_t*)arg0 + 0xCC) = v2;
+*(uint32_t*)((uint8_t*)arg0 + 0xD0) = 0;
+*(uint32_t*)((uint8_t*)arg0 + 0xD4) = 0;
+*(uint32_t*)((uint8_t*)arg0 + 0xD8) = 0;
+*(uint32_t*)((uint8_t*)arg0 + 0xDC) = 0;
+*(uint32_t*)((uint8_t*)arg0 + 0xE0) = 0;
+*(uint32_t*)((uint8_t*)arg0 + 0xE4) = 0;
+*(uint32_t*)((uint8_t*)arg0 + 0xE8) = 0;
+*(uint32_t*)((uint8_t*)arg0 + 0xEC) = 0;
+*(uint32_t*)((uint8_t*)arg0 + 0xF0) = 0;
+*((uint8_t*)arg0 + 0xF4) = 0;
+*(uint32_t*)((uint8_t*)arg0 + 0xF8) = 0;
+*(uint32_t*)((uint8_t*)arg0 + 0xFC) = 0;
+*(uint32_t*)((uint8_t*)arg0 + 0x100) = 0;
+*(uint32_t*)((uint8_t*)arg0 + 0x104) = 0;
+uint32_t t1 = *(uint32_t*)((uint8_t*)arg1 + 8);
+uint32_t t2 = *(uint32_t*)((uint8_t*)(uintptr_t)t1 + 8);
+uint8_t* sub = (uint8_t*)fn_00354664((uint8_t*)arg0 + 0x108, 4, t2);
+*(uint32_t*)(sub + 0x10) = 0;
+*(uint8_t*)(sub + 0x14) = 0;
+*(uint8_t*)(sub + 0x15) = 0;
+*(uint8_t*)(sub + 0x16) = 0;
+*(uint32_t*)(sub - 0x38) = 0;
+*(uint32_t*)(sub - 0x34) = 0;
+*(uint32_t*)(sub - 0x30) = 0;
+*(uint32_t*)(sub - 0x2C) = 0;
+*(uint32_t*)(sub - 0x28) = 0;
+*(uint32_t*)(sub - 0x24) = 0;
+*(uint32_t*)(sub - 0x20) = 0;
+*(uint32_t*)(sub - 0x1C) = 0;
+*(uint32_t*)(sub - 0x18) = 0;
+fn_00460EF4(arg0, 0, 0);
+fn_00454638(arg0);
+fn_00454850(arg0);
+*(uint32_t*)((uint8_t*)arg0 + 0x14) = (uint32_t)(uintptr_t)((uint8_t*)arg0 + 0xC4);
+return arg0;
+}

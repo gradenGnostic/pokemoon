@@ -1,0 +1,56 @@
+// PROVISIONAL candidate retained for future behavioral verification.
+#include <stdint.h>
+void* FUN_00107374(uint32_t);
+void FUN_004439b4(void*, void*);
+void FUN_0044396c(void*);
+void FUN_003f4474(int32_t, uint32_t, uint32_t, uint32_t);
+void FUN_0043ae14(void*, void*);
+void FUN_00430d78(void*);
+void FUN_0043b45c();
+void FUN_0043a5dc();
+void FUN_003a4128(void*, void*);
+void FUN_00399884(void*, void*);
+void FUN_004a6c1c(void*);
+void FUN_003becbc();
+void* FUN_001048b4();
+extern "C" void Auto_003f2bb8(void* arg0, int32_t arg1) __asm__("Auto_003f2bb8");
+extern "C" void Auto_003f2bb8(void* arg0, int32_t arg1) {
+uint8_t* p = (uint8_t*)arg0;
+void* base = *(void**)(p + 4);
+uint8_t* r5 = (uint8_t*)base + 0xea0;
+void* a = FUN_00107374(0x27);
+FUN_004439b4(r5, a);
+FUN_0044396c(r5);
+base = *(void**)(p + 4);
+uint8_t* r0 = (uint8_t*)base + 0x3690;
+int32_t ip = (int32_t)*(int8_t*)(r0 + 0x124);
+uint32_t b1 = *(uint8_t*)(r0 + 0x125);
+uint32_t b2 = *(uint8_t*)(r0 + 0x126);
+uint32_t b3 = *(uint8_t*)(r0 + 0x138);
+FUN_003f4474(ip, b1, b2, b3);
+base = *(void**)(p + 4);
+void* r1 = *(void**)(p + 0xc);
+FUN_0043ae14((uint8_t*)base + 0xf70, r1);
+FUN_00430d78(*(void**)(p + 0xc));
+base = *(void**)(p + 4);
+void* r5obj = *(void**)(p + 0x30);
+uint8_t* obj = (uint8_t*)base + 0x3fc60;
+void* vtbl = *(void**)obj;
+void* ret = ((void*(*)(void*))*(void**)((uint8_t*)vtbl + 8))(obj);
+void* vtbl2 = *(void**)r5obj;
+((void(*)(void*, void*))*(void**)((uint8_t*)vtbl2 + 0x14))(r5obj, ret);
+FUN_0043b45c();
+FUN_0043a5dc();
+void* base2 = *(void**)(p + 4);
+void* r0cc = *(void**)(p + 0xcc);
+FUN_003a4128(r0cc, (uint8_t*)base2 + 0x3fc70);
+base = *(void**)(p + 4);
+uint8_t* r5b = (uint8_t*)base + 0xe08;
+FUN_00399884((uint8_t*)arg0 + 0x60, r5b + 4);
+FUN_00399884((uint8_t*)arg0 + 0x84, r5b + 0x28);
+FUN_00399884((uint8_t*)arg0 + 0xa8, r5b + 0x4c);
+base = *(void**)(p + 4);
+FUN_004a6c1c((uint8_t*)base + 0x38b8);
+FUN_003becbc();
+FUN_001048b4();
+}

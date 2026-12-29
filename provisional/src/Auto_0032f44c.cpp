@@ -1,0 +1,55 @@
+// PROVISIONAL candidate retained for future behavioral verification.
+#include <stdint.h>
+uint8_t* FUN_0032c240(uint8_t* arg0);
+uint8_t* FUN_00325340(uint8_t* arg0);
+uint8_t* FUN_00100050(uint8_t* arg0, uint32_t arg1, uint32_t arg2, uint32_t arg3);
+extern uint32_t DAT_0032f51c;
+extern uint32_t DAT_0032f520;
+extern uint32_t DAT_0032f52c;
+extern float DAT_0032f524;
+extern float DAT_0032f528;
+extern "C" uint8_t* Auto_0032f44c(uint8_t* arg0) __asm__("Auto_0032f44c");
+extern "C" uint8_t* Auto_0032f44c(uint8_t* arg0) {
+uint8_t* r = FUN_0032c240((uint8_t*)arg0);
+uint32_t v1 = DAT_0032f51c;
+*(uint32_t*)(r + 0x00) = v1;
+r = r + 8;
+*(uint32_t*)(r + 0x00) = v1 + 0x20;
+r = r + 0x24;
+r = FUN_00325340(r);
+uint32_t v2 = DAT_0032f520;
+float s16 = DAT_0032f524;
+*(uint32_t*)(r - 0x2c) = v2;
+*(uint32_t*)(r - 0x24) = v2 + 0x20;
+*(uint32_t*)(r + 0x00) = v2 + 0x34;
+r = r + 0x44;
+float s17 = DAT_0032f528;
+*(uint32_t*)(r + 0x00) = 0;
+r = r + 4;
+*(float*)(r + 0x50) = s16;
+*(float*)(r + 0x54) = s16;
+*(float*)(r + 0x58) = s16;
+*(float*)(r + 0x5c) = s17;
+*(float*)(r + 0x60) = s16;
+*(float*)(r + 0x64) = s16;
+*(float*)(r + 0x68) = s16;
+*(float*)(r + 0x6c) = s17;
+*(float*)(r + 0x70) = s16;
+*(float*)(r + 0x74) = s16;
+*(float*)(r + 0x78) = s16;
+*(float*)(r + 0x7c) = s17;
+*(float*)(r + 0x80) = s16;
+*(float*)(r + 0x84) = s16;
+*(float*)(r + 0x88) = s16;
+*(float*)(r + 0x8c) = s17;
+*(float*)(r + 0x90) = s16;
+*(float*)(r + 0x94) = s16;
+*(float*)(r + 0x98) = s16;
+*(float*)(r + 0x9c) = s17;
+r = FUN_00100050(r + 0xa0, DAT_0032f52c, 0x20, 4);
+*(float*)(r + 0x90) = s16;
+*(float*)(r + 0x94) = s16;
+*(float*)(r + 0x98) = s16;
+*(float*)(r + 0x9c) = s17;
+return (uint8_t*)(r - 0x114);
+}

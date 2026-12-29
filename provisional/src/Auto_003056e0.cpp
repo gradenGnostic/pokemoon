@@ -1,0 +1,6 @@
+// PROVISIONAL candidate retained for future behavioral verification.
+#include <stdint.h>
+extern "C" uint32_t Auto_003056e0(void* arg0, float arg1, float arg2) __asm__("_ZN3app4tool9ScrollBar4DrawEff");
+extern "C" uint32_t Auto_003056e0(void* arg0, float arg1, float arg2) {
+uint8_t* p=(uint8_t*)arg0; float s6,s2,s5,s3,s4,s0; __builtin_memcpy(&s6,p+0x2c,4); __builtin_memcpy(&s2,p+0xc,4); s6=s6-s2; __builtin_memcpy(&s5,(void*)0x00305770,4); uint32_t ptr; __builtin_memcpy(&ptr,p+8,4); uint8_t* q=(uint8_t*)(uintptr_t)ptr; __builtin_memcpy(&s3,q+0x1c,4); __builtin_memcpy(&s4,q+0x24,4); uint8_t flag=p[0x31]; s0=arg1*s6; s0=s0+s2*s5; __builtin_memcpy(&s2,p+0x18,4); s0=s2-s0; if(flag){ uint32_t a,b,c; __builtin_memcpy(&a,p+8,4); __builtin_memcpy(&b,p+12,4); __builtin_memcpy(&c,p+16,4); uint8_t* q2=(uint8_t*)(uintptr_t)a; __builtin_memcpy(q2+0x3c,&b,4); __builtin_memcpy(q2+0x40,&c,4); uint8_t byte=q2[0x44]; byte=(byte&0xef)|0x10; q2[0x44]=byte; p[0x31]=0; } uint32_t ptr2; __builtin_memcpy(&ptr2,p+8,4); uint8_t* q3=(uint8_t*)(uintptr_t)ptr2; __builtin_memcpy(q3+0x1c,&s3,4); __builtin_memcpy(q3+0x20,&s0,4); uint32_t u=(uint32_t)__builtin_lrintf(arg2); __builtin_memcpy(q3+0x24,&s4,4); uint8_t byte2=q3[0x44]; byte2=(byte2&0xef)|0x10; q3[0x44]=byte2; uint32_t ptr4; __builtin_memcpy(&ptr4,p+4,4); uint8_t* q4=(uint8_t*)(uintptr_t)ptr4; q4[0x45]=(uint8_t)u; return u;
+}

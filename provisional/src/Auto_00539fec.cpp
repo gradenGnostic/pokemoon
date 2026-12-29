@@ -1,0 +1,6 @@
+// PROVISIONAL candidate retained for future behavioral verification.
+#include <stdint.h>
+extern "C" int32_t Auto_00539fec(void* arg0, void* arg1, uint32_t arg2) __asm__("Auto_00539fec");
+extern "C" int32_t Auto_00539fec(void* arg0, void* arg1, uint32_t arg2) {
+void* obj = reinterpret_cast<void*>(static_cast<uintptr_t>(*reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(arg0) + 4))); if (obj == nullptr) return 0; int32_t count = *reinterpret_cast<int32_t*>(static_cast<uint8_t*>(obj) + 4); int32_t result = 0; if (count > 0) { void* arr = reinterpret_cast<void*>(static_cast<uintptr_t>(*reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(obj) + 12))); int32_t i = 0; while (i < count) { void* item = reinterpret_cast<void*>(static_cast<uintptr_t>(*reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(arr) + static_cast<uintptr_t>(i) * 4u))); uint32_t buf[2]; buf[0] = *reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(item) + 0x10); buf[1] = *reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(item) + 0xc); uint32_t v = *reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(item) + 4); int32_t (*cb)(uint32_t, uint32_t, void*) = reinterpret_cast<int32_t (*)(uint32_t, uint32_t, void*)>(arg1); result = cb(arg2, v, buf); if (result != 0) break; ++i; } } return result;
+}

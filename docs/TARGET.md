@@ -17,7 +17,9 @@ fields, but they are not used here to override the source-region record.
 
 The hash, size, mtime, and inode were rechecked unchanged after all extraction
 operations. The user subsequently confirmed intentional deletion of the
-original CIA; no project tool moved or modified it.
+original CIA; no project tool moved or modified it. Commands below use
+repository-relative extraction paths and `$GAME_CIA` as a placeholder for your
+own local copy.
 
 ## Identity
 
@@ -77,14 +79,14 @@ make
 Inspection:
 
 ```sh
-./bin/ctrtool -i -v "/mnt/samsung/pokemonMoondecomp/Pokemon Moon (Europe) (EnJaFrDeEsItZhKo).cia"
+./bin/ctrtool -i -v "$GAME_CIA"  # GAME_CIA=path/to/Pokemon Moon (Europe) (EnJaFrDeEsItZhKo).cia
 ```
 
 CIA extraction (the README advertises `--footer`, but v1.3.0 rejected that
 option; the successful command omitted it):
 
 ```sh
-./bin/ctrtool --contents="/mnt/samsung/pokemonMoondecomp/pokemoon-decomp/extracted/cia" --certs="/mnt/samsung/pokemonMoondecomp/pokemoon-decomp/extracted/metadata/certificates.bin" --tik="/mnt/samsung/pokemonMoondecomp/pokemoon-decomp/extracted/metadata/title.tik" --tmd="/mnt/samsung/pokemonMoondecomp/pokemoon-decomp/extracted/metadata/title.tmd" "/mnt/samsung/pokemonMoondecomp/Pokemon Moon (Europe) (EnJaFrDeEsItZhKo).cia"
+./bin/ctrtool --contents="extracted/cia" --certs="extracted/metadata/certificates.bin" --tik="extracted/metadata/title.tik" --tmd="extracted/metadata/title.tmd" "$GAME_CIA"
 ```
 
 The generated content files were classified before being moved to
@@ -93,7 +95,7 @@ The generated content files were classified before being moved to
 Executable/ROM filesystem extraction:
 
 ```sh
-./bin/ctrtool --exheader="/mnt/samsung/pokemonMoondecomp/pokemoon-decomp/extracted/metadata/exheader.bin" --exefsdir="/mnt/samsung/pokemonMoondecomp/pokemoon-decomp/extracted/exefs" --romfsdir="/mnt/samsung/pokemonMoondecomp/pokemoon-decomp/extracted/romfs" "/mnt/samsung/pokemonMoondecomp/pokemoon-decomp/extracted/cxi/main.cxi"
+./bin/ctrtool --exheader="extracted/metadata/exheader.bin" --exefsdir="extracted/exefs" --romfsdir="extracted/romfs" "extracted/cxi/main.cxi"
 ```
 
 This recovered ExeFS and all 115 root CRO modules plus `static.crs`. The tool
@@ -104,7 +106,7 @@ incomplete and is not required for the current executable bootstrap.
 Raw decrypted NCCH regions were subsequently extracted with:
 
 ```sh
-./bin/ctrtool --exheader="/mnt/samsung/pokemonMoondecomp/pokemoon-decomp/extracted/metadata/exheader.decrypted.bin" --exefs="/mnt/samsung/pokemonMoondecomp/pokemoon-decomp/extracted/exefs/main.decrypted.exefs" --romfs="/mnt/samsung/pokemonMoondecomp/pokemoon-decomp/extracted/romfs/main.decrypted.romfs" "/mnt/samsung/pokemonMoondecomp/pokemoon-decomp/extracted/cxi/main.cxi"
+./bin/ctrtool --exheader="extracted/metadata/exheader.decrypted.bin" --exefs="extracted/exefs/main.decrypted.exefs" --romfs="extracted/romfs/main.decrypted.romfs" "extracted/cxi/main.cxi"
 ```
 
 These regions were inserted at their original NCCH offsets in a derived copy,

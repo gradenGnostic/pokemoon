@@ -1,0 +1,54 @@
+// PROVISIONAL candidate retained for future behavioral verification.
+#include <stdint.h>
+extern void* FUN_0034f210(void*);
+extern void* DAT_0034934C;
+extern float DAT_00349350;
+extern float DAT_00349354;
+extern void* DAT_00349358;
+extern "C" void* Auto_00349258(void* arg0) __asm__("Auto_00349258");
+extern "C" void* Auto_00349258(void* arg0) {
+uint8_t* p = (uint8_t*)FUN_0034f210(arg0);
+*(void**)p = DAT_0034934C;
+p[8] = 0;
+p[9] = 0;
+p[10] = 0;
+*(float*)(p + 0x0c) = DAT_00349350;
+*(float*)(p + 0x10) = DAT_00349350;
+*(float*)(p + 0x14) = DAT_00349350;
+*(float*)(p + 0x18) = DAT_00349354;
+p[0x0b] = 6;
+*(float*)(p + 0x0c) = DAT_00349354;
+*(float*)(p + 0x10) = DAT_00349354;
+*(float*)(p + 0x14) = DAT_00349354;
+*(float*)(p + 0x18) = DAT_00349354;
+*(uint16_t*)(p + 0x1c) = 0;
+*(uint16_t*)(p + 0x1e) = 12;
+p[0x20] = 1;
+p[0x21] = 0;
+p[0x22] = 0;
+p[0x23] = 0;
+*(float*)(p + 0x24) = DAT_00349350;
+*(void**)p = DAT_00349358;
+p[0x2b] = 0;
+*(float*)(p + 0x2c) = DAT_00349350;
+*(float*)(p + 0x30) = DAT_00349350;
+*(float*)(p + 0x34) = DAT_00349350;
+*(float*)(p + 0x38) = DAT_00349354;
+p[0x41] = 0;
+p[0x42] = 0;
+p[0x43] = 0;
+uint8_t* q = p + 0x28;
+q[0] = p[8];
+q[1] = p[9];
+q[2] = p[10];
+q[3] = p[0x0b];
+*(float*)(q + 4) = *(float*)(p + 0x0c);
+*(float*)(q + 8) = *(float*)(p + 0x10);
+*(float*)(q + 0x0c) = *(float*)(p + 0x14);
+*(float*)(q + 0x10) = *(float*)(p + 0x18);
+*(uint16_t*)(q + 0x14) = 0;
+*(uint16_t*)(q + 0x16) = 12;
+q[0x18] = 1;
+*(float*)(q + 0x1c) = DAT_00349350;
+return p;
+}

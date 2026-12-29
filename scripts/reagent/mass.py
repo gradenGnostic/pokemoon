@@ -36,6 +36,7 @@ TARGET_MANIFEST = ROOT / "reports/re-agent/targets.csv"
 EXPORT_DIR = ROOT / ".ghidra-exports/static.crs"
 SOURCE_CONTEXT = ROOT / "reports/re-agent/source-context"
 SERVICE = "pokemonmoon-reagent.service"
+GHIDRA_HOME = Path(os.environ.get("GHIDRA_HOME", "/opt/ghidra"))
 CHECKER_MODEL = "gpt-5.4-mini"
 REVERSER_MODEL = "qwen2.5-coder:7b"
 QWEN_CONTEXT = 8192
@@ -395,7 +396,8 @@ def ensure_evidence(connection: sqlite3.Connection, target: sqlite3.Row) -> tupl
         return True, ""
     write_target_manifest(connection, target["address"])
     command = [
-        "/opt/ghidra/support/analyzeHeadless", "ghidra", "PokemonMoon_US_v1_0",
+        str(GHIDRA_HOME / "support/analyzeHeadless"), "ghidra",
+        os.environ.get("MOON_GHIDRA_PROJECT_NAME", "PokemonMoon_US_v1_0"),
         "-process", "static.crs", "-recursive", "-readOnly", "-noanalysis",
         "-scriptPath", "scripts", "-postScript", "ExportReagentTargets.java",
         str(TARGET_MANIFEST), str(EXPORT_DIR),

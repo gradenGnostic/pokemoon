@@ -1,0 +1,6 @@
+// PROVISIONAL candidate retained for future behavioral verification.
+#include <stdint.h>
+extern "C" void Auto_0029ae5c(void* arg0, void* arg1, int32_t arg2, int32_t arg3, float arg4) __asm__("Auto_0029ae5c");
+extern "C" void Auto_0029ae5c(void* arg0, void* arg1, int32_t arg2, int32_t arg3, float arg4) {
+void* obj=arg0; void* param2=arg1; int32_t param3=arg2; int32_t param4=arg3; float param5=arg4; void* tablebase=*(void**)((uint8_t*)obj+0xC); uint32_t idx=param4; uint8_t* node=(uint8_t*)*((void**)((uint8_t*)tablebase+idx*sizeof(void*))); if(node){ uint8_t* r6=*(uint8_t**)(node+0x1C); reinterpret_cast<void(*)(void*,void*)>(0x0029D540ULL)(node,r6); void* vtable=*(void**)r6; void (*fn)(void*,void*)=reinterpret_cast<void(*)(void*,void*)>(((void**)vtable)[3]); fn(r6,node); *(void**)((uint8_t*)tablebase+idx*sizeof(void*))=nullptr; } void* alloced=nullptr; { void* vtable2=*(void**)param2; void* (*afn)(void*,uint32_t,uint32_t)=reinterpret_cast<void*(*)(void*,uint32_t,uint32_t)>(((void**)vtable2)[2]); alloced=afn(param2,0x3C,0x80); } if(alloced){ alloced=reinterpret_cast<void*(*)(void*,void*,int32_t,int32_t,void*,float)>(0x0029DB24ULL)(alloced,param2,param3,idx,obj,param5); } *(void**)((uint8_t*)tablebase+idx*sizeof(void*))=alloced;
+}
